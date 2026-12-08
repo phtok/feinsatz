@@ -103,7 +103,7 @@ python3 tests/test_tor.py      # leeres Projekt, Verstoss, Korrektur
 feinsatz lexikon --pruefen
 ```
 
-Nur Python-Standardbibliothek (ab 3.9). `feinsatz schrift` braucht `pip install 'feinsatz[schrift]'`, das Satzbild Node und `playwright-core`.
+Nur Python-Standardbibliothek (ab 3.10). `feinsatz schrift` braucht `pip install 'feinsatz[schrift]'`, das Satzbild Node und `playwright-core`.
 
 ## Lizenz
 

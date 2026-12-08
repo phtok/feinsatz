@@ -7,7 +7,7 @@ name = "feinsatz"
 dynamic = ["version"]
 description = "Typografie als Code: Mikrotypografie prüfen und reparieren"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = {text = "MIT (Code), CC-BY-4.0 (Lexikon)"}
 keywords = ["typografie", "typography", "mikrotypografie", "lint", "nbsp"]
 classifiers = [
