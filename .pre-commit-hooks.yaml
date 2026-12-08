@@ -1,0 +1,12 @@
+- id: feinsatz
+  name: feinsatz
+  description: Mikrotypografie prüfen (Ring 1)
+  entry: feinsatz check
+  language: python
+  types_or: [markdown, html]
+- id: feinsatz-fix
+  name: feinsatz fix
+  description: Mikrotypografie sicher reparieren (Ring 1)
+  entry: feinsatz fix
+  language: python
+  types_or: [markdown, html]

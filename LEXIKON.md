@@ -1,0 +1,201 @@
+# /feinsatz · Lexikon
+
+<!-- Erzeugt aus feinsatz/regeln/regeln.json mit `feinsatz lexikon`. Nicht von Hand ändern. -->
+
+Regeldatei 1.1.0, Stand 2026-12-08. Lexikon CC-BY-4.0, Prüfer MIT.
+
+Legende
+- **Stufe**: `F` Fehler · `W` Warnung · `H` Hinweis
+- **Auto**: `A` sicher automatisch korrigierbar · `H` heuristisch · `M` nur melden
+- **Ring**: 1 Tor · 2 Schriftprüfung · 3 Urteil
+- **Prüfer**: ✓ eigene Prüfung im Kern (`feinsatz/kern.py`), sonst über welche
+- **Beleg**: Quelle und Stelle; ohne Zusatz selbst gelesen, `[S]` nur Sekundärquelle, `[Z]` zitiert, nicht nachgeprüft
+- Zeichen: `␣` U+0020 · `⍽` U+00A0 · `⸱` U+202F · `ǀ` U+200A · `‸` U+200C · `⇥` Tab · `⏎` Zeilenende
+
+---
+
+## Leerzeichen allgemein (LZ)
+
+| ID | Regel | Falsch → Richtig | Stufe | Auto | Ring | Prüfer | Beleg |
+|---|---|---|---|---|---|---|---|
+| LZ01 | Kein doppeltes Leerzeichen, auch nicht nach dem Satzende. | `Ende.␣␣Neu` → `Ende.␣Neu` | F | A | 1 | ✓ | unbelegt |
+| LZ02 | Kein Leerzeichen vor , . ; : ! ? ) ] } und vor schließenden Anführungen. | `Wort␣!` → `Wort!`; `Ende␣.` → `Ende.` (en); `Ein␣Emoticon␣:)` richtig | F | A | 1 | ✓ | unbelegt |
+| LZ03 | Nach , ; : . ! ? folgt ein Leerzeichen, außer vor Ziffern (Dezimalzahl, Uhrzeit), in Abkürzungen, URLs, Dateinamen. | `rot,grün` → `rot,␣grün`; `3,14␣und␣14:30` richtig | F | H | 1 | ✓ | unbelegt |
+| LZ04 | Kein Leerzeichen nach öffnender und vor schließender Klammer oder Anführung. | `(␣Text␣)` → `(Text)`; `-␣[␣]␣offen` richtig | F | A | 1 | ✓ | unbelegt |
+| LZ05 | Kein Leerzeichen am Zeilen- oder Absatzende. | `Ende.␣⏎Neu` → `Ende.⏎Neu` | H | A | 1 | ✓ | unbelegt |
+| LZ06 | Keine Leerzeichen als Einzug oder zum Ausrichten (Tabulator bzw. Absatzformat verwenden). Geprüft nur in Text, nicht in Code und Markdown-Listen. | `Satz.⏎␣␣␣␣Absatz` falsch | W | M | 1 | ✓ | unbelegt |
+| LZ07 | Kein Tabulator im Fließtext. | `Wort⇥Wort` falsch | H | M | 1 | ✓ | unbelegt |
+| LZ08 | Kein Leerzeichen zwischen Wort und Fußnotenzeichen. Das Fußnotenzeichen steht nach dem Satzzeichen, wenn es sich auf den Satz bezieht, sonst direkt am Wort. | `Wort␣¹` → `Wort¹` | F | A | 1 | ✓ | unbelegt |
+| LZ09 | Unsichtbare Störzeichen: U+200B (Nullbreite) im Fließtext, U+FEFF mitten im Text, gemischte Leerzeichenarten in derselben Konstruktion. *Gemischte Leerzeichenarten prüft der Prüfer nicht; U+200B repariert er nur heuristisch.* | `Text␣₀mehr` → `Textmehr` | W | A | 1 | ✓ teilweise | unbelegt |
+| LZ10 | Kein Leerzeichen vor dem Apostroph bei Auslassung im Wortinneren; vor Auslassung am Wortanfang schon. | `geht␣’s` → `geht’s`; `’s␣Wetter` richtig | F | H | 1 | – | unbelegt |
+
+## Abkürzungen (AB)
+
+| ID | Regel | Falsch → Richtig | Stufe | Auto | Ring | Prüfer | Beleg |
+|---|---|---|---|---|---|---|---|
+| AB01 | Mehrteilige Abkürzungen mit Abstand zwischen den Teilen. | `z.B.␣heute` → `z.⸱B.␣heute`; `d.h.␣morgen` → `d.⸱h.␣morgen` | F | A | 1 | ✓ | DUDEN Abkürzungen (im Katalog genannt) [Z]; DIN5008 Abkürzungen [S]; SW 438 |
+| AB02 | Der Abstand in mehrteiligen Abkürzungen ist schmal und geschützt, damit er nicht umbricht. In DIN 5008 genügt ein geschütztes Wortleerzeichen. | `z.␣B.␣heute` → `z.⸱B.␣heute` | W | A | 1 | über AB01 | SW 438; DT Flexibles Leerzeichen; BRINGHURST 2.1.5; UAX14 U+202F GL |
+| AB03 | Abkürzung vor Zahl oder Namen: geschützt (Nr., S., Abs., Art., Kap., Abb., Tab., Bd., ca.; Hr., Fr., Dr., St.). *Titel vor Namen nur heuristisch (Stufe H); per Profil abwählbar, wo Namen nie gebunden werden.* | `Siehe␣Nr.␣5` → `Siehe␣Nr.⍽5`; `S.␣12␣lesen` → `S.⍽12␣lesen` | W | A | 1 | ✓ | unbelegt |
+| AB04 | Abkürzungen ohne Punkt (Akronyme) bekommen keinen inneren Abstand. | `G␣m␣b␣H` → `GmbH` | F | M | 1 | – | unbelegt |
+| AB05 | Endet ein Satz mit einer Abkürzung, entfällt der Schlusspunkt (kein doppelter Punkt). | `Äpfel,␣Birnen␣usw..` → `Äpfel,␣Birnen␣usw.` | F | A | 1 | ✓ | unbelegt |
+| AB06 | Am Zeilenende darf kein Abkürzungsteil allein stehen. Folgt aus AB02. | `u.␣a.␣auch` → `u.⸱a.␣auch` | W | A | 1 | über AB01 | unbelegt |
+| AB07 | Mehrteilige Abkürzung am Satzanfang ausschreiben. | `Z.␣B.␣gilt␣das.` → `Zum␣Beispiel␣gilt␣das.` | W | M | 1 | ✓ | SW 436 |
+
+Liste mehrteiliger Abkürzungen (im Prüfer): a. a. O., a. D., d. h., d. i., d. J., d. M., i. A., i. Allg., i. d. R., i. e. S., i. V., i. w. S., m. E., m. W., n. Chr., o. Ä., o. ä., o. g., s. o., s. u., u. a., u. Ä., u. ä., u. a. m., u. E., u. U., u. v. a., u. v. m., u. W., v. a., v. Chr., v. H., z. B., z. Hd., z. K., z. T., z. Z., z. Zt., z. H..
+
+## Zahlen, Einheiten, Währungen (ZE)
+
+| ID | Regel | Falsch → Richtig | Stufe | Auto | Ring | Prüfer | Beleg |
+|---|---|---|---|---|---|---|---|
+| ZE01 | Zwischen Zahl und Einheit steht ein Abstand. | `Er␣wiegt␣10kg.` → `Er␣wiegt␣10⸱kg.` | F | A | 1 | ✓ | SI Zahl und Einheit [Z]; DIN1338 [Z]; DIN5008 [S] |
+| ZE02 | Der Abstand zwischen Zahl und Einheit ist geschützt, typografisch schmal. | `Er␣wiegt␣10␣kg.` → `Er␣wiegt␣10⸱kg.` | W | A | 1 | über ZE01 | UAX14 U+202F GL; DT Flexibles Leerzeichen |
+| ZE03 | Prozent und Promille mit Abstand. In Zusammensetzungen kein Abstand (0,5‰-Grenze); Ableitung ausschreiben (4,5-prozentig). | `Plus␣5%␣mehr` → `Plus␣5⸱%␣mehr`; `die␣0,5‰-Grenze` richtig; `5%ige␣Lösung` richtig | F | A | 1 | über ZE01 | SW 554; SW 555; SW 556; DT Prozentzeichen; DIN5008 [S] |
+| ZE04 | Grad Celsius/Fahrenheit: Abstand vor °C; ° und C sind untrennbar. | `Es␣hat␣20°C` → `Es␣hat␣20⸱°C`; `Es␣hat␣20°␣C` → `Es␣hat␣20⸱°C` | F | A | 1 | ✓ (+ ZE01) | unbelegt |
+| ZE05 | Winkelgrad, Bogenminute, Bogensekunde: ohne Abstand. Strich (′ U+2032) und Doppelstrich (″ U+2033) statt Apostroph und Anführung. *Geprüft wird nur der Grad, nicht Minute und Sekunde.* | `Winkel␣90␣°` → `Winkel␣90°` | F | A | 1 | ✓ teilweise | unbelegt |
+| ZE06 | Währung nach dem Betrag mit geschütztem Abstand; Währungscode vor dem Betrag ebenso. *Ohne Abstand Fehler, mit ungeschütztem Abstand Warnung.* | `Kostet␣10€` → `Kostet␣10⸱€`; `Kostet␣CHF␣10` → `Kostet␣CHF⸱10` | F | A | 1 | ✓ (+ ZE01) | unbelegt |
+| ZE07 | Glatte Beträge: 10,– € bzw. in der Schweiz Fr. 10.– (Halbgeviertstrich, nicht Bindestrich). | `Kosten␣49,-␣€` → `Kosten␣49,–⸱€`; `Preis␣Fr.␣10.-` → `Preis␣Fr.⸱10.–` (de-CH) | W | A | 1 | ✓ | SW 236; SW 514 |
+| ZE08 | Uhrzeit: DIN 5008 14:30 Uhr; in der Schweiz 14.30 Uhr, der Doppelpunkt ist ausgeschlossen. Vor ‹Uhr› geschützt. | `um␣14:30␣Uhr` → `um␣14.30⸱Uhr` (de-CH); `um␣14:30␣Uhr` → `um␣14:30⸱Uhr` | W | A | 1 | ✓ (+ ZE01) | SW 533; DIN5008 Uhrzeit [S] |
+| ZE09 | Mal-Zeichen × (U+00D7) statt x, mit Abstand. Bei Maßen jede Zahl mit Einheit oder Klammern. | `Format␣3x4` → `Format␣3⸱×⸱4`; `5␣x␣4␣x␣3` → `5⸱×⸱4⸱×⸱3` | W | H | 1 | ✓ | unbelegt |
+| ZE10 | Minus − (U+2212) statt Bindestrich. Als Rechenzeichen mit Abstand, als Vorzeichen ohne. *Geprüft wird nur das Vorzeichen. Die Bundeskanzlei (SW 235) setzt den Halbgeviertstrich als Minus; in de-CH-Amtstexten kein Fehler.* | `bei␣-5␣Grad` → `bei␣−5␣Grad` | W | H | 1 | ✓ teilweise | SW 235 |
+| ZE11 | Rechenzeichen + − × ÷ = ± < > mit (schmalem) Abstand. Als Vorzeichen ohne. *Geprüft werden nur + und =.* | `2+2=4` → `2⸱+⸱2⸱=⸱4` | H | H | 1 | ✓ teilweise | unbelegt |
+| ZE12 | Maßstab und Verhältnis mit Abstand: 1⸱:⸱1000. Spielstand und Uhrzeit ohne: 3:1, 14:30. | `Maßstab␣1⸱:⸱1000` richtig | H | M | 1 | – | unbelegt |
+| ZE13 | Bruchzahlen: echte Brüche (½) oder Bruchstrich ⁄ (U+2044) mit Zähler- und Nennerziffern (frac), nicht 1/2 im Fließtext gesetzter Texte. | `ein␣1/2␣Liter` → `ein␣½␣Liter` | H | M | 1 | ✓ | unbelegt |
+| ZE14 | Zoll und Fuß: ″ und ′, nicht " und '. *Der Prüfer meldet nur (Stufe M).* | `ein␣27"␣Bildschirm` → `ein␣27″␣Bildschirm` | W | H | 1 | ✓ | unbelegt |
+
+Einheiten im Prüfer, sicher: % ‰ °C °F kg mg µg km cm mm µm nm m² m³ km² cm² mm² ha ml dl cl hl ms µs ns min Hz kHz MHz GHz kW MW GW Wh kWh MWh mV kV mA Ω kΩ Pa hPa kPa MPa bar mbar kJ MJ kcal kN dB lx mol px pt dpi ppi KB kB MB GB TB PB kbit Mbit Gbit € EUR CHF USD GBP JPY Euro Franken Prozent Uhr Mio. Mrd. Tsd. Std. Min. Sek. Jh. Jhd. Fr. m g l h. Mehrdeutig (nur heuristisch): s t d A V W N J K L B Bit cal lm cd pc.
+
+## Zahlen gliedern, Datum, Ordnungszahl (ZA)
+
+| ID | Regel | Falsch → Richtig | Stufe | Auto | Ring | Prüfer | Beleg |
+|---|---|---|---|---|---|---|---|
+| ZA01 | Zahlen ab 5 Stellen in Dreiergruppen gliedern, von der Dezimalstelle aus. Vierstellige nicht gliedern; Ausnahme: in Tabellen neben fünfstelligen auch vierstellige. *‹Auch nach dem Komma› ist unbelegt.* | `1234567␣Einwohner` → `1⸱234⸱567␣Einwohner` | W | H | 1 | ✓ | SW 512; SW 513; DIN5008 [S] |
+| ZA02 | Gliederungsabstand schmal und geschützt (kein normales Leerzeichen, das umbricht). *Der Prüfer erkennt die Zahl nur vor Einheit oder Zählwort und repariert heuristisch (Stufe H).* | `10␣000␣Einwohner` → `10⸱000␣Einwohner` | W | A | 1 | ✓ | unbelegt |
+| ZA03 | Tausenderpunkt (10.000) und Apostroph (10’000) als Gliederung vermeiden; gegliedert wird mit schmalem Abstand. Nie mischen. Eine DIN-/Duden-Erlaubnis für den Punkt ist unbelegt. *Geprüft: Mischung (de), Apostroph (de-CH, heuristisch).* | `10.000␣und␣20⸱000` falsch; `1'000'000␣Franken` → `1⸱000⸱000⸱Franken` (de-CH) | W | M | 1 | ✓ teilweise | SW 512 |
+| ZA04 | Nicht gegliedert werden: Jahreszahlen, Postleitzahlen, Seitenzahlen, Hausnummern, Kontonummern, Zahlen in Code oder Modellbezeichnungen. | `8001␣Zürich` richtig; `im␣Jahr␣2026` richtig; `80331␣München` richtig; `Windows␣11␣und␣3D` richtig | – | – | 1 | über ZA01 | unbelegt |
+| ZA05 | IBAN in Vierergruppen (Gruppen geschützt verbinden oder per Satz-Einstellung zusammenhalten). *Der Prüfer gliedert heuristisch (Stufe H) mit gewöhnlichem Leerzeichen; den Schutz übernimmt der Satz.* | `IBAN␣CH9300762011623852957` → `IBAN␣CH93␣0076␣2011␣6238␣5295␣7` | H | A | 1 | ✓ teilweise | unbelegt |
+| ZA06 | Telefon nach DIN 5008: +49 30 12345678, Durchwahl mit Bindestrich. Keine Zweiergruppen und keine Klammern. Schweiz: 026 324 11 13, international +41 26 324 11 13. *‹Geschützt› ist unbelegt.* | `+41⍽26⍽324⍽11⍽13` richtig (de-CH) | H | H | 1 | – | SW 519; DIN5008 Telefon [S] |
+| ZA07 | Datum numerisch ohne Leerzeichen: 07.12.2026 oder ISO 2026-12-07. Ausgeschrieben: 7.⍽Dezember 2026 (Tag und Monat untrennbar). | `am␣7.␣Dezember` → `am␣7.⍽Dezember`; `2026-12-07` richtig | W | A | 1 | ✓ | unbelegt |
+| ZA08 | Ordnungszahl vor Substantiv nicht trennen: 3.⍽Auflage, Ludwig⍽XIV. *Geprüft vor einer Liste von Substantiven (Auflage, Jahrhundert, Platz u. a.), nicht bei römischen Zahlen.* | `im␣20.␣Jahrhundert` → `im␣20.⍽Jahrhundert` | H | H | 1 | ✓ teilweise | unbelegt |
+| ZA09 | § und §§ mit schmalem geschütztem Abstand vor der Zahl. Ohne Zahl wird das Wort ausgeschrieben. *Stufe W: DIN-Regel unbelegt, Detailtypografie stützt nur die Empfehlung.* | `nach␣§5␣gilt` → `nach␣§⸱5␣gilt`; `nach␣§§␣5–7` → `nach␣§§⸱5–7` | W | A | 1 | ✓ | DT Paragrafzeichen |
+| ZA10 | Tabellen und Listen: Tabellenziffern (tnum), Ausrichtung am Komma, auffüllen mit Ziffernleerzeichen U+2007. *Ebene 3 (Satz), nicht im Text prüfbar.* | – | W | M | 1 | – | unbelegt |
+| ZA11 | Vierstellige Zahl nicht gliedern (ausser in Tabellen). | `Kosten␣4⸱500` → `Kosten␣4500` | H | H | 1 | ✓ | SW 512 |
+
+## Striche (ST)
+
+| ID | Regel | Falsch → Richtig | Stufe | Auto | Ring | Prüfer | Beleg |
+|---|---|---|---|---|---|---|---|
+| ST01 | Gedankenstrich ist der Halbgeviertstrich – (U+2013) mit Wortabstand davor und danach. Der Abstand vor dem Strich ist geschützt, damit der Strich nicht am Zeilenanfang steht. | `Text␣-␣Text` → `Text⍽–␣Text`; `word␣-␣word` → `word—word` (en) | F | A | 1 | ✓ | DUDEN Gedankenstrich [Z]; UAX14 U+00A0 GL |
+| ST02 | Geviertstrich — (U+2014) ist im Deutschen als Gedankenstrich unüblich. Erlaubt in Tabellen als Leerfeld und als Strich im US-Englischen. | `Wort—Wort` → `Wort⍽–␣Wort` | W | H | 1 | ✓ (+ ST01) | unbelegt |
+| ST03 | Bis-Strich ist – ohne Abstände bei einfachen Gliedern. DIN 5008 setzt ihn mit Abständen (7 – 10 Euro); im Satz und nach Bundeskanzlei ohne. | `Sprechstunde␣10-12␣Uhr` → `Sprechstunde␣10–12⸱Uhr`; `Mo-Fr␣offen` → `Mo–Fr␣offen` | F | H | 1 | ✓ | SW 234; DIN5008 Bis-Strich [S]; DUDEN Streckenstrich |
+| ST04 | Bis-Strich mit Abständen bei mehrteiligen Gliedern. | `1.⍽Januar␣–␣31.⍽März` richtig | H | M | 1 | – | SW 233 |
+| ST05 | Streckenstrich – ohne Abstände. | `Basel-Zürich` → `Basel–Zürich` | W | M | 1 | – | DUDEN Streckenstrich |
+| ST06 | ‹gegen› mit – und Abständen. | `FCZ␣-␣FCB` → `FCZ⍽–␣FCB` | W | H | 1 | über ST01 | unbelegt |
+| ST07 | Bindestrich - (U+002D) ohne Abstände, Ergänzungsstrich mit Abstand danach. | `Ein␣-␣und␣Ausgang` → `Ein-␣und␣Ausgang`; `Ein-␣und␣Ausgang` richtig | F | H | 1 | ✓ | unbelegt |
+| ST08 | Doppel-Bindestrich -- ist kein Strich. | `Seiten␣10--12` → `Seiten␣10–12` | F | A | 1 | ✓ | unbelegt |
+| ST09 | Bindestrich, der nicht umbrechen soll: geschützter Bindestrich U+2011, nur wenn die Schrift ihn hat. | – | H | M | 1 | – | unbelegt |
+| ST10 | Strich statt Doppelnull bei glatten Beträgen: 10,– (ZE07). | `Preis␣10,-` → `Preis␣10,–` | W | A | 1 | über ZE07 | unbelegt |
+| ST11 | Kein Gedankenstrich am Zeilenanfang. Folgt aus ST01. | `Wort␣–␣Wort` → `Wort⍽–␣Wort` | W | A | 1 | über ST01 | UAX14 U+00A0 GL |
+| ST12 | Kein Bis-Strich nach ‹von›/‹vom›/‹zwischen›: entweder ‹von … bis› oder Strich allein. | `von␣1939–1945` → `von␣1939␣bis␣1945` | F | H | 1 | ✓ | SW 234 |
+
+## Anführungen und Apostroph (AZ)
+
+| ID | Regel | Falsch → Richtig | Stufe | Auto | Ring | Prüfer | Beleg |
+|---|---|---|---|---|---|---|---|
+| AZ01 | Keine Zoll-Zeichen " ' als Anführungen. | `Er␣sagte␣"Hallo".` → `Er␣sagte␣„Hallo“.`; `Er␣sagte␣"Grüezi".` → `Er␣sagte␣«Grüezi».` (de-CH); `He␣said␣"hi".` → `He␣said␣“hi”.` (en) | F | A | 1 | ✓ | CLDR delimiters |
+| AZ02 | Deutsche Anführungen: „ (U+201E) unten öffnend, “ (U+201C) oben schließend. Die englische Form “…” ist falsch. | `Das␣ist␣“falsch”.` → `Das␣ist␣„falsch“.` | F | A | 1 | ✓ | CLDR delimiters de |
+| AZ03 | Halbe Anführungen: ‚…‘ (U+201A / U+2018). *Gerade einfache Anführung repariert der Prüfer nur heuristisch (Stufe H).* | `Er␣sagte␣'ja'␣laut` → `Er␣sagte␣‚ja‘␣laut` | F | A | 1 | über AZ01 | CLDR delimiters de |
+| AZ04 | Guillemets im deutschen Buchsatz zeigen nach innen »Text«, in der Schweiz nach außen «Text». | `«Text»␣in␣Deutschland` falsch; `Er␣sagte␣„Grüezi“.` → `Er␣sagte␣«Grüezi».` (de-CH) | H | A | 1 | ✓ | SW 202; BRINGHURST Kap. 5, Guillemets |
+| AZ05 | Kein Abstand innen (de). Ausnahme Französisch: «⸱texte⸱». | `„␣Text␣“` → `„Text“` | F | A | 1 | über LZ04 | unbelegt |
+| AZ06 | Apostroph ist ’ (U+2019). ' und ´ ‘ sind falsch. | `geht's` → `geht’s`; `geht´s` → `geht’s` | F | A | 1 | ✓ | unbelegt |
+| AZ07 | Kein Apostroph vor Genitiv-s (außer zur Verdeutlichung des Namens). Bei Namen auf s, z, x ist der Apostroph richtig (Buess’ Rücktritt). | `Peter's␣Laden` → `Peters␣Laden`; `Buess’␣Rücktritt` richtig | H | H | 1 | ✓ | SW 209 |
+| AZ08 | Zwischen Anführung und Kursivtext oder zwischen verschachtelten Anführungen wie ‚“ kann ein Haarspatium nötig sein. Eigentlich Aufgabe des Kernings. | `„‚Text‘“` → `„ǀ‚Text‘ǀ“` | H | M | 2 | – | unbelegt |
+
+## Auslassungspunkte (AU)
+
+| ID | Regel | Falsch → Richtig | Stufe | Auto | Ring | Prüfer | Beleg |
+|---|---|---|---|---|---|---|---|
+| AU01 | Drei Punkte als ein Zeichen … (U+2026). Ist … in der Schrift zu eng: .ǀ.ǀ. | `Warte...` → `Warte…` | W | A | 1 | ✓ | unbelegt |
+| AU02 | Nie vier Punkte. Am Satzende gibt es keinen zusätzlichen Schlusspunkt. Frage- und Ausrufezeichen bleiben stehen. | `Ende....` → `Ende…`; `Was…?` richtig | F | A | 1 | ✓ | SW 212; DUDEN D 17–18 [S] |
+| AU03 | Fehlt ein ganzes Wort, steht ein Abstand vor … (geschützt). Fehlt ein Wortteil, steht keiner. | `Er␣sagte␣…` → `Er␣sagte⍽…` | W | M | 1 | ✓ | unbelegt |
+| AU04 | Auslassung in Zitaten: […] ohne Abstand innen. | `Zitat␣[␣…␣]␣Ende` → `Zitat␣[…]␣Ende` | F | A | 1 | über LZ04 | SW 213 |
+
+## Schrägstrich, Klammern, Sonderzeichen (SZ)
+
+| ID | Regel | Falsch → Richtig | Stufe | Auto | Ring | Prüfer | Beleg |
+|---|---|---|---|---|---|---|---|
+| SZ01 | Schrägstrich ohne Abstände zwischen einfachen Wörtern. *Der Prüfer meldet nur (Stufe M).* | `Sie␣kommen␣und␣/␣oder␣gehen.` → `Sie␣kommen␣und/oder␣gehen.` | W | H | 1 | ✓ | DUDEN Der Schrägstrich; SW 252; SW 253; DIN5008 [S] |
+| SZ02 | Schrägstrich mit Abständen zwischen mehrteiligen Gliedern. | `Maria␣Müller/Manuela␣Meier` → `Maria␣Müller␣/␣Manuela␣Meier` | H | M | 1 | – | DUDEN Der Schrägstrich; SW 257 |
+| SZ03 | Ein Haarspatium um den Schrägstrich ist optional (optisch zwischen Versalien oder Ziffern). | `2025ǀ/ǀ26` richtig | H | M | 1 | – | unbelegt |
+| SZ04 | & mit Wortabständen. In Firmennamen nach Schreibweise der Firma. | `Müller&Co.` → `Müller␣&␣Co.` | H | H | 1 | ✓ | unbelegt |
+| SZ05 | @, # ohne Abstand an das Folgewort (Handles, Hashtags). *Kein Prüfer; der Prüfer schützt Handles und Hashtags vor allen Regeln.* | – | – | – | 1 | – | unbelegt |
+| SZ06 | Ziffer in Klammer (1): kein Abstand innen. Nach der Klammer Wortabstand. | `Punkt␣(␣1␣)␣gilt` → `Punkt␣(1)␣gilt` | F | A | 1 | über LZ04 | unbelegt |
+| SZ07 | Gradzeichen ° (U+00B0) nicht durch º (U+00BA, Ordinalindikator) oder hochgestellte 0 ersetzen. | `Es␣hat␣20º.` → `Es␣hat␣20°.` | F | A | 1 | ✓ | unbelegt |
+| SZ08 | Multiplikationspunkt · (U+00B7) bzw. ⋅ (U+22C5) mit schmalem Abstand. | – | H | M | 1 | – | unbelegt |
+| SZ09 | Initialen mit schmalem geschütztem Abstand. *Der Prüfer repariert heuristisch (Stufe H). Per Profil abwählbar, wo Namen nie gebunden werden.* | `J.R.R.␣Tolkien` → `J.⸱R.⸱R.␣Tolkien` | W | A | 1 | ✓ | BRINGHURST 2.1.5 |
+| SZ10 | Mehrfache Satzzeichen !!, ??, ?!? sind Stil, aber ,, ist immer ein Tippfehler (oft fälschlich als „). | `,,Text''` → `„Text“` | F | A | 1 | ✓ | unbelegt |
+| SZ11 | Kreuz/Stern bei Lebensdaten: *⸱1900, †⸱1980 (schmal geschützt). *Geprüft wird nur das Kreuz.* | `†␣1980` → `†⸱1980` | H | A | 1 | ✓ teilweise | unbelegt |
+
+## Gesperrter Text und Laufweite im Text (LW)
+
+Im Quelltext nur prüfbar, wo Auszeichnungen sichtbar sind (CSS-Klassen, Zeichenformate, LaTeX-Befehle). Details: satz-und-layout.md.
+
+| ID | Regel | Falsch → Richtig | Stufe | Auto | Ring | Prüfer | Beleg |
+|---|---|---|---|---|---|---|---|
+| LW01 | Versalsatz und Kapitälchen leicht sperren (5–10 % der Schriftgröße bei Lesegrößen; in großen Graden weniger). *Prüfbar in CSS (text-transform: uppercase ohne letter-spacing); kein Prüfer in Etappe 1.* | – | W | H | 1 | – | BRINGHURST 2.1.6 |
+| LW02 | Gemeine nicht sperren. Ausnahme Sperrung als Auszeichnung: dann auch Wortabstände sperren und Ligaturen auflösen. | – | W | H | 1 | – | BRINGHURST 2.1.7 |
+| LW03 | Nachlaufende Laufweite nach dem letzten Buchstaben entfernen (zentrierte oder rechtsbündige Versalzeilen wirken sonst verschoben). | – | H | H | 1 | – | unbelegt |
+| LW04 | Keine Leerzeichen zwischen Buchstaben zum Sperren. *Der Prüfer meldet nur (Stufe M).* | `Titel␣S␣P␣E␣R␣R␣U␣N␣G␣hier` → `Titel␣SPERRUNG␣hier` | F | A | 1 | ✓ | unbelegt |
+
+## Ligaturen an Wortfugen (LI)
+
+| ID | Regel | Falsch → Richtig | Stufe | Auto | Ring | Prüfer | Beleg |
+|---|---|---|---|---|---|---|---|
+| LI01 | Keine Ligatur über die Fuge eines zusammengesetzten Worts und vor Nachsilben wie -fach, -lich, -lein, -los, -ling; erlaubt bleiben fi vor -ig, -in, -isch (streifig, Chefin). Unterbrechen mit ZWNJ U+200C. *Geprüft über eine Liste von Präfixen, nicht über Nachsilben. Duden-Primärregel unbelegt; DT und selnolig widersprechen sich bei -ig/-isch.* | `Die␣Auflage` → `Die␣Auf‸lage` | W | H | 1 | ✓ teilweise | DT Ligaturen; SELNOLIG 2015/10/26 |
+| LI02 | Ligaturen bleiben innerhalb des Wortstamms. | `Offizier` richtig | – | – | 1 | – | unbelegt |
+| LI03 | Bei gesperrtem Text keine Ligaturen (siehe LW02). Browser schalten optionale Ligaturen bei letter-spacing ≠ 0 ab. | – | H | H | 1 | – | BRINGHURST 2.1.7 |
+
+## Französisch (FR)
+
+Bisher nur im Prüfer, jetzt im Lexikon. Quelle laut sprachen.md: Imprimerie nationale (nicht im Wortlaut gelesen).
+
+| ID | Regel | Falsch → Richtig | Stufe | Auto | Ring | Prüfer | Beleg |
+|---|---|---|---|---|---|---|---|
+| FR01 | Französisch: schmaler geschützter Abstand vor ; ! ? | `Bonjour␣!` → `Bonjour⸱!` (fr) | F | A | 1 | ✓ | IN Ponctuation [Z] |
+| FR02 | Französisch: geschützter Wortabstand vor : | `Note␣:␣ceci` → `Note⍽:␣ceci` (fr) | F | A | 1 | ✓ | IN Ponctuation [Z] |
+| FR03 | Französisch: schmaler geschützter Abstand innerhalb « ». | `«␣texte␣»` → `«⸱texte⸱»` (fr) | F | A | 1 | ✓ | IN Guillemets [Z] |
+
+## Umbruchschutz-Kombinationen (UB)
+
+Diese Konstruktionen dürfen nicht über ein Zeilenende getrennt werden; der Prüfer setzt dort geschützte Abstände.
+
+- Zahl + Einheit / Währung / ‹Uhr› / ‹Prozent› (ZE01, ZE02, ZE06)
+- Tag + Monat (ZA07)
+- Initiale + Nachname (SZ09; per Profil abwählbar)
+- Nr., S., §, Abb., Tab. + Zahl (AB03, ZA09)
+- Anrede/Titel + Name (AB03; per Profil abwählbar)
+- Gedankenstrich an das vorangehende Wort (ST01, ST11)
+- Abkürzungsteile (AB02)
+- Einzelbuchstabe oder Ziffer am Satzanfang und ‹à›: Stil, kein Muss; nur bei Flattersatz in schmalen Spalten
+- Auslassungspunkte bei Wortauslassung an das vorherige Wort (AU03)
+
+## Bewusste Ausnahmen (Fehlalarme vermeiden)
+
+3D, 4K, 5G, A4, B2B, 24/7, MP3, H2O, Windows 11, iPhone 16, Versionsnummern v1.2.3, Chemie (CO2 gehört ohnehin CO₂), Software-Einheiten im Code. Adressen, Pfade, Handles, Code und Auszeichnung schützt die Liste ‹schutz›.
+
+## Normen und Sprachen
+
+Wo DIN 5008 (Geschäftskorrespondenz) und Buchtypografie auseinandergehen, sind beide Varianten genannt. DIN 5008 kennt nur ein Leerzeichen; der Satz unterscheidet schmale und geschützte Abstände. Satzparameter je Sprache stehen unter ‹sprachen›, CLDR als Grunddaten, Abweichungen mit Grund. Details: references/sprachen.md.
+
+## Quellen
+
+- **SW**: Schweizerische Bundeskanzlei: Schreibweisungen, 2. Aufl. 2013, korr. 2015 <https://kr-geschaefte.zug.ch/dokumente/11187/3468-2-17179_Beilage2-Schreibweisungen-Bund.pdf>
+- **DIN5008**: DIN 5008:2020-03 Schreib- und Gestaltungsregeln für die Text- und Informationsverarbeitung, 2020-03, Berichtigung 1:2020-07, Normtext kostenpflichtig, nur über Sekundärquellen gelesen. <https://www.uni-passau.de/fileadmin/dokumente/beschaeftigte/kommunikation_marketing/webredaktion/DIN_5008.pdf>
+- **DIN1338**: DIN 1338 Formelschreibweise und Formelsatz, Im Katalog genannt, nicht gelesen.
+- **DUDEN**: Duden, Sprachwissen und Rechtschreibregeln <https://www.duden.de/sprachwissen/rechtschreibregeln>
+- **DT**: Forssman, de Jong: Detailtypografie, Ausgabe unklar (Text nennt QuarkXPress 4, InDesign 2.0)
+- **BRINGHURST**: Robert Bringhurst: The Elements of Typographic Style, Version 3.0
+- **UAX14**: Unicode Standard Annex #14: Unicode Line Breaking Algorithm, Rev. 57, Unicode 18.0.0 <https://www.unicode.org/reports/tr14/>
+- **SELNOLIG**: selnolig (LuaLaTeX), Dokumentation 2015/10/26 <https://ctan.org/pkg/selnolig>
+- **SI**: BIPM: Le Système international d’unités (SI-Broschüre), Im Katalog genannt, nicht gelesen.
+- **IN**: Imprimerie nationale: Lexique des règles typographiques en usage à l’Imprimerie nationale, In sprachen.md genannt, nicht im Wortlaut gelesen.
+- **CLDR**: Unicode CLDR, 49.0.0 (npm cldr-misc-full, cldr-numbers-full) <https://cldr.unicode.org/>

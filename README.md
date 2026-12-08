@@ -1,0 +1,112 @@
+# /feinsatz
+
+**Typografie als Code.** Mikrotypografie prüfen und reparieren: Abstände, Striche, Anführung, Abkürzungen, Zahl und Einheit. Ohne Sprachmodell, mit einsehbaren Regeln und Belegen.
+
+```sh
+pip install feinsatz
+feinsatz init          # feinsatz.json und CI-Vorlage
+feinsatz check         # Tor: Exit 1 bei Fund
+feinsatz fix           # sichere Korrekturen schreiben
+```
+
+```text
+✗ README.md:3  AB01  Mehrteilige Abkürzung braucht Abstand zwischen den Teilen: [z.B.] 10kg → z.⸱B.
+✗ README.md:3  ZE01  Zahl und Einheit „kg“ brauchen Abstand: z.B. [10kg] Mehl → 10⸱kg
+```
+
+## Drei Ringe
+
+| Ring | Was | Befehl |
+|---|---|---|
+| 1 Tor | was eine Maschine ohne Geschmack entscheidet: Abstände, Striche, Anführung, Versalien | `feinsatz check`, `feinsatz fix` |
+| 2 Schrift | technische Güte einer Schrift: Kerning, Kollisionen, Leerzeichenbreiten | `feinsatz schrift <datei>` |
+| 3 Urteil | Schriftwahl, Komposition, Trennung im Einzelfall | Lexikon, nie Tor |
+
+Dazu das abwählbare **Satzbild**: Zeilenmass und Umbruch, im Browser gemessen (`browser/`).
+
+## Einrichten
+
+**GitHub Actions**, eine Zeile im Workflow:
+
+```yaml
+- uses: phtok/feinsatz@v0
+```
+
+`feinsatz init` legt genau diesen Workflow an. Eingaben: `pfade`, `hinweise: true`, `satzbild: true`, `satzbild-ordner`.
+
+**pre-commit:**
+
+```yaml
+- repo: https://github.com/phtok/feinsatz
+  rev: v0.1.0
+  hooks: [{id: feinsatz}]
+```
+
+## feinsatz.json
+
+```json
+{
+  "sprache": "de-CH",
+  "dateien": ["**/*.md", "**/*.html"],
+  "ignorieren": ["archiv/**"],
+  "profil": "typo-profil.json"
+}
+```
+
+| Feld | Standard |
+|---|---|
+| `sprache` | `de`; in HTML gilt `<html lang>` |
+| `dateien` | Markdown und HTML |
+| `ignorieren` | dazu immer `node_modules`, `dist`, `build`, `vendor` und alles aus `.gitignore` |
+| `profil` | keines: alle Regeln, Tor = sicher reparierbar (A), Hinweis = heuristisch (H) |
+
+Sprachen: `de`, `de-CH`, `de-AT`, `en`, `en-GB`, `fr`, `fr-CH`.
+
+## Profil
+
+Ein Profil hält die Entscheide eines Hauses oder Projekts fest; es ändert keine Regel (Schema: `feinsatz/regeln/profil.schema.json`).
+
+```json
+{
+  "id": "mein-haus",
+  "titel": "Hausprofil",
+  "regeln": "1.1.0",
+  "schmal": {"zeichen": "nbsp", "grund": "Schrift ohne U+202F"},
+  "aus": {"regeln": ["SZ09"], "grund": "Namen nie binden"},
+  "nie_melden": [{"regel": "ZE01", "stelle": "\\d(?:px|rem)$", "grund": "CSS-Einheiten"}],
+  "sprachen": {"de": {"als": "de-CH", "grund": "Guillemets nach aussen"}}
+}
+```
+
+## Ausnahmen
+
+| Wo | Wie |
+|---|---|
+| Zeile | Vermerk `feinsatz: aus` irgendwo auf der Zeile, auch im Kommentar |
+| HTML-Element | `data-feinsatz="aus"`, samt Inhalt |
+| immer frei | Code (`pre`, `code`, `kbd`, `samp`, `script`, `style`, Codeblöcke), Adressen, Pfade, Versionsnummern |
+
+## Regeln
+
+87 Regeln in `feinsatz/regeln/regeln.json`: je ID, Ring, Sprachen (BCP 47), Beleg, Beispiele falsch/richtig, prüfbar, reparierbar. Jedes Beispiel ist ein Test.
+
+- `LEXIKON.md`: alle Regeln lesbar, erzeugt mit `feinsatz lexikon`
+- `feinsatz regel ST01`: eine Regel erklären
+- `docs/typopo.md`: Abgleich mit [typopo](https://github.com/surfinzap/typopo)
+
+## Entwickeln
+
+```sh
+python3 tests/test_regeln.py   # Regeldatei und Beispiele
+python3 tests/test_check.py    # Regressionen
+python3 tests/test_tor.py      # leeres Projekt, Verstoss, Korrektur
+feinsatz lexikon --pruefen
+```
+
+Nur Python-Standardbibliothek (ab 3.9). `feinsatz schrift` braucht `pip install 'feinsatz[schrift]'`, das Satzbild Node und `playwright-core`.
+
+## Lizenz
+
+Code MIT (`LICENSE`). Lexikon, also Regeltexte, Beispiele und Belege, CC BY 4.0 (`LICENSE-LEXIKON`).
+
+fein.saetzerei.com

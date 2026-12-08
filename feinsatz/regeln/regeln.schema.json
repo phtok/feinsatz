@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://feinsatz/regeln.schema.json",
+  "title": "/feinsatz · Regeldatei",
+  "description": "Eine Quelle für Lexikon und Prüfer der Mikrotypografie. Lexikon (regeln) CC-BY-4.0, Prüfmuster (pruefungen) MIT.",
+  "type": "object",
+  "required": ["version", "stand", "lizenz", "quellen", "zeichen", "bausteine", "listen", "schutz", "sprachen",
+               "familien", "regeln", "pruefungen"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "stand": {"type": "string", "format": "date"},
+    "lizenz": {
+      "type": "object",
+      "required": ["lexikon", "code"],
+      "properties": {
+        "lexikon": {"const": "CC-BY-4.0"},
+        "code": {"const": "MIT"},
+        "hinweis": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "quellen": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[A-Z][A-Z0-9]*$"},
+      "additionalProperties": {
+        "type": "object",
+        "required": ["titel"],
+        "properties": {
+          "titel": {"type": "string"},
+          "ausgabe": {"type": "string"},
+          "url": {"type": "string", "format": "uri"},
+          "stelle": {"type": "string"},
+          "lizenz": {"type": "string"},
+          "hinweis": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "zeichen": {
+      "description": "Benannte Zeichen; in Mustern als ⟨NAME⟩.",
+      "type": "object",
+      "additionalProperties": {"type": "string", "minLength": 1, "maxLength": 1}
+    },
+    "bausteine": {
+      "description": "Benannte Musterteile; dürfen selbst ⟨…⟩ enthalten.",
+      "type": "object",
+      "additionalProperties": {"type": "string"}
+    },
+    "listen": {
+      "description": "Wortlisten; in Mustern als ⟨oder:name⟩ (Reihenfolge wie hier) oder ⟨oder_lang:name⟩ (längste zuerst).",
+      "type": "object",
+      "additionalProperties": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}
+    },
+    "schutz": {
+      "description": "Bereiche, die keine Regel anfasst (Adressen, Code, Auszeichnung), je Eingabeformat.",
+      "type": "object",
+      "required": ["allgemein", "md", "html", "tex"],
+      "additionalProperties": {"type": "array", "items": {"type": "string"}}
+    },
+    "sprachen": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/bcp47"},
+      "additionalProperties": {"$ref": "#/$defs/sprache"}
+    },
+    "familien": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "titel"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Z]{2}$"},
+          "titel": {"type": "string"},
+          "text": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "regeln": {"type": "array", "items": {"$ref": "#/$defs/regel"}},
+    "pruefungen": {
+      "description": "Ausführbare Prüfungen in Laufreihenfolge. Die Reihenfolge ist Teil der Regel: Spätere sehen das Ergebnis früherer.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/pruefung"}
+    },
+    "anhang": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["titel", "text"],
+        "properties": {"titel": {"type": "string"}, "text": {"type": "string"}},
+        "additionalProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "bcp47": {
+      "description": "Sprachbereich nach BCP 47 / RFC 4647; * = alle.",
+      "type": "string",
+      "pattern": "^(\\*|[a-z]{2,3}(-[A-Z]{2}|-[0-9]{3})?)$"
+    },
+    "id": {"type": "string", "pattern": "^[A-Z]{2}[0-9]{2}$"},
+    "stufe": {"enum": ["F", "W", "H", null]},
+    "auto": {"enum": ["A", "H", "M", null]},
+    "beleg": {
+      "type": "object",
+      "required": ["quelle", "stelle", "art"],
+      "properties": {
+        "quelle": {"type": "string"},
+        "stelle": {"type": "string"},
+        "art": {
+          "description": "P Primärquelle gelesen · S nur Sekundärquelle · Z im Katalog zitiert, nicht nachgeprüft",
+          "enum": ["P", "S", "Z"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "beispiel": {
+      "type": "object",
+      "required": ["sprache"],
+      "anyOf": [{"required": ["falsch"]}, {"required": ["richtig"]}],
+      "properties": {
+        "sprache": {"$ref": "#/$defs/bcp47"},
+        "falsch": {"type": "string"},
+        "richtig": {"type": "string"},
+        "format": {"enum": ["txt", "md", "html", "tex"]}
+      },
+      "additionalProperties": false
+    },
+    "regel": {
+      "type": "object",
+      "required": ["id", "familie", "titel", "regel", "ring", "sprachen", "schwere", "reparierbar", "pruefbar",
+                   "geprueft_von", "beleg", "beispiele"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "familie": {"type": "string", "pattern": "^[A-Z]{2}$"},
+        "titel": {"type": "string"},
+        "regel": {"type": "string"},
+        "ring": {
+          "description": "1 Tor (ohne Geschmack entscheidbar) · 2 Schriftprüfung · 3 Urteil",
+          "enum": [1, 2, 3]
+        },
+        "sprachen": {"type": "array", "items": {"$ref": "#/$defs/bcp47"}, "minItems": 1},
+        "schwere": {"$ref": "#/$defs/stufe"},
+        "reparierbar": {
+          "description": "A sicher automatisch · H heuristisch · M nur melden (nach Katalog)",
+          "$ref": "#/$defs/auto"
+        },
+        "pruefbar": {"enum": ["ja", "teilweise", "nein"]},
+        "geprueft_von": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+        "beleg": {"type": "array", "items": {"$ref": "#/$defs/beleg"}},
+        "beispiele": {"type": "array", "items": {"$ref": "#/$defs/beispiel"}},
+        "hinweis": {"type": "string"}
+      },
+      "if": {"properties": {"pruefbar": {"const": "nein"}}},
+      "then": {"properties": {"geprueft_von": {"maxItems": 0}}},
+      "else": {"properties": {"geprueft_von": {"minItems": 1}, "beispiele": {"minItems": 1}}},
+      "additionalProperties": false
+    },
+    "pruefung": {
+      "type": "object",
+      "required": ["nr", "regel", "schwere", "auto", "meldung"],
+      "properties": {
+        "nr": {"type": "integer", "minimum": 1},
+        "regel": {"$ref": "#/$defs/id"},
+        "schwere": {"enum": ["F", "W", "H"]},
+        "auto": {"enum": ["A", "H", "M"]},
+        "meldung": {"type": "string"},
+        "muster": {"type": "string", "description": "Python-Regex mit Platzhaltern ⟨…⟩"},
+        "ersatz": {"type": "string", "description": "Ersatzvorlage (\\1 für Gruppen, Platzhalter erlaubt)"},
+        "verfahren": {
+          "description": "Benanntes Verfahren im Prüfer, wo ein Ersatz Logik braucht",
+          "enum": ["abkuerzung", "einheit", "waehrung", "paragraf", "zahlengliederung", "gruppen_schmal",
+                   "mischgliederung", "iban", "apostroph_gruppen", "gedankenstrich", "anfuehrung_doppelt",
+                   "anfuehrung_einfach", "mehrfach", "fr_vor_zeichen", "fr_guillemets", "ligatur"]
+        },
+        "sprachen": {"type": "array", "items": {"$ref": "#/$defs/bcp47"}},
+        "ausser": {"type": "array", "items": {"$ref": "#/$defs/bcp47"}},
+        "formate": {"type": "array", "items": {"enum": ["txt", "md", "html", "tex"]}},
+        "flags": {"type": "array", "items": {"enum": ["M", "S", "I"]}},
+        "je": {"type": "string", "description": "Eine Prüfung je Eintrag dieser Liste"},
+        "zeichen": {"type": "array", "items": {"type": "string"}},
+        "meldungen": {"type": "object", "additionalProperties": {"type": "string"}},
+        "kontext": {"type": "string"},
+        "plz_folge": {"type": "string"},
+        "zaehlwort": {"type": "string"},
+        "jahre": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
+        "gegenstueck": {"type": "string"},
+        "anschluss": {"type": "string"},
+        "ausnahmen": {"type": "string"},
+        "mindestlaenge": {"type": "integer"}
+      },
+      "anyOf": [{"required": ["muster"]}, {"required": ["verfahren", "je"]}],
+      "additionalProperties": false
+    },
+    "sprache": {
+      "type": "object",
+      "required": ["name", "cldr"],
+      "properties": {
+        "name": {"type": "string"},
+        "wie": {"$ref": "#/$defs/bcp47", "description": "Satzparameter wie diese Sprache"},
+        "cldr": {
+          "description": "Grunddaten aus CLDR (delimiters, symbols-numberSystem-latn)",
+          "type": "object",
+          "required": ["anfuehrung", "dezimal", "gruppe"],
+          "properties": {
+            "anfuehrung": {"type": "array", "items": {"type": "string"}, "minItems": 4, "maxItems": 4},
+            "dezimal": {"type": "string"},
+            "gruppe": {"type": "string"}
+          },
+          "additionalProperties": false
+        },
+        "anfuehrung": {"type": "array", "items": {"type": "string"}, "minItems": 4, "maxItems": 4,
+                       "description": "aussen auf, aussen zu, innen auf, innen zu"},
+        "klammern_auf": {"type": "string"},
+        "klammern_zu": {"type": "string"},
+        "satzzeichen_ohne_abstand": {"type": "string", "description": "Musterteil: Satzzeichen ohne Abstand davor"},
+        "gedankenstrich": {"enum": ["halbgeviert", "geviert"]},
+        "zahl": {
+          "type": "object",
+          "properties": {"dezimal": {"type": "string"}, "gruppe": {"type": "string"},
+                         "betrag_dezimal": {"type": "string"}},
+          "additionalProperties": false
+        },
+        "varianten": {"type": "object", "additionalProperties": {"type": "object"}},
+        "abweichungen": {
+          "description": "Wo die Satzparameter von CLDR abweichen, mit Grund und Beleg",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["feld", "cldr", "hier", "grund", "beleg"],
+            "properties": {
+              "feld": {"type": "string"},
+              "cldr": {"type": "string"},
+              "hier": {"type": "string"},
+              "grund": {"type": "string"},
+              "beleg": {"type": "array", "items": {"$ref": "#/$defs/beleg"}}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "if": {"not": {"required": ["wie"]}},
+      "then": {"required": ["anfuehrung", "klammern_auf", "klammern_zu", "satzzeichen_ohne_abstand", "gedankenstrich"]},
+      "additionalProperties": false
+    }
+  }
+}

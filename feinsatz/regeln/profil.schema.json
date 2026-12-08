@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://feinsatz/profil.schema.json",
+  "title": "/feinsatz · Profil",
+  "description": "Entscheide eines Hauses oder Projekts über den Regeln: was aus ist, was nie gemeldet wird, wie eine Sprache läuft. Ein Profil ändert keine Regel.",
+  "type": "object",
+  "required": ["id", "titel", "regeln"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "titel": {"type": "string"},
+    "regeln": {"type": "string", "description": "Version der Regeldatei, gegen die das Profil geschrieben ist"},
+    "schmal": {
+      "type": "object", "required": ["zeichen", "grund"], "additionalProperties": false,
+      "properties": {"zeichen": {"enum": ["nnbsp", "nbsp", "thin-wj"]}, "grund": {"type": "string"}}
+    },
+    "sprachen": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object", "required": ["grund"], "additionalProperties": false,
+        "properties": {
+          "als": {"type": "string", "description": "Diese Sprache läuft mit den Satzparametern von …"},
+          "ohne": {"$ref": "#/$defs/ids"},
+          "grund": {"type": "string"}
+        }
+      }
+    },
+    "tor": {"enum": ["A", "H"], "description": "Funde dieser Stufe sind rot"},
+    "bericht": {"enum": ["H", "M"], "description": "Funde dieser Stufe nur als Bericht"},
+    "aus": {"$ref": "#/$defs/liste"},
+    "aus_in_skripten": {"$ref": "#/$defs/liste"},
+    "gedankenstrich": {
+      "type": "object", "required": ["geviert_erlaubt", "grund"], "additionalProperties": false,
+      "properties": {"geviert_erlaubt": {"type": "boolean"}, "meldung": {"type": "string"}, "grund": {"type": "string"}}
+    },
+    "nie_melden": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["regel", "grund"], "additionalProperties": false,
+        "properties": {
+          "regel": {"$ref": "#/$defs/id"},
+          "auto": {"enum": ["A", "H", "M"]},
+          "stelle": {"type": "string", "description": "Muster (search) auf die Fundstelle"},
+          "umfeld": {"type": "string", "description": "Muster (match) auf die Fundstelle samt einem Zeichen davor, drei danach"},
+          "grund": {"type": "string"}
+        }
+      }
+    },
+    "ausnahmen": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"vermerk": {"type": "string"}, "attribut": {"type": "string"}, "grund": {"type": "string"}}
+    },
+    "entscheide": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "text"], "additionalProperties": false,
+        "properties": {"id": {"type": "string"}, "text": {"type": "string"}, "pruefer": {"type": "string"}}
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Z]{2}[0-9]{2}$"},
+    "ids": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+    "liste": {
+      "type": "object", "required": ["regeln", "grund"], "additionalProperties": false,
+      "properties": {"regeln": {"$ref": "#/$defs/ids"}, "grund": {"type": "string"}}
+    }
+  }
+}
