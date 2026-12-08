@@ -1,0 +1,221 @@
+"""feinsatz – Typografie als Code.
+
+  feinsatz check [pfad …]      Tor: Ring 1 prüfen, Exit 1 bei Fund
+  feinsatz fix [pfad …]        sichere Korrekturen schreiben
+  feinsatz init                feinsatz.json und CI-Vorlage anlegen
+  feinsatz regel <ID>          eine Regel erklären
+  feinsatz schrift <datei>     Ring 2: Kerning und Zurichtung einer Schrift
+  feinsatz lexikon [--pruefen] LEXIKON.md aus der Regeldatei
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+
+from . import __version__
+from . import kern as mt
+from .konfig import DATEI, VORLAGE, Konfig
+from .satz import Satz, format_von
+
+GRUEN, ROT, GRAU, AUS = "\033[32m", "\033[31m", "\033[90m", "\033[0m"
+
+
+def _farbe(s, f):
+    return f"{f}{s}{AUS}" if sys.stdout.isatty() and not os.environ.get("NO_COLOR") else s
+
+
+def _rel(p: Path) -> str:
+    try:
+        return p.relative_to(Path.cwd()).as_posix()
+    except ValueError:
+        return p.as_posix()
+
+
+def _konfig(a) -> Konfig:
+    return Konfig.finden(Path.cwd(), a.profil)
+
+
+def _texte(a, k):
+    """(Name, Rohtext, Format) je Ziel; ‹-› liest stdin."""
+    if a.pfade == ["-"]:
+        yield "-", sys.stdin.read(), a.format_ or "md", None
+        return
+    for d in k.finden_dateien(a.pfade):
+        yield _rel(d), d.read_text(encoding="utf-8"), a.format_ or format_von(d), d
+
+
+# ------------------------------------------------------------------ check
+def check(a) -> int:
+    k = _konfig(a)
+    satz = Satz(k.profil, a.sprache or k.sprache)
+    github = os.environ.get("GITHUB_ACTIONS") == "true"
+    tor = bericht = dateien = 0
+    ausgabe = []
+    for name, roh, fmt, _ in _texte(a, k):
+        dateien += 1
+        for f in sorted(satz.pruefen(roh, fmt), key=lambda f: (f.line, f.rule)):
+            if f.stufe == "bericht" and not a.hinweise:
+                continue
+            tor += f.stufe == "tor"
+            bericht += f.stufe == "bericht"
+            e = {"datei": name, "zeile": f.line, "regel": f.rule, "stufe": f.stufe,
+                 "schwere": f.severity, "meldung": f.message, "stelle": f.found,
+                 "vorschlag": f.suggestion}
+            ausgabe.append(e)
+            if a.json:
+                continue
+            marke = _farbe("✗", ROT) if f.stufe == "tor" else _farbe("·", GRAU)
+            vor = f" → {f.suggestion}" if f.suggestion is not None else ""
+            print(f"{marke} {name}:{f.line}  {f.rule}  {f.message}: {f.found}{vor}")
+            if github and f.stufe == "tor":
+                print(f"::error file={name},line={f.line},title=feinsatz {f.rule}::{f.message}: {f.found}{vor}")
+    if a.json:
+        print(json.dumps(ausgabe, ensure_ascii=False, indent=1))
+        return 1 if tor else 0
+    if tor:
+        print(_farbe(f"\n{tor} Fund{'e' if tor != 1 else ''} im Tor", ROT)
+              + f" ({dateien} Datei{'en' if dateien != 1 else ''}). Reparieren: feinsatz fix")
+        return 1
+    zusatz = f", {bericht} Hinweis{'e' if bericht != 1 else ''}" if bericht else ""
+    print(_farbe("✓", GRUEN) + f" feinsatz: {dateien} Datei{'en' if dateien != 1 else ''} geprüft{zusatz}")
+    return 0
+
+
+# ------------------------------------------------------------------ fix
+def fix(a) -> int:
+    k = _konfig(a)
+    satz = Satz(k.profil, a.sprache or k.sprache)
+    gesamt = 0
+    for name, roh, fmt, pfad in _texte(a, k):
+        neu, zahl = satz.reparieren(roh, fmt, heuristisch=a.heuristisch)
+        if pfad is None:
+            sys.stdout.write(neu)
+            continue
+        if neu != roh:
+            pfad.write_text(neu, encoding="utf-8")
+            print(f"{zahl:>4}  {name}")
+            gesamt += zahl
+    if a.pfade != ["-"]:
+        print(f"{gesamt} Korrektur{'en' if gesamt != 1 else ''}" if gesamt else "nichts zu reparieren")
+    return 0
+
+
+# ------------------------------------------------------------------ init
+WORKFLOW = """name: feinsatz
+on: [push, pull_request]
+jobs:
+  feinsatz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: phtok/feinsatz@v0
+"""
+
+
+def init(a) -> int:
+    wurzel = Path.cwd()
+    datei = wurzel / DATEI
+    if datei.exists() and not a.ueberschreiben:
+        print(f"{DATEI} gibt es schon")
+    else:
+        d = dict(VORLAGE, sprache=a.sprache or "de")
+        datei.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"angelegt: {DATEI}")
+    if a.ci == "github":
+        wf = wurzel / ".github" / "workflows" / "feinsatz.yml"
+        if wf.exists() and not a.ueberschreiben:
+            print(f"{_rel(wf)} gibt es schon")
+        else:
+            wf.parent.mkdir(parents=True, exist_ok=True)
+            wf.write_text(WORKFLOW, encoding="utf-8")
+            print(f"angelegt: {_rel(wf)}")
+    return 0
+
+
+# ------------------------------------------------------------------ regel
+def regel(a) -> int:
+    rid = a.id.upper()
+    r = next((r for r in mt.REGELN["regeln"] if r["id"] == rid), None)
+    if r is None:
+        print(f"Regel {rid} gibt es nicht. Alle Regeln: LEXIKON.md")
+        return 2
+    print(f"{r['id']}  {r['regel']}")
+    if r.get("hinweis"):
+        print(f"    {r['hinweis']}")
+    for b in r["beispiele"]:
+        land = "" if b["sprache"] in ("de", "*") else f" ({b['sprache']})"
+        if "falsch" in b and "richtig" in b:
+            print(f"    {mt.vis(b['falsch'])} → {mt.vis(b['richtig'])}{land}")
+        elif "falsch" in b:
+            print(f"    falsch: {mt.vis(b['falsch'])}{land}")
+        else:
+            print(f"    richtig: {mt.vis(b['richtig'])}{land}")
+    print(f"    Ring {r['ring']} · prüfbar: {r['pruefbar']} · reparierbar: {r['reparierbar'] or '–'}")
+    for b in r["beleg"]:
+        print(f"    Beleg: {b['quelle']} {b['stelle'] or ''}".rstrip())
+    return 0
+
+
+# ------------------------------------------------------------------ main
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="feinsatz", description="Typografie als Code",
+                                 formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
+    ap.add_argument("--version", action="version", version=f"feinsatz {__version__}")
+    sub = ap.add_subparsers(dest="befehl", required=True)
+
+    def gemeinsam(p):
+        p.add_argument("pfade", nargs="*", help="Dateien oder Ordner; ‹-› liest stdin")
+        p.add_argument("--sprache", help="Standardsprache (BCP 47), sonst feinsatz.json oder de")
+        p.add_argument("--profil", help="Profil (JSON nach profil.schema.json)")
+        p.add_argument("--format", dest="format_", choices=["md", "html", "tex", "txt"],
+                       help="sonst aus der Dateiendung")
+
+    p = sub.add_parser("check", help="Ring 1 prüfen (Tor)")
+    gemeinsam(p)
+    p.add_argument("--hinweise", action="store_true", help="auch Hinweise (heuristisch) zeigen")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(f=check)
+
+    p = sub.add_parser("fix", help="sichere Korrekturen schreiben")
+    gemeinsam(p)
+    p.add_argument("--heuristisch", action="store_true", help="auch heuristische Korrekturen")
+    p.set_defaults(f=fix)
+
+    p = sub.add_parser("init", help="feinsatz.json und CI-Vorlage anlegen")
+    p.add_argument("--sprache")
+    p.add_argument("--ci", choices=["github", "keine"], default="github")
+    p.add_argument("--ueberschreiben", action="store_true")
+    p.set_defaults(f=init)
+
+    p = sub.add_parser("regel", help="eine Regel erklären")
+    p.add_argument("id")
+    p.set_defaults(f=regel)
+
+    p = sub.add_parser("schrift", help="Ring 2: Schrift prüfen (braucht feinsatz[schrift])",
+                       add_help=False)
+    p.add_argument("rest", nargs=argparse.REMAINDER)
+    p.set_defaults(f=lambda a: _schrift(a.rest))
+
+    p = sub.add_parser("lexikon", help="LEXIKON.md aus der Regeldatei")
+    p.add_argument("--pruefen", action="store_true")
+    p.set_defaults(f=lambda a: _lexikon(a))
+
+    a = ap.parse_args(argv)
+    return a.f(a)
+
+
+def _schrift(rest):
+    from . import schrift
+    return schrift.main(rest)
+
+
+def _lexikon(a):
+    from . import lexikon
+    return lexikon.main(["--pruefen"] if a.pruefen else [])
+
+
+if __name__ == "__main__":
+    sys.exit(main())

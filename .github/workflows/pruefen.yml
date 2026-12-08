@@ -1,0 +1,24 @@
+name: pruefen
+on: [push, pull_request]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install jsonschema
+      - run: python3 tests/test_regeln.py
+      - run: python3 tests/test_check.py
+      - run: python3 tests/test_tor.py
+      - run: python3 -m feinsatz lexikon --pruefen
+  selbst:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./

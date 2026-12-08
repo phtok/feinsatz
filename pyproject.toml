@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "feinsatz"
+dynamic = ["version"]
+description = "Typografie als Code: Mikrotypografie prüfen und reparieren"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT (Code), CC-BY-4.0 (Lexikon)"}
+keywords = ["typografie", "typography", "mikrotypografie", "lint", "nbsp"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Natural Language :: German",
+  "Topic :: Text Processing :: Markup",
+]
+dependencies = []
+
+[project.optional-dependencies]
+schrift = ["fonttools>=4.40", "uharfbuzz>=0.37"]
+
+[project.scripts]
+feinsatz = "feinsatz.cli:main"
+
+[project.urls]
+Homepage = "https://fein.saetzerei.com"
+Source = "https://github.com/phtok/feinsatz"
+
+[tool.setuptools]
+packages = ["feinsatz"]
+
+[tool.setuptools.package-data]
+feinsatz = ["regeln/*.json"]
+
+[tool.setuptools.dynamic]
+version = {attr = "feinsatz.__version__"}
