@@ -20,7 +20,7 @@ feinsatz fix           # sichere Korrekturen schreiben
 |---|---|---|
 | 1 Tor | was eine Maschine ohne Geschmack entscheidet: Abstände, Striche, Anführung, Versalien | `feinsatz check`, `feinsatz fix` |
 | 2 Schrift | technische Güte einer Schrift: Kerning, Kollisionen, Leerzeichenbreiten | `feinsatz schrift <datei>` |
-| 3 Urteil | Schriftwahl, Komposition, Trennung im Einzelfall | Lexikon, nie Tor |
+| 3 Urteil | Schriftwahl, Komposition, Trennung im Einzelfall | Lexikon, Agentin Typografin; nie Tor |
 
 Dazu das abwählbare **Satzbild**: Zeilenmass und Umbruch, im Browser gemessen (`browser/`).
 
@@ -33,6 +33,25 @@ Dazu das abwählbare **Satzbild**: Zeilenmass und Umbruch, im Browser gemessen (
 ```
 
 `feinsatz init` legt genau diesen Workflow an. Eingaben: `pfade`, `hinweise: true`, `satzbild: true`, `satzbild-ordner`.
+
+**Claude Code**, als Plugin:
+
+```text
+/plugin install feinsatz --marketplace phtok/feinsatz
+```
+
+Oder in zwei Schritten: `/plugin marketplace add phtok/feinsatz`, dann `/plugin install feinsatz@feinsatz`.
+`feinsatz init --claude` trägt das Plugin in `.claude/settings.json` ein; wer das Repo öffnet, bekommt es angeboten.
+
+| Teil | Was |
+|---|---|
+| `/feinsatz` | prüfen (leer oder Pfad), `reparieren`, `erklären <ID oder Text>`, `einrichten` |
+| Skill `mikrotypografie` | Regeln, Leerzeichen je Ausgabeformat, Schrift, Satz und Layout, Umsetzung in CSS, InDesign, LaTeX |
+| Agentin `korrektor` | Ring 1 und 2: Durchsicht samt Hinweisen im Kontext, Schriftprüfung |
+| Agentin `typografin` | Ring 3: Urteil mit Gründen, ändert nichts |
+| Hook | repariert nach jedem Schreiben Ring 1 still in der Datei, nur in Projekten mit `feinsatz.json` |
+
+Das Plugin bringt `feinsatz` mit (`bin/feinsatz`); es braucht nur Python ab 3.10.
 
 **pre-commit:**
 
@@ -100,6 +119,8 @@ Ein Profil hält die Entscheide eines Hauses oder Projekts fest; es ändert kein
 python3 tests/test_regeln.py   # Regeldatei und Beispiele
 python3 tests/test_check.py    # Regressionen
 python3 tests/test_tor.py      # leeres Projekt, Verstoss, Korrektur
+python3 tests/test_plugin.py   # Plugin: Manifest, Starter, Hook, init --claude
+claude plugin validate .
 feinsatz lexikon --pruefen
 ```
 

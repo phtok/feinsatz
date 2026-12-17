@@ -206,9 +206,11 @@ class Satz:
         ziel = [f for f in ck.findings if any(self.gilt(f, s) for s in stufen) and f.suggestion is not None]
         if not ziel:
             return text, 0
-        # Abgewählte Stellen plombieren, damit die Reparatur sie nicht anfasst
+        # Abgewählte Stellen plombieren, damit die Reparatur sie nicht anfasst.
+        # Nur Stufen, die die Reparatur schreibt: eine Plombe auf einem blossen
+        # Hinweis (ST03 auf ‹10-12›) verdeckte sonst den Nachbarn (ZE01 ‹12 Uhr›).
         plomben = sorted({f.stelle[:2] for f in ck.findings
-                          if f.auto in ("A", "H") and f.suggestion is not None
+                          if f.auto in stufen and f.suggestion is not None
                           and not any(self.gilt(f, s) for s in stufen)})
         teile, i, gesetzt = [], 0, []
         for a, b in plomben:

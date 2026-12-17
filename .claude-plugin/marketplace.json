@@ -1,0 +1,17 @@
+{
+  "name": "feinsatz",
+  "owner": {
+    "name": "sætzerei",
+    "url": "https://fein.saetzerei.com"
+  },
+  "metadata": {
+    "description": "/feinsatz · Typografie als Code: Mikrotypografie prüfen, reparieren, erklären"
+  },
+  "plugins": [
+    {
+      "name": "feinsatz",
+      "source": "./",
+      "description": "Typografie als Code: Mikrotypografie prüfen, reparieren, erklären"
+    }
+  ]
+}

@@ -91,11 +91,21 @@ def regel_und_json():
         soll("json", code == 1 and json.loads(aus)[0]["regel"] == "ST01", aus)
 
 
+def fix_macht_gruen():
+    """Ein Hinweis neben einem Torfund darf dessen Reparatur nicht verdecken (ST03 ‹10-12› neben ZE01 ‹12 Uhr›)."""
+    satz = Satz()
+    for text in ["dauert 10-12 Uhr lang.\n", 'Er kommt 10-12 Uhr - "leider".\n']:
+        neu, _ = satz.reparieren(text, "md")
+        rest = [f.rule for f in satz.pruefen(neu, "md") if f.stufe == "tor"]
+        soll(f"fix → grün: {text!r}", not rest and "12\u202fUhr" in neu and "10-12" in neu, repr(neu) + str(rest))
+
+
 if __name__ == "__main__":
     kriterium(mit_git=True)
     kriterium(mit_git=False)
     profil_und_ausnahmen()
     regel_und_json()
+    fix_macht_gruen()
     for f in FEHLER:
         print("FEHLER", f)
     print(f"Tor: {'alle Proben bestanden' if not FEHLER else str(len(FEHLER)) + ' Fehler'}")
