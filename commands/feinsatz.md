@@ -16,7 +16,9 @@ Geschmack entscheidet). Er kommt mit diesem Plugin und braucht nur Python ab
 feinsatz <befehl> …
 ```
 
-Findet die Shell `feinsatz` nicht, nimm `python3 "${CLAUDE_PLUGIN_ROOT}/bin/feinsatz" <befehl> …`.
+Exit 1 bei `check` heisst „Funde im Tor“, kein Fehler des Werkzeugs: nicht
+mit `||` auf einen zweiten Aufruf verketten. Nur wenn `command -v feinsatz`
+nichts findet, nimm `python3 "${CLAUDE_PLUGIN_ROOT}/bin/feinsatz" <befehl> …`.
 Steht dort kein Pfad, such den Starter mit
 `ls ~/.claude/plugins/cache/*/feinsatz/*/bin/feinsatz` und nimm den neuesten.
 
