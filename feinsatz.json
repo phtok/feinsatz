@@ -1,0 +1,5 @@
+{
+  "sprache": "de",
+  "dateien": ["**/*.md", "**/*.markdown", "**/*.html", "**/*.htm"],
+  "ignorieren": ["skills/*/references/**"]
+}

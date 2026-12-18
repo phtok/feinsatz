@@ -2,7 +2,7 @@
 
   feinsatz check [pfad …]      Tor: Ring 1 prüfen, Exit 1 bei Fund
   feinsatz fix [pfad …]        sichere Korrekturen schreiben
-  feinsatz init                feinsatz.json und CI-Vorlage anlegen
+  feinsatz init [--claude]     feinsatz.json und CI-Vorlage anlegen; --claude: Plugin fürs Repo
   feinsatz regel <ID>          eine Regel erklären
   feinsatz schrift <datei>     Ring 2: Kerning und Zurichtung einer Schrift
   feinsatz lexikon [--pruefen] LEXIKON.md aus der Regeldatei
@@ -132,7 +132,31 @@ def init(a) -> int:
             wf.parent.mkdir(parents=True, exist_ok=True)
             wf.write_text(WORKFLOW, encoding="utf-8")
             print(f"angelegt: {_rel(wf)}")
+    if a.claude:
+        _claude_eintragen(wurzel / ".claude" / "settings.json")
     return 0
+
+
+MARKTPLATZ = {"feinsatz": {"source": {"source": "github", "repo": "phtok/feinsatz"}}}
+
+
+def _claude_eintragen(datei: Path) -> None:
+    """Plugin in .claude/settings.json des Projekts: wer das Repo öffnet, bekommt es angeboten."""
+    try:
+        d = json.loads(datei.read_text(encoding="utf-8")) if datei.exists() else {}
+    except json.JSONDecodeError:
+        print(f"{_rel(datei)} ist kein gültiges JSON; nichts eingetragen")
+        return
+    vorher = json.dumps(d, sort_keys=True)
+    d.setdefault("extraKnownMarketplaces", {}).update(
+        {k: v for k, v in MARKTPLATZ.items() if k not in d["extraKnownMarketplaces"]})
+    d.setdefault("enabledPlugins", {}).setdefault("feinsatz@feinsatz", True)
+    if json.dumps(d, sort_keys=True) == vorher:
+        print(f"{_rel(datei)}: Plugin schon eingetragen")
+        return
+    datei.parent.mkdir(parents=True, exist_ok=True)
+    datei.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"eingetragen: Plugin feinsatz in {_rel(datei)}")
 
 
 # ------------------------------------------------------------------ regel
@@ -188,6 +212,7 @@ def main(argv=None) -> int:
     p.add_argument("--sprache")
     p.add_argument("--ci", choices=["github", "keine"], default="github")
     p.add_argument("--ueberschreiben", action="store_true")
+    p.add_argument("--claude", action="store_true", help="Plugin in .claude/settings.json eintragen")
     p.set_defaults(f=init)
 
     p = sub.add_parser("regel", help="eine Regel erklären")

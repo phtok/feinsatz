@@ -1,0 +1,17 @@
+{
+  "description": "Nach dem Schreiben reparieren: Ring 1 still in der eben geschriebenen Datei, nur in Projekten mit feinsatz.json",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/nach_schreiben.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "feinsatz",
+  "version": "0.1.0",
+  "description": "Typografie als Code: Mikrotypografie prüfen, reparieren, erklären. Befehl /feinsatz, Skill Mikrotypografie, Agentinnen Typografin und Korrektor, Hook nach dem Schreiben.",
+  "author": {"name": "sætzerei", "url": "https://fein.saetzerei.com"},
+  "homepage": "https://fein.saetzerei.com",
+  "repository": "https://github.com/phtok/feinsatz",
+  "license": "MIT",
+  "keywords": ["typografie", "typography", "mikrotypografie", "lint", "nbsp"]
+}
