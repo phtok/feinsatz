@@ -1,6 +1,6 @@
 {
   "name": "feinsatz-satzbild",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "/feinsatz · Satzbild: Zeilenmass und Umbruch im Browser messen",
   "type": "module",
   "bin": { "feinsatz-satzbild": "satzbild.mjs" },

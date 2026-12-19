@@ -1,7 +1,7 @@
 {
   "$schema": "./regeln.schema.json",
-  "version": "1.1.0",
-  "stand": "2026-12-08",
+  "version": "1.1.1",
+  "stand": "2026-12-19",
   "lizenz": {
     "lexikon": "CC-BY-4.0",
     "code": "MIT",
@@ -10,7 +10,7 @@
   "quellen": {
     "SW": {
       "titel": "Schweizerische Bundeskanzlei: Schreibweisungen",
-      "ausgabe": "2. Aufl. 2013, korr. 2015",
+      "ausgabe": "2.\u00a0Aufl.\u00a02013, korr. 2015",
       "url": "https://kr-geschaefte.zug.ch/dokumente/11187/3468-2-17179_Beilage2-Schreibweisungen-Bund.pdf",
       "stelle": "Randziffer"
     },
@@ -910,7 +910,7 @@
       "id": "LZ02",
       "familie": "LZ",
       "titel": "Kein Abstand vor Satzzeichen",
-      "regel": "Kein Leerzeichen vor , . ; : ! ? ) ] } und vor schließenden Anführungen.",
+      "regel": "Kein Leerzeichen vor `,` `.` `;` `:` `!` `?` `)` `]` `}` und vor schließenden Anführungen.",
       "ring": 1,
       "sprachen": [
         "*"
@@ -943,7 +943,7 @@
       "id": "LZ03",
       "familie": "LZ",
       "titel": "Abstand nach Satzzeichen",
-      "regel": "Nach , ; : . ! ? folgt ein Leerzeichen, außer vor Ziffern (Dezimalzahl, Uhrzeit), in Abkürzungen, URLs, Dateinamen.",
+      "regel": "Nach `,` `;` `:` `.` `!` `?` folgt ein Leerzeichen, außer vor Ziffern (Dezimalzahl, Uhrzeit), in Abkürzungen, URLs, Dateinamen.",
       "ring": 1,
       "sprachen": [
         "*"
@@ -1587,7 +1587,7 @@
       "id": "ZE07",
       "familie": "ZE",
       "titel": "Glatter Betrag mit Halbgeviertstrich",
-      "regel": "Glatte Beträge: 10,– € bzw. in der Schweiz Fr. 10.– (Halbgeviertstrich, nicht Bindestrich).",
+      "regel": "Glatte Beträge: 10,–\u202f€ bzw. in der Schweiz Fr.\u202f10.– (Halbgeviertstrich, nicht Bindestrich).",
       "ring": 1,
       "sprachen": [
         "de"
@@ -1627,7 +1627,7 @@
       "id": "ZE08",
       "familie": "ZE",
       "titel": "Uhrzeit",
-      "regel": "Uhrzeit: DIN 5008 14:30 Uhr; in der Schweiz 14.30 Uhr, der Doppelpunkt ist ausgeschlossen. Vor ‹Uhr› geschützt.",
+      "regel": "Uhrzeit: DIN\u00a05008 14:30\u202fUhr; in der Schweiz 14.30\u202fUhr, der Doppelpunkt ist ausgeschlossen. Vor ‹Uhr› geschützt.",
       "ring": 1,
       "sprachen": [
         "de",
@@ -1799,7 +1799,7 @@
       "id": "ZE14",
       "familie": "ZE",
       "titel": "Zoll und Fuß",
-      "regel": "Zoll und Fuß: ″ und ′, nicht \" und '.",
+      "regel": "Zoll und Fuß: `″` und `′`, nicht `\"` und `'`.",
       "ring": 1,
       "sprachen": [
         "*"
@@ -2069,7 +2069,7 @@
           "richtig": "im 20.\u00a0Jahrhundert"
         }
       ],
-      "hinweis": "Geprüft vor einer Liste von Substantiven (Auflage, Jahrhundert, Platz u. a.), nicht bei römischen Zahlen."
+      "hinweis": "Geprüft vor einer Liste von Substantiven (Auflage, Jahrhundert, Platz u.\u202fa.), nicht bei römischen Zahlen."
     },
     {
       "id": "ZA09",
@@ -2158,7 +2158,7 @@
       "id": "ST01",
       "familie": "ST",
       "titel": "Gedankenstrich",
-      "regel": "Gedankenstrich ist der Halbgeviertstrich – (U+2013) mit Wortabstand davor und danach. Der Abstand vor dem Strich ist geschützt, damit der Strich nicht am Zeilenanfang steht.",
+      "regel": "Gedankenstrich ist der Halbgeviertstrich `–` (U+2013) mit Wortabstand davor und danach. Der Abstand vor dem Strich ist geschützt, damit der Strich nicht am Zeilenanfang steht.",
       "ring": 1,
       "sprachen": [
         "de",
@@ -2200,7 +2200,7 @@
       "id": "ST02",
       "familie": "ST",
       "titel": "Kein Geviertstrich im Deutschen",
-      "regel": "Geviertstrich — (U+2014) ist im Deutschen als Gedankenstrich unüblich. Erlaubt in Tabellen als Leerfeld und als Strich im US-Englischen.",
+      "regel": "Geviertstrich `—` (U+2014) ist im Deutschen als Gedankenstrich unüblich. Erlaubt in Tabellen als Leerfeld und als Strich im US-Englischen.",
       "ring": 1,
       "sprachen": [
         "de",
@@ -2226,7 +2226,7 @@
       "id": "ST03",
       "familie": "ST",
       "titel": "Bis-Strich ohne Abstand",
-      "regel": "Bis-Strich ist – ohne Abstände bei einfachen Gliedern. DIN 5008 setzt ihn mit Abständen (7 – 10 Euro); im Satz und nach Bundeskanzlei ohne.",
+      "regel": "Bis-Strich ist `–` ohne Abstände bei einfachen Gliedern. DIN\u00a05008 setzt ihn mit Abständen (7\u00a0–\u00a010\u202fEuro); im Satz und nach Bundeskanzlei ohne.",
       "ring": 1,
       "sprachen": [
         "*"
@@ -2290,7 +2290,7 @@
       "beispiele": [
         {
           "sprache": "de",
-          "richtig": "1.\u00a0Januar – 31.\u00a0März"
+          "richtig": "1.\u00a0Januar\u00a0– 31.\u00a0März"
         }
       ]
     },
@@ -2298,7 +2298,7 @@
       "id": "ST05",
       "familie": "ST",
       "titel": "Streckenstrich",
-      "regel": "Streckenstrich – ohne Abstände.",
+      "regel": "Streckenstrich `–` ohne Abstände.",
       "ring": 1,
       "sprachen": [
         "de"
@@ -2326,7 +2326,7 @@
       "id": "ST06",
       "familie": "ST",
       "titel": "Gegen-Strich",
-      "regel": "‹gegen› mit – und Abständen.",
+      "regel": "‹gegen› mit `–` und Abständen.",
       "ring": 1,
       "sprachen": [
         "de"
@@ -2350,7 +2350,7 @@
       "id": "ST07",
       "familie": "ST",
       "titel": "Bindestrich und Ergänzungsstrich",
-      "regel": "Bindestrich - (U+002D) ohne Abstände, Ergänzungsstrich mit Abstand danach.",
+      "regel": "Bindestrich `-` (U+002D) ohne Abstände, Ergänzungsstrich mit Abstand danach.",
       "ring": 1,
       "sprachen": [
         "de"
@@ -2378,7 +2378,7 @@
       "id": "ST08",
       "familie": "ST",
       "titel": "Kein Doppel-Bindestrich",
-      "regel": "Doppel-Bindestrich -- ist kein Strich.",
+      "regel": "Doppel-Bindestrich `--` ist kein Strich.",
       "ring": 1,
       "sprachen": [
         "*"
@@ -2472,7 +2472,7 @@
       "id": "ST12",
       "familie": "ST",
       "titel": "Kein Bis-Strich nach von, vom, zwischen",
-      "regel": "Kein Bis-Strich nach ‹von›/‹vom›/‹zwischen›: entweder ‹von … bis› oder Strich allein.",
+      "regel": "Kein Bis-Strich nach ‹von›/‹vom›/‹zwischen›: entweder ‹von\u00a0… bis› oder Strich allein.",
       "ring": 1,
       "sprachen": [
         "de"
@@ -2502,7 +2502,7 @@
       "id": "AZ01",
       "familie": "AZ",
       "titel": "Keine Zollzeichen als Anführung",
-      "regel": "Keine Zoll-Zeichen \" ' als Anführungen.",
+      "regel": "Keine Zoll-Zeichen `\"` `'` als Anführungen.",
       "ring": 1,
       "sprachen": [
         "*"
@@ -2542,7 +2542,7 @@
       "id": "AZ02",
       "familie": "AZ",
       "titel": "Deutsche Anführung",
-      "regel": "Deutsche Anführungen: „ (U+201E) unten öffnend, “ (U+201C) oben schließend. Die englische Form “…” ist falsch.",
+      "regel": "Deutsche Anführungen: `„` (U+201E) unten öffnend, `“` (U+201C) oben schließend. Die englische Form `“…”` ist falsch.",
       "ring": 1,
       "sprachen": [
         "de"
@@ -2623,7 +2623,7 @@
         },
         {
           "quelle": "BRINGHURST",
-          "stelle": "Kap. 5, Guillemets",
+          "stelle": "Kap.\u00a05, Guillemets",
           "art": "P"
         }
       ],
@@ -2667,7 +2667,7 @@
       "id": "AZ06",
       "familie": "AZ",
       "titel": "Apostroph",
-      "regel": "Apostroph ist ’ (U+2019). ' und ´ ‘ sind falsch.",
+      "regel": "Apostroph ist `’` (U+2019). `'` und `´` `‘` sind falsch.",
       "ring": 1,
       "sprachen": [
         "*"
@@ -2752,7 +2752,7 @@
       "id": "AU01",
       "familie": "AU",
       "titel": "Auslassungszeichen",
-      "regel": "Drei Punkte als ein Zeichen … (U+2026). Ist … in der Schrift zu eng: .ǀ.ǀ.",
+      "regel": "Drei Punkte als ein Zeichen `…` (U+2026). Ist `…` in der Schrift zu eng: `.ǀ.ǀ.`",
       "ring": 1,
       "sprachen": [
         "*"
@@ -2815,7 +2815,7 @@
       "id": "AU03",
       "familie": "AU",
       "titel": "Abstand vor Auslassung",
-      "regel": "Fehlt ein ganzes Wort, steht ein Abstand vor … (geschützt). Fehlt ein Wortteil, steht keiner.",
+      "regel": "Fehlt ein ganzes Wort, steht ein Abstand vor `…` (geschützt). Fehlt ein Wortteil, steht keiner.",
       "ring": 1,
       "sprachen": [
         "de"
@@ -3154,7 +3154,7 @@
       "id": "LW01",
       "familie": "LW",
       "titel": "Versalien leicht sperren",
-      "regel": "Versalsatz und Kapitälchen leicht sperren (5–10 % der Schriftgröße bei Lesegrößen; in großen Graden weniger).",
+      "regel": "Versalsatz und Kapitälchen leicht sperren (5–10\u202f% der Schriftgröße bei Lesegrößen; in großen Graden weniger).",
       "ring": 1,
       "sprachen": [
         "*"
@@ -3318,8 +3318,8 @@
     {
       "id": "FR01",
       "familie": "FR",
-      "titel": "Abstand vor ; ! ?",
-      "regel": "Französisch: schmaler geschützter Abstand vor ; ! ?",
+      "titel": "Abstand vor `;` `!` `?`",
+      "regel": "Französisch: schmaler geschützter Abstand vor `;` `!` `?`",
       "ring": 1,
       "sprachen": [
         "fr"
@@ -3349,7 +3349,7 @@
       "id": "FR02",
       "familie": "FR",
       "titel": "Abstand vor dem Doppelpunkt",
-      "regel": "Französisch: geschützter Wortabstand vor :",
+      "regel": "Französisch: geschützter Wortabstand vor `:`",
       "ring": 1,
       "sprachen": [
         "fr"
@@ -3379,7 +3379,7 @@
       "id": "FR03",
       "familie": "FR",
       "titel": "Abstand in Guillemets",
-      "regel": "Französisch: schmaler geschützter Abstand innerhalb « ».",
+      "regel": "Französisch: schmaler geschützter Abstand innerhalb `« »`.",
       "ring": 1,
       "sprachen": [
         "fr"
@@ -4143,7 +4143,7 @@
       "schwere": "F",
       "auto": "A",
       "meldung": "Kein Abstand vor Satzzeichen",
-      "muster": "(?<=[\\w)\\]“”»«’\\\"%°])[ ⟨NBSP⟩⟨NNBSP⟩⟨THIN⟩]+(?![:;][-']?[()DPp](?:\\s|$))(?=⟨PUNKT⟩(?:\\s|$|[)\\]“”\\\"’«»]))",
+      "muster": "(?<=[\\w)\\]“”»«’\\\"%°])(?!(?<=\\d)[ ⟨NBSP⟩⟨NNBSP⟩⟨THIN⟩]+:[ ⟨NBSP⟩⟨NNBSP⟩⟨THIN⟩]+\\d)[ ⟨NBSP⟩⟨NNBSP⟩⟨THIN⟩]+(?![:;][-']?[()DPp](?:\\s|$|<))(?=⟨PUNKT⟩(?:\\s|$|[)\\]“”\\\"’«»]))",
       "ersatz": "",
       "nr": 62
     },
