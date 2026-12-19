@@ -37,4 +37,4 @@ jobs:
       - run: python3 tests/test_satzbild.py
         env:
           FEINSATZ_SATZBILD: pflicht
-      - run: node browser/satzbild.mjs seite --netz --check
+      - run: node browser/satzbild.mjs seite --netz --max 65 --check

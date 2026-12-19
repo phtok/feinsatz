@@ -95,7 +95,7 @@
       return !(d.startsWith('inline') || d === 'contents' || d === 'none')
     })) return
     const w = woerter(p)
-    if (w.length < 4) return
+    if (w.length < 3) return
     // Eine Spur Luft für Innenabstände an Zeilenanfang und -ende (Code-Spannen)
     const L = p.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight) - 0.3 * parseFloat(st.fontSize)
     if (L <= 0) return

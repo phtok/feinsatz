@@ -17,7 +17,7 @@
   --papier: #f7f2e8; --flaeche: #efe8da; --tinte: #1c2321; --grau: #5d6663; --linie: #d9d0bf;
   --petrol: #0e5f58; --petrol-hell: #d5e6e1; --rot: #9b3b2a; --rot-hell: #f1ddd5;
   --serif: "Inclusive Duldeck", system-ui, sans-serif; --mono: "Inclusive Duldeck", system-ui, sans-serif;
-  --mass: 35rem; --rand: 16px;
+  --mass: 30rem; --rand: 16px;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -115,7 +115,7 @@ p.leer { margin: .4rem 0; }
 .messung code, .familie-text code, .regel .text code { white-space: nowrap; }
 .messung p { margin: 0; }
 .messung-titel { font-size: .75rem; letter-spacing: .03em; color: var(--grau); }
-.liste { font-size: .9rem; color: var(--grau); margin: 1rem 0 0; max-width: 34em; }
+.liste { font-size: .9rem; color: var(--grau); margin: 1rem 0 0; max-width: 30em; }
 .liste-titel { display: block; font-size: .75rem; letter-spacing: .03em; color: var(--tinte); }
 .anhang { padding-top: 2.5rem; }
 .anhang h2, .quellen h2 { font-size: 1.4rem; font-weight: 600; margin: 0 0 .6rem; }
@@ -128,7 +128,7 @@ p.leer { margin: .4rem 0; }
 .zeichen-legende { list-style: none; margin: 0 0 2rem; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font-size: .85rem; color: var(--grau); }
 .zeichen-legende code { color: var(--tinte); }
 .fuss { margin-top: 3rem; padding-block: 2rem 3rem; border-top: 1px solid var(--linie); font-size: .9rem; color: var(--grau); }
-.fuss p { margin: 0 0 .5rem; max-width: 34em; }
+.fuss p { margin: 0 0 .5rem; max-width: 30em; }
 .verborgen { display: none !important; }
 @media (min-width: 72rem) {
   .mit-rand { display: grid; grid-template-columns: 14rem minmax(0, var(--mass)); gap: 3rem; max-width: calc(14rem + 3rem + var(--mass) + 2 * var(--rand)); }
@@ -198,7 +198,7 @@ feinsatz check</code></li>
   <p>Lexikon <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Code MIT. Schrift Inclusive Duldeck. <a href="https://saetzerei.com">sætzerei</a></p>
 </footer>
 
-<script src="umbruch.js" defer data-absaetze="main p, .fuss p"></script>
+<script src="umbruch.js" defer data-absaetze="main p, li, .fuss p"></script>
 <script>
 (() => {
   const feld = document.getElementById("suche"), aus = document.getElementById("treffer");
