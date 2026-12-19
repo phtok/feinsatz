@@ -1,7 +1,7 @@
 {
   "name": "feinsatz-satzbild",
-  "version": "0.2.0",
-  "description": "/feinsatz · Satzbild: Zeilenmass, Umbruch, Rand und Durchschuss im Browser messen (Familie MA)",
+  "version": "0.3.0",
+  "description": "/feinsatz · Satzbild: Zeilenmass, Umbruch, Rand und Durchschuss im Browser messen (Familie MA); umbruch.js rechnet den Flattersatz",
   "type": "module",
   "bin": { "feinsatz-satzbild": "satzbild.mjs" },
   "license": "MIT",

@@ -13,30 +13,57 @@
 //   MA04 Rand        Text mindestens --rand px (Standard 16) vom Rand des
 //                    Bildschirms; die Seite scrollt nicht seitlich
 //   MA05 Durchschuss Zeilenabstand im Fliesstext 115–170 % des Schriftgrads
+//   MA07 Trennstriche  mehr als drei getrennte Zeilen nacheinander
+//   MA08 Sprache     kein lang am Dokument (dann trennt der Browser nicht)
+//   MA09 Cliffhanger kleines Wort am Zeilenende, die nächste Zeile endet
+//                    links davon (Wortliste je Sprache: kleine_woerter_*)
+//   MA10 Titel       Wort im Titel über zwei Zeilen getrennt
+//   MA11 Stapel      dasselbe Wort an drei Zeilenanfängen oder -enden
+//                    übereinander
+//
+// Stufen wie im Kern: F Fehler und W Warnung sind Tor, H Hinweis nur Bericht.
 //
 // Ausnahmen: data-feinsatz="aus" oder data-umbruch="frei" auf dem Element
-// oder einem Vorfahren (MA01, MA02, MA03, MA05); data-rand="frei" und
+// oder einem Vorfahren (alle ausser MA04, MA08); data-rand="frei" und
 // seitlich scrollbare Bereiche (MA04). Einzelne Regeln abwählen: --ohne MA05.
+// Ein <br class="umbruch"> (gerechneter Umbruch, browser/umbruch.js) zählt als
+// Zeilenwechsel im Absatz; jedes andere <br> nimmt den Absatz aus.
 //
 //   npx feinsatz-satzbild [ordner] [--max 75] [--rand 16] [--ohne MA02,MA05]
 //                         [--netz] [--check]
 //
-// Ohne --check ein Bericht, mit --check ein Tor (Exit 1 bei Fund). Fremde
-// Adressen (Schriften von einem CDN) bleiben gesperrt, ausser mit --netz.
-// Braucht playwright-core und einen Chromium (CHROMIUM_PATH oder Playwright).
+// Ohne --check ein Bericht, mit --check ein Tor (Exit 1 bei Fund der Stufe F
+// oder W). Fremde Adressen (Schriften von einem CDN) bleiben gesperrt, ausser
+// mit --netz. Braucht playwright-core und einen Chromium (CHROMIUM_PATH oder
+// Playwright).
 
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { join, extname, relative, resolve } from 'node:path'
 
+// Regel: [Name, Stufe]; die Stufe muss der Regeldatei entsprechen (tests/test_regeln.py)
 const REGELN = {
-  MA01: 'Zeilenmass',
-  MA02: 'Titel ausgleichen',
-  MA03: 'Schlusszeile',
-  MA04: 'Rand',
-  MA05: 'Durchschuss'
+  MA01: ['Zeilenmass', 'F'],
+  MA02: ['Titel ausgleichen', 'W'],
+  MA03: ['Schlusszeile', 'W'],
+  MA04: ['Rand', 'F'],
+  MA05: ['Durchschuss', 'W'],
+  MA07: ['Trennstriche in Folge', 'W'],
+  MA08: ['Sprache angegeben', 'F'],
+  MA09: ['Cliffhanger', 'W'],
+  MA10: ['Titel nicht trennen', 'W'],
+  MA11: ['Stapel', 'H']
 }
 const DURCHSCHUSS = [1.15, 1.7]
+const TRENNLEITER = 3
+// Kleine Wörter je Sprache (MA09) aus der Regeldatei: listen.kleine_woerter_<sprache>
+const KLEIN = (() => {
+  const datei = new URL('../feinsatz/regeln/regeln.json', import.meta.url)
+  const listen = JSON.parse(readFileSync(datei, 'utf8')).listen
+  return Object.fromEntries(Object.entries(listen)
+    .filter(([k]) => k.startsWith('kleine_woerter_'))
+    .map(([k, v]) => [k.slice('kleine_woerter_'.length), v.map(w => w.toLowerCase())]))
+})()
 
 const args = process.argv.slice(2)
 const MIT_WERT = ['--max', '--rand', '--ohne']
@@ -98,7 +125,7 @@ function serviere (wurzel) {
 }
 
 // Läuft im Browser
-const MESSEN = ({ max, rand, ohne, durchschuss }) => {
+const MESSEN = ({ max, rand, ohne, durchschuss, leiter, klein }) => {
   const funde = []
   const an = id => !ohne.includes(id)
   const AUS = '[data-feinsatz="aus"], [data-umbruch="frei"], svg, pre, code, [contenteditable="true"]'
@@ -122,21 +149,30 @@ const MESSEN = ({ max, rand, ohne, durchschuss }) => {
   // MA01 Zeilenmass
   const gang = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
   const lauf = document.createRange()
+  // Textknoten, die ein gerechneter Umbruch (<br class="umbruch">) geteilt hat, zählen als einer
+  const umbruch = n => n && n.nodeName === 'BR' && n.classList.contains('umbruch')
   for (let t = gang.nextNode(); t && an('MA01'); t = gang.nextNode()) {
     const el = t.parentElement
     if (!el || el.closest(AUS) || NIE.includes(el.tagName)) continue
-    const text = t.textContent.replace(/\s+/g, ' ').trim()
+    if (umbruch(t.previousSibling) && t.previousSibling.previousSibling?.nodeType === 3) continue
+    const teile = [t]
+    while (umbruch(teile[teile.length - 1].nextSibling) && teile[teile.length - 1].nextSibling.nextSibling?.nodeType === 3) {
+      teile.push(teile[teile.length - 1].nextSibling.nextSibling)
+    }
+    const text = teile.map(x => x.textContent).join('').replace(/\s+/g, ' ').trim()
     if (text.length < 40 || !sichtbar(el)) continue
-    lauf.selectNodeContents(t)
-    const kaesten = [...lauf.getClientRects()].filter(r => r.width > 1 && r.height > 1)
+    const kaesten = teile.flatMap(x => {
+      lauf.selectNodeContents(x)
+      return [...lauf.getClientRects()]
+    }).filter(r => r.width > 1 && r.height > 1)
     if (!kaesten.length) continue
     const proZeichen = kaesten.reduce((s, r) => s + r.width, 0) / text.length
     const zeichen = Math.round(Math.max(...kaesten.map(r => r.width)) / proZeichen)
     if (zeichen > max) funde.push({ regel: 'MA01', wo: wo(el), probe: `${zeichen} Zeichen: ${kurz(text)}` })
   }
 
-  // MA02, MA03 Umbruch; MA05 Durchschuss
-  const fliesst = el => !el.querySelector('br') && [...el.querySelectorAll('*')].every(k => {
+  // MA02, MA03, MA07, MA09, MA10, MA11 Umbruch; MA05 Durchschuss
+  const fliesst = el => !el.querySelector('br:not(.umbruch)') && [...el.querySelectorAll('*')].every(k => {
     const d = getComputedStyle(k).display
     return d.startsWith('inline') || d === 'contents' || d === 'none'
   })
@@ -152,23 +188,97 @@ const MESSEN = ({ max, rand, ohne, durchschuss }) => {
     }
     return z.sort((a, b) => a.mitte - b.mitte)
   }
+  // Jedes Wort mit seinen Kästen je Zeile; ein Wort über zwei Zeilen ist getrennt.
+  const woerter = (el, z) => {
+    const aus = []
+    const g = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+    const r = document.createRange()
+    for (let t = g.nextNode(); t; t = g.nextNode()) {
+      for (const m of t.textContent.matchAll(/\S+/g)) {
+        r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length)
+        const teile = new Map()
+        for (const k of r.getClientRects()) {
+          if (k.width < 1 || k.height < 1) continue
+          const i = z.findIndex(x => Math.abs(x.mitte - (k.top + k.bottom) / 2) < k.height / 2)
+          if (i < 0) continue
+          const da = teile.get(i)
+          teile.set(i, da ? { links: Math.min(da.links, k.left), rechts: Math.max(da.rechts, k.right) }
+            : { links: k.left, rechts: k.right })
+        }
+        if (teile.size) aus.push({ text: m[0].replace(/\u00ad/g, ''), teile })
+      }
+    }
+    return aus
+  }
+  const rein = w => w.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')
   const TITEL = 'h1, h2, h3, h4, h5, h6, legend, summary'
   const ABSATZ = 'p, li, dd, dt, blockquote, figcaption, caption'
   for (const el of document.body.querySelectorAll(`${TITEL}, ${ABSATZ}`)) {
     if (el.closest(AUS)) continue
-    const text = el.textContent.replace(/\s+/g, ' ').trim()
-    if (!text.includes(' ') || !fliesst(el) || !sichtbar(el)) continue
+    const text = el.textContent.replace(/\u00ad/g, '').replace(/\s+/g, ' ').trim()
+    if (!text || !fliesst(el) || !sichtbar(el)) continue
     const z = zeilen(el)
     if (z.length < 2) continue
+    const w = woerter(el, z)
+    const getrennt = w.filter(x => x.teile.size > 1)
     const breit = z.map(x => x.rechts - x.links)
     const anteil = breit[breit.length - 1] / Math.max(...breit)
     const cs = getComputedStyle(el)
     const wrap = cs.textWrap || ''
     if (el.matches(TITEL)) {
-      if (an('MA02') && !wrap.includes('balance') && anteil < 0.5) {
+      if (an('MA10') && getrennt.length) {
+        funde.push({ regel: 'MA10', wo: wo(el), probe: `${kurz(getrennt[0].text)} getrennt: ${kurz(text)}` })
+      }
+      if (an('MA02') && text.includes(' ') && !wrap.includes('balance') && anteil < 0.5) {
         funde.push({ regel: 'MA02', wo: wo(el), probe: `Schlusszeile ${Math.round(100 * anteil)} %: ${kurz(text)}` })
       }
       continue
+    }
+    if (!text.includes(' ')) continue
+    // Wörter je Zeile, von links nach rechts (Teile getrennter Wörter auf beiden Zeilen)
+    const jeZeile = z.map(() => [])
+    for (const x of w) for (const [i, k] of x.teile) jeZeile[i].push({ ...k, wort: x })
+    for (const l of jeZeile) l.sort((a, b) => a.links - b.links)
+    if (an('MA07')) {
+      let folge = 0
+      let laengste = 0
+      for (let i = 0; i < z.length - 1; i++) {
+        const geteilt = getrennt.some(x => x.teile.has(i) && x.teile.has(i + 1))
+        folge = geteilt ? folge + 1 : 0
+        laengste = Math.max(laengste, folge)
+      }
+      if (laengste > leiter) {
+        funde.push({ regel: 'MA07', wo: wo(el), probe: `${laengste} getrennte Zeilen in Folge: ${kurz(text)}` })
+      }
+    }
+    if (an('MA09')) {
+      const sprache = (el.closest('[lang]')?.getAttribute('lang') || '').toLowerCase().split('-')[0]
+      const liste = klein[sprache] || []
+      for (let i = 0; i < z.length - 1 && liste.length; i++) {
+        const letztes = jeZeile[i][jeZeile[i].length - 1]
+        if (!letztes || letztes.wort.teile.size > 1) continue
+        const roh = letztes.wort.text.replace(/^[^\p{L}]+/u, '')
+        if (!/^\p{L}+$/u.test(roh) || !liste.includes(roh.toLowerCase())) continue
+        if (z[i + 1].rechts < letztes.links - 1) {
+          funde.push({ regel: 'MA09', wo: wo(el), probe: `‹${roh}› am Zeilenende: ${kurz(text)}` })
+          break
+        }
+      }
+    }
+    if (an('MA11')) {
+      for (const [ende, lage] of [[false, 'Zeilenanfängen'], [true, 'Zeilenenden']]) {
+        // Teile getrennter Wörter zählen nicht: Der Rest eines Worts beginnt keine Zeile neu.
+        const kante = jeZeile.map((l, i) => {
+          const k = ende ? l[l.length - 1] : l[0]
+          const zeilenDesWorts = k ? [...k.wort.teile.keys()] : []
+          return k && (ende ? Math.max(...zeilenDesWorts) : Math.min(...zeilenDesWorts)) === i ? rein(k.wort.text) : ''
+        })
+        const i = kante.findIndex((x, j) => x && x === kante[j + 1] && x === kante[j + 2])
+        if (i >= 0) {
+          funde.push({ regel: 'MA11', wo: wo(el), probe: `‹${kante[i]}› an drei ${lage}: ${kurz(text)}` })
+          break
+        }
+      }
     }
     if (an('MA05') && text.length >= 40) {
       const grad = parseFloat(cs.fontSize)
@@ -183,21 +293,15 @@ const MESSEN = ({ max, rand, ohne, durchschuss }) => {
       }
     }
     if (!an('MA03') || text.split(' ').length < 6 || /pretty|balance/.test(wrap)) continue
-    const letzte = z[z.length - 1]
-    let woerter = 0
-    const g = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
-    const r = document.createRange()
-    for (let t = g.nextNode(); t && woerter < 2; t = g.nextNode()) {
-      for (const m of t.textContent.matchAll(/\S+/g)) {
-        r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length)
-        const k = r.getClientRects()[0]
-        if (k && Math.abs((k.top + k.bottom) / 2 - letzte.mitte) < k.height / 2) woerter++
-        if (woerter >= 2) break
-      }
-    }
-    if (woerter === 1 && anteil < 0.25) {
+    const schluss = jeZeile[jeZeile.length - 1]
+    if (schluss.length === 1 && anteil < 0.25) {
       funde.push({ regel: 'MA03', wo: wo(el), probe: `ein Wort allein: …${text.slice(-40)}` })
     }
+  }
+
+  // MA08 Sprache
+  if (an('MA08') && !(document.documentElement.getAttribute('lang') || '').trim()) {
+    funde.push({ regel: 'MA08', wo: 'html', probe: 'kein lang am Dokument: der Browser trennt nicht' })
   }
 
   // MA04 Rand
@@ -241,6 +345,7 @@ const browser = await chromium.launch(pfad && existsSync(pfad) ? { executablePat
 const server = await serviere(WURZEL)
 const hier = `http://127.0.0.1:${server.port}`
 let zahl = 0
+let hinweise = 0
 for (const rel of liste) {
   for (const achse of ACHSEN) {
     const seite = await browser.newPage({ viewport: { width: achse.width, height: achse.height } })
@@ -248,11 +353,16 @@ for (const rel of liste) {
       || r.request().url().startsWith('data:') ? r.continue() : r.abort())
     try {
       await seite.goto(`${hier}/${rel}`, { waitUntil: 'load', timeout: 30000 })
-      await seite.evaluate(() => document.fonts.ready)
-      const funde = await seite.evaluate(MESSEN, { max: MAX, rand: RAND, ohne: OHNE, durchschuss: DURCHSCHUSS })
+      await seite.evaluate(() => document.fonts.ready.then(() =>
+        new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))))
+      const funde = await seite.evaluate(MESSEN, { max: MAX, rand: RAND, ohne: OHNE, durchschuss: DURCHSCHUSS,
+                                                    leiter: TRENNLEITER, klein: KLEIN })
       for (const f of funde) {
-        zahl++
-        console.log(`${check ? '✗' : '·'} ${rel} [${achse.tag}]  ${f.regel} ${REGELN[f.regel]}  ${f.wo}: ${f.probe}`)
+        const [name, stufe] = REGELN[f.regel]
+        const tor = stufe !== 'H'
+        if (tor) zahl++
+        else hinweise++
+        console.log(`${check && tor ? '✗' : '·'} ${rel} [${achse.tag}]  ${f.regel} ${stufe} ${name}  ${f.wo}: ${f.probe}`)
       }
     } catch (e) {
       console.error(`${rel} [${achse.tag}]: ${e.message.split('\n')[0]}`)
@@ -265,5 +375,6 @@ for (const rel of liste) {
 server.zu()
 await browser.close()
 const n = `${liste.length} Seite${liste.length === 1 ? '' : 'n'}`
-console.log(zahl ? `\n${zahl} Fund${zahl === 1 ? '' : 'e'} im Satzbild (${n})` : `✓ Satzbild: ${n} gemessen`)
+const h = hinweise ? `, ${hinweise} Hinweis${hinweise === 1 ? '' : 'e'}` : ''
+console.log(zahl ? `\n${zahl} Fund${zahl === 1 ? '' : 'e'} im Satzbild (${n}${h})` : `✓ Satzbild: ${n} gemessen${h}`)
 process.exit(check && zahl ? 1 : 0)

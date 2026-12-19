@@ -5,7 +5,7 @@
    das Paket jsonschema da ist; sonst nur die Querbezüge.
 2. Querbezüge: jede Prüfung gehört zu einer Regel, jede Regel, die als
    prüfbar gilt, nennt Prüfungen, die es gibt: im Kern oder, für die
-   Familie MA, im Satzbild (browser/satzbild.mjs).
+   Familie MA, im Satzbild (browser/satzbild.mjs), dort mit derselben Stufe.
 3. Beispiele sind Tests: ‹falsch› muss einen Fund der Regel liefern und,
    wo der Prüfer repariert, genau ‹richtig› ergeben; ‹richtig› darf keinen
    Fund dieser Regel liefern.
@@ -21,14 +21,19 @@ from feinsatz.kern import Checker, REGELN, REGELN_PFAD, vis  # noqa: E402
 
 SCHEMA = os.path.join(os.path.dirname(REGELN_PFAD), "regeln.schema.json")
 SATZBILD = os.path.join(HIER, "..", "browser", "satzbild.mjs")
+UMBRUCH = os.path.join(HIER, "..", "browser", "umbruch.js")
+
+
+def satzbild_stufen():
+    """Regel-IDs und Stufen, die das Satzbild meldet (const REGELN = { MA01: ['Zeilenmass', 'F'], …})."""
+    with open(SATZBILD, encoding="utf-8") as f:
+        quelle = f.read()
+    block = re.search(r"const REGELN = \{(.*?)\n\}", quelle, re.S).group(1)
+    return dict(re.findall(r"\b([A-Z]{2}\d{2}): \['[^']*', '([FWH])'\]", block))
 
 
 def satzbild_ids():
-    """Die Regel-IDs, die das Satzbild meldet (const REGELN = { MA01: …})."""
-    with open(SATZBILD, encoding="utf-8") as f:
-        quelle = f.read()
-    block = re.search(r"const REGELN = \{(.*?)\}", quelle, re.S).group(1)
-    return set(re.findall(r"\b([A-Z]{2}\d{2}):", block))
+    return set(satzbild_stufen())
 
 
 def schema():
@@ -56,7 +61,8 @@ def bezuege():
     for p in REGELN["pruefungen"]:
         if p["regel"] not in ids:
             fehler.append(f"Prüfung {p['nr']} nennt unbekannte Regel {p['regel']}")
-    im_satzbild = satzbild_ids()
+    stufen = satzbild_stufen()
+    im_satzbild = set(stufen)
     for r in REGELN["regeln"]:
         if r["familie"] not in familien:
             fehler.append(f"{r['id']}: Familie {r['familie']} fehlt")
@@ -64,6 +70,8 @@ def bezuege():
         for g in r["geprueft_von"]:
             if satzbild and g not in im_satzbild:
                 fehler.append(f"{r['id']}: geprüft von {g}, aber das Satzbild kennt {g} nicht")
+            if satzbild and g in stufen and stufen[g] != r["schwere"]:
+                fehler.append(f"{r['id']}: Stufe {r['schwere']}, im Satzbild {stufen[g]}")
             if not satzbild and g not in geprueft:
                 fehler.append(f"{r['id']}: geprüft von {g}, aber keine Prüfung {g}")
         for b in r["beleg"]:
@@ -75,6 +83,15 @@ def bezuege():
         fehler.append(f"Prüfung {g} ist keiner Regel als geprueft_von zugeordnet")
     for g in sorted(im_satzbild - zugeordnet):
         fehler.append(f"Satzbild meldet {g}, aber keine Regel nennt es in geprueft_von")
+    # umbruch.js trägt die kleinen Wörter selbst (läuft ohne Regeldatei): gleich wie listen
+    with open(UMBRUCH, encoding="utf-8") as f:
+        klein = dict(re.findall(r"^\s+([a-z]{2}): '([^']*)'", re.search(r"const KLEIN = \{(.*?)\n  \}", f.read(), re.S).group(1), re.M))
+    listen = {k[len("kleine_woerter_"):]: v for k, v in REGELN["listen"].items() if k.startswith("kleine_woerter_")}
+    if set(klein) != set(listen):
+        fehler.append(f"umbruch.js kennt {sorted(klein)}, die Regeldatei {sorted(listen)}")
+    for sp in set(klein) & set(listen):
+        if klein[sp].split() != listen[sp]:
+            fehler.append(f"umbruch.js: kleine Wörter ({sp}) weichen von listen.kleine_woerter_{sp} ab")
     if [p["nr"] for p in REGELN["pruefungen"]] != list(range(1, len(REGELN["pruefungen"]) + 1)):
         fehler.append("Prüfungen nicht lückenlos nummeriert")
     for f in fehler:

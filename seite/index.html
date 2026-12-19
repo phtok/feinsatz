@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://fein.saetzerei.com/">
 <link rel="icon" href="icon.png" type="image/png">
 <meta property="og:title" content="/feinsatz · Lexikon der Mikrotypografie">
-<meta property="og:description" content="93 Regeln mit Beispiel, Beleg und Prüfer. Typografie als Code.">
+<meta property="og:description" content="103 Regeln mit Beispiel, Beleg und Prüfer. Typografie als Code.">
 <meta property="og:image" content="https://fein.saetzerei.com/icon.png">
 <link rel="stylesheet" href="https://rsa.saetzerei.com/schrift/inclusive-duldeck.css">
 <style>
@@ -113,7 +113,8 @@ p.leer { margin: .4rem 0; }
 .belege .art { color: var(--grau); }
 .messung { background: var(--flaeche); border-radius: .5rem; padding: .55rem .8rem; margin: .75rem 0; }
 .messung code, .familie-text code, .regel .text code { white-space: nowrap; }
-.messung-titel { display: block; font-size: .75rem; letter-spacing: .03em; color: var(--grau); }
+.messung p { margin: 0; }
+.messung-titel { font-size: .75rem; letter-spacing: .03em; color: var(--grau); }
 .liste { font-size: .9rem; color: var(--grau); margin: 1rem 0 0; max-width: 34em; }
 .liste-titel { display: block; font-size: .75rem; letter-spacing: .03em; color: var(--tinte); }
 .anhang { padding-top: 2.5rem; }
@@ -146,9 +147,9 @@ p.leer { margin: .4rem 0; }
   <p class="unterzeile">Typografie als Code</p>
   <p class="lead">Lexikon der Mikrotypografie und der messbaren Makrotypografie: jede Regel mit Beispiel, Beleg und Prüfer. Dieselbe Regeldatei prüft und repariert Texte, ohne Sprachmodell.</p>
   <dl class="fakten">
-    <div><dt>Regeln</dt><dd>93, davon 74 prüfbar, 43 belegt</dd></div>
-    <div><dt>Regeldatei</dt><dd><a href="regeln.json">1.2.0</a>, Stand 19. Dezember 2026</dd></div>
-    <div><dt>Prüfer</dt><dd>/feinsatz 0.2.0</dd></div>
+    <div><dt>Regeln</dt><dd>103, davon 80 prüfbar, 47 belegt</dd></div>
+    <div><dt>Regeldatei</dt><dd><a href="regeln.json">1.3.0</a>, Stand 19. Dezember 2026</dd></div>
+    <div><dt>Prüfer</dt><dd>/feinsatz 0.3.0</dd></div>
     <div><dt>Lizenz</dt><dd>Lexikon CC&nbsp;BY&nbsp;4.0, Code MIT</dd></div>
     <div><dt>Quelle</dt><dd><a href="https://github.com/phtok/feinsatz">github.com/phtok/feinsatz</a></dd></div>
   </dl>
@@ -167,7 +168,7 @@ feinsatz check</code></li>
   <div class="huelle">
     <label for="suche">Regeln durchsuchen</label>
     <input id="suche" type="search" placeholder="Suchen: Regel, ID, Stichwort" autocomplete="off" spellcheck="false">
-    <output id="treffer" for="suche" aria-live="polite">93 Regeln</output>
+    <output id="treffer" for="suche" aria-live="polite">103 Regeln</output>
   </div>
 </div>
 
@@ -325,6 +326,20 @@ feinsatz check</code></li>
     <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
     <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
     <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="LZ11" data-ring="1" data-such="lz11 artikel und präpositionen nicht binden nach artikel, präposition oder konjunktion steht ein gewöhnliches leerzeichen, kein geschütztes. gebunden reisst der block auf schmalen bildschirmen löcher in den flattersatz. wortliste kleine_woerter_&lt;sprache&gt;. ‹je› fehlt darin mit absicht: ‹je folge› zu binden bleibt wahl des profils, ebenso vor- und nachname im fliesstext. gegen cliffhanger (ma09) hilft neu rechnen, nicht binden.">
+  <h3><a class="id" href="#LZ11">LZ11</a> <span class="titel">Artikel und Präpositionen nicht binden</span></h3>
+  <p class="text">Nach Artikel, Präposition oder Konjunktion steht ein gewöhnliches Leerzeichen, kein geschütztes. Gebunden reisst der Block auf schmalen Bildschirmen Löcher in den Flattersatz.</p>
+  <p class="hinweis">Wortliste <code>kleine_woerter_&lt;sprache&gt;</code>. ‹je› fehlt darin mit Absicht: ‹je Folge› zu binden bleibt Wahl des Profils, ebenso Vor- und Nachname im Fliesstext. Gegen Cliffhanger (MA09) hilft neu rechnen, nicht binden.</p>
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">mit dem Rad</del><span class="pfeil" aria-hidden="true">→</span><ins>mit dem Rad</ins></div><div class="bsp-zeichen"><code class="falsch">mit<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>dem<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Rad</code><code class="richtig">mit<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>dem<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Rad</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Der Satz</del><span class="pfeil" aria-hidden="true">→</span><ins>Der Satz</ins></div><div class="bsp-zeichen"><code class="falsch">Der<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>Satz</code><code class="richtig">Der<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Satz</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="en">in the box</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="en">in the box</ins><span class="land">Englisch</span></div><div class="bsp-zeichen"><code class="falsch">in<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>the<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>box</code><code class="richtig">in<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>the<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>box</code></div></li><li class="bsp"><div class="bsp-satz"><ins>je Folge</ins></div><div class="bsp-zeichen"><code class="richtig">je<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>Folge</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch, Englisch, Französisch</dd></div>
     <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
   </dl>
 </article>
@@ -1470,13 +1485,13 @@ feinsatz check</code></li>
 </section>
 <section class="familie" id="MA-familie">
   <h2>Makro: Zeilenmass, Umbruch, Rand, Durchschuss <span class="kuerzel">MA</span></h2>
-  <p class="familie-text">Lesbarkeit ist nach Willberg und Forssman ein magisches Viereck aus Schrift, Zeilenlänge, Zeilenabstand und Umraum. Keine Ecke lässt sich allein richtig stellen: Längere Zeilen verlangen mehr Durchschuss, eine offene Schrift verlangt mehr Umraum. Das Viereck als Ganzes ist Urteil (MA06). Ins Tor kommen nur die messbaren Ecken; sie misst das Satzbild im Browser (<code>browser/satzbild.mjs</code>), auf 375, 812 und 1440 px Breite.</p>
+  <p class="familie-text">Lesbarkeit ist nach Willberg und Forssman ein magisches Viereck aus Schrift, Zeilenlänge, Zeilenabstand und Umraum. Keine Ecke lässt sich allein richtig stellen: Längere Zeilen verlangen mehr Durchschuss, eine offene Schrift verlangt mehr Umraum. Das Viereck als Ganzes ist Urteil (MA06). Ins Tor kommen nur die messbaren Ecken; sie misst das Satzbild im Browser (<code>browser/satzbild.mjs</code>), auf 375, 812 und 1440 px Breite. Beim Umbruch misst es, was am gesetzten Absatz sichtbar ist: Trennleiter, Cliffhanger, getrennte Titel, Stapel. Ob und wo getrennt wird, bleibt Urteil (MA12 bis MA15).</p>
   
 <article class="regel" id="MA01" data-ring="1" data-such="ma01 zeilenmass lesetext läuft höchstens 75 zeichen je zeile, wortzwischenräume mitgezählt. angenehm sind 45 bis 75, ideal rund 66. ">
   <h3><a class="id" href="#MA01">MA01</a> <span class="titel">Zeilenmass</span></h3>
   <p class="text">Lesetext läuft höchstens 75 Zeichen je Zeile, Wortzwischenräume mitgezählt. Angenehm sind 45 bis 75, ideal rund 66.</p>
   
-  <p class="messung"><span class="messung-titel">Satzbild misst</span> Die breiteste Zeile jedes Textknotens ab 40 Zeichen. Grenze mit <code>--max</code> einstellbar.</p>
+  <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Die breiteste Zeile jedes Textknotens ab 40 Zeichen. Grenze mit <code>--max</code> einstellbar.</p></div>
   <dl class="daten">
     <div><dt>Ring</dt><dd>1 · Tor</dd></div>
     <div><dt>Stufe</dt><dd>Fehler</dd></div>
@@ -1490,7 +1505,7 @@ feinsatz check</code></li>
   <h3><a class="id" href="#MA02">MA02</a> <span class="titel">Titel ausgleichen</span></h3>
   <p class="text">Mehrzeilige Titel brechen ausgeglichen um: Die Schlusszeile ist mindestens halb so lang wie die längste.</p>
   
-  <p class="messung"><span class="messung-titel">Satzbild misst</span> Titel (<code>h1</code> bis <code>h6</code>, <code>legend</code>, <code>summary</code>) ohne <code>text-wrap: balance</code>.</p>
+  <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Titel (<code>h1</code> bis <code>h6</code>, <code>legend</code>, <code>summary</code>) ohne <code>text-wrap: balance</code>.</p></div>
   <dl class="daten">
     <div><dt>Ring</dt><dd>1 · Tor</dd></div>
     <div><dt>Stufe</dt><dd>Warnung</dd></div>
@@ -1504,7 +1519,7 @@ feinsatz check</code></li>
   <h3><a class="id" href="#MA03">MA03</a> <span class="titel">Kein Wort allein in der Schlusszeile</span></h3>
   <p class="text">Ein Absatz endet nicht mit einem einzelnen kurzen Wort in der letzten Zeile.</p>
   
-  <p class="messung"><span class="messung-titel">Satzbild misst</span> Absätze ab sechs Wörtern ohne <code>text-wrap: pretty</code>: Schlusszeile mit einem einzigen Wort und kürzer als ein Viertel der längsten Zeile.</p>
+  <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Absätze ab sechs Wörtern ohne <code>text-wrap: pretty</code>: Schlusszeile mit einem einzigen Wort und kürzer als ein Viertel der längsten Zeile.</p></div>
   <dl class="daten">
     <div><dt>Ring</dt><dd>1 · Tor</dd></div>
     <div><dt>Stufe</dt><dd>Warnung</dd></div>
@@ -1518,7 +1533,7 @@ feinsatz check</code></li>
   <h3><a class="id" href="#MA04">MA04</a> <span class="titel">Rand</span></h3>
   <p class="text">Text hält am Bildschirm mindestens 16 px Abstand zum Rand, und die Seite scrollt nicht seitlich.</p>
   <p class="hinweis">Die 16 px sind ein Wert für Telefone, kein Zitat: Die Quellen begründen den Umraum, nicht die Zahl.</p>
-  <p class="messung"><span class="messung-titel">Satzbild misst</span> Jeder sichtbare Text. Ausgenommen sind seitlich scrollbare Bereiche (Codezeilen) und <code>data-rand=&quot;frei&quot;</code>. Abstand mit <code>--rand</code> einstellbar.</p>
+  <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Jeder sichtbare Text. Ausgenommen sind seitlich scrollbare Bereiche (Codezeilen) und <code>data-rand=&quot;frei&quot;</code>. Abstand mit <code>--rand</code> einstellbar.</p></div>
   <dl class="daten">
     <div><dt>Ring</dt><dd>1 · Tor</dd></div>
     <div><dt>Stufe</dt><dd>Fehler</dd></div>
@@ -1532,7 +1547,7 @@ feinsatz check</code></li>
   <h3><a class="id" href="#MA05">MA05</a> <span class="titel">Durchschuss</span></h3>
   <p class="text">Fliesstext hat einen Zeilenabstand von 115 bis 170 % des Schriftgrads; je länger die Zeile, desto mehr.</p>
   
-  <p class="messung"><span class="messung-titel">Satzbild misst</span> Absätze ab 40 Zeichen und zwei Zeilen: <code>line-height</code> geteilt durch den Schriftgrad. Titel sind ausgenommen.</p>
+  <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Absätze ab 40 Zeichen und zwei Zeilen: <code>line-height</code> geteilt durch den Schriftgrad. Titel sind ausgenommen.</p></div>
   <dl class="daten">
     <div><dt>Ring</dt><dd>1 · Tor</dd></div>
     <div><dt>Stufe</dt><dd>Warnung</dd></div>
@@ -1556,21 +1571,148 @@ feinsatz check</code></li>
     <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-WF" title="Hans Peter Willberg, Friedrich Forssman: Lesetypografie">WF</a> Das magische Viereck <span class="art">(zitiert, nicht nachgeprüft)</span></li></ul></dd></div>
   </dl>
 </article>
+<article class="regel" id="MA07" data-ring="1" data-such="ma07 trennstriche in folge höchstens drei zeilen nacheinander enden mit einem trennstrich, im lesetext besser zwei. mehr bilden am rand eine leiter, die als muster mitliest. ">
+  <h3><a class="id" href="#MA07">MA07</a> <span class="titel">Trennstriche in Folge</span></h3>
+  <p class="text">Höchstens drei Zeilen nacheinander enden mit einem Trennstrich, im Lesetext besser zwei. Mehr bilden am Rand eine Leiter, die als Muster mitliest.</p>
+  
+  <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Absätze: Ein Wort, dessen Kästen über zwei Zeilen laufen, ist getrennt (auch am Bindestrich). Gemeldet ab vier getrennten Zeilen in Folge.</p></div>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>Satzbild, im Browser</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-BRINGHURST" title="Robert Bringhurst: The Elements of Typographic Style">BRINGHURST</a> 2.4.3 <span class="art">(zitiert, nicht nachgeprüft)</span></li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="MA08" data-ring="1" data-such="ma08 sprache angegeben das dokument nennt seine sprache (lang an &lt;html&gt;). ohne sie trennt der browser nicht, und vorleser sprechen falsch aus. ">
+  <h3><a class="id" href="#MA08">MA08</a> <span class="titel">Sprache angegeben</span></h3>
+  <p class="text">Das Dokument nennt seine Sprache (<code>lang</code> an <code>&lt;html&gt;</code>). Ohne sie trennt der Browser nicht, und Vorleser sprechen falsch aus.</p>
+  
+  <div class="messung"><p class="messung-titel">Satzbild misst</p><p><code>lang</code> an <code>&lt;html&gt;</code>, einmal je Seite.</p></div>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>Satzbild, im Browser</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-WCAG" title="W3C: Web Content Accessibility Guidelines (WCAG) 2.2">WCAG</a> 3.1.1 Language of Page <span class="art">(zitiert, nicht nachgeprüft)</span></li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="MA09" data-ring="1" data-such="ma09 kein cliffhanger kein kleines wort (artikel, präposition, konjunktion) am zeilenende, unter dem die nächste zeile schon aufgehört hat: es hängt in der luft und reisst den satz auseinander. abhilfe ist neu rechnen oder umformulieren, nicht binden (lz11): gebunden wandert das problem nur eine zeile weiter.">
+  <h3><a class="id" href="#MA09">MA09</a> <span class="titel">Kein Cliffhanger</span></h3>
+  <p class="text">Kein kleines Wort (Artikel, Präposition, Konjunktion) am Zeilenende, unter dem die nächste Zeile schon aufgehört hat: Es hängt in der Luft und reisst den Satz auseinander.</p>
+  <p class="hinweis">Abhilfe ist neu rechnen oder umformulieren, nicht binden (LZ11): Gebunden wandert das Problem nur eine Zeile weiter.</p>
+  <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Absätze: letztes Wort einer Zeile aus der Liste <code>kleine_woerter_&lt;sprache&gt;</code> (nach <code>lang</code>), und die nächste Zeile endet links davon.</p></div>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>Satzbild, im Browser</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="MA10" data-ring="1" data-such="ma10 titel nicht trennen überschriften, titeleien und kurze zeilen werden nicht getrennt; ein titel bricht zwischen wörtern um. ">
+  <h3><a class="id" href="#MA10">MA10</a> <span class="titel">Titel nicht trennen</span></h3>
+  <p class="text">Überschriften, Titeleien und kurze Zeilen werden nicht getrennt; ein Titel bricht zwischen Wörtern um.</p>
+  
+  <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Titel (<code>h1</code> bis <code>h6</code>, <code>legend</code>, <code>summary</code>): ein Wort, dessen Kästen über zwei Zeilen laufen.</p></div>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>Satzbild, im Browser</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="MA11" data-ring="1" data-such="ma11 stapel dasselbe wort steht nicht an drei zeilenanfängen oder -enden übereinander: das auge springt in die falsche zeile. ">
+  <h3><a class="id" href="#MA11">MA11</a> <span class="titel">Stapel</span></h3>
+  <p class="text">Dasselbe Wort steht nicht an drei Zeilenanfängen oder -enden übereinander: Das Auge springt in die falsche Zeile.</p>
+  
+  <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Absätze: erstes und letztes Wort jeder Zeile, ohne Satzzeichen, Gross- und Kleinschreibung gleich.</p></div>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>Satzbild, im Browser</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="MA12" data-ring="3" data-such="ma12 sparsam trennen eine trennung ist ein eingriff ins wort und lohnt sich nur, wo die zeile ohne den strich schlechter dasteht. blocksatz braucht trennung, flattersatz nur stellenweise, titel und namen nie (ma10). vor dem strich mindestens zwei, besser drei buchstaben, nach ihm drei; kein einzelner vokal; wörter unter sechs buchstaben bleiben ganz; das letzte wort eines absatzes auch. getrennt wird nur, wenn die zeile spürbar besser schliesst, etwa um eine silbe. hyphens: auto mit lang liefert nur die trennmuster: wo getrennt werden darf, nicht ob. wer leiter, schlusswort und mindestgewinn einhalten will, rechnet den umbruch selbst.">
+  <h3><a class="id" href="#MA12">MA12</a> <span class="titel">Sparsam trennen</span></h3>
+  <p class="text">Eine Trennung ist ein Eingriff ins Wort und lohnt sich nur, wo die Zeile ohne den Strich schlechter dasteht. Blocksatz braucht Trennung, Flattersatz nur stellenweise, Titel und Namen nie (MA10). Vor dem Strich mindestens zwei, besser drei Buchstaben, nach ihm drei; kein einzelner Vokal; Wörter unter sechs Buchstaben bleiben ganz; das letzte Wort eines Absatzes auch. Getrennt wird nur, wenn die Zeile spürbar besser schliesst, etwa um eine Silbe.</p>
+  <p class="hinweis"><code>hyphens: auto</code> mit <code>lang</code> liefert nur die Trennmuster: wo getrennt werden darf, nicht ob. Wer Leiter, Schlusswort und Mindestgewinn einhalten will, rechnet den Umbruch selbst.</p>
+  
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>3 · Urteil</dd></div>
+    <div><dt>Stufe</dt><dd>–</dd></div>
+    <div><dt>Korrektur</dt><dd>–</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-BRINGHURST" title="Robert Bringhurst: The Elements of Typographic Style">BRINGHURST</a> 2.4.1 <span class="art">(zitiert, nicht nachgeprüft)</span></li><li><a href="#q-GFDS" title="Gesellschaft für deutsche Sprache: Die korrekte Worttrennung">GFDS</a> <span class="art">(zitiert, nicht nachgeprüft)</span></li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="MA13" data-ring="3" data-such="ma13 sinnentstellende trennung keine trennung, die ein anderes wort lesen lässt, auch wenn die regeln sie erlauben: ur-instinkt statt urin-stinkt, spar-gelder statt spargel-der, be-inhalten statt bein-halten, druck-erzeugnis statt drucker-zeugnis. im zweifel an der wortfuge trennen. solche listen sind nie vollständig; sie wachsen mit dem, was auffällt.">
+  <h3><a class="id" href="#MA13">MA13</a> <span class="titel">Sinnentstellende Trennung</span></h3>
+  <p class="text">Keine Trennung, die ein anderes Wort lesen lässt, auch wenn die Regeln sie erlauben: Ur-instinkt statt Urin-stinkt, Spar-gelder statt Spargel-der, be-inhalten statt bein-halten, Druck-erzeugnis statt Drucker-zeugnis. Im Zweifel an der Wortfuge trennen.</p>
+  <p class="hinweis">Solche Listen sind nie vollständig; sie wachsen mit dem, was auffällt.</p>
+  
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>3 · Urteil</dd></div>
+    <div><dt>Stufe</dt><dd>–</dd></div>
+    <div><dt>Korrektur</dt><dd>–</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-GFDS" title="Gesellschaft für deutsche Sprache: Die korrekte Worttrennung">GFDS</a> <span class="art">(zitiert, nicht nachgeprüft)</span></li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="MA14" data-ring="3" data-such="ma14 schusterjunge und hurenkind in spalten und auf seiten steht die erste zeile eines absatzes nicht allein am ende (schusterjunge), die letzte nicht allein am anfang der nächsten spalte oder seite (hurenkind). in css: orphans: 2; widows: 2. im fliesstext einer webseite gibt es weder spalte noch seite; die regel gilt für druck, spaltensatz und paginierung.">
+  <h3><a class="id" href="#MA14">MA14</a> <span class="titel">Schusterjunge und Hurenkind</span></h3>
+  <p class="text">In Spalten und auf Seiten steht die erste Zeile eines Absatzes nicht allein am Ende (Schusterjunge), die letzte nicht allein am Anfang der nächsten Spalte oder Seite (Hurenkind). In CSS: <code>orphans: 2; widows: 2</code>.</p>
+  <p class="hinweis">Im Fliesstext einer Webseite gibt es weder Spalte noch Seite; die Regel gilt für Druck, Spaltensatz und Paginierung.</p>
+  
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>3 · Urteil</dd></div>
+    <div><dt>Stufe</dt><dd>–</dd></div>
+    <div><dt>Korrektur</dt><dd>–</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="MA15" data-ring="3" data-such="ma15 zeilenfall nach sinneinheiten titel, zitate und kurze zeilen brechen nach sinneinheiten, nicht nur nach platz: was zusammen gelesen wird, steht auf einer zeile. ausgleichen (ma02) gibt die form, den sinn wählt das auge. ">
+  <h3><a class="id" href="#MA15">MA15</a> <span class="titel">Zeilenfall nach Sinneinheiten</span></h3>
+  <p class="text">Titel, Zitate und kurze Zeilen brechen nach Sinneinheiten, nicht nur nach Platz: Was zusammen gelesen wird, steht auf einer Zeile. Ausgleichen (MA02) gibt die Form, den Sinn wählt das Auge.</p>
+  
+  
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>3 · Urteil</dd></div>
+    <div><dt>Stufe</dt><dd>–</dd></div>
+    <div><dt>Korrektur</dt><dd>–</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
   
 </section>
-    <section class="anhang"><h2>Umbruchschutz-Kombinationen (UB)</h2><p>Diese Konstruktionen dürfen nicht über ein Zeilenende getrennt werden; der Prüfer setzt dort geschützte Abstände.</p><ul><li>Zahl + Einheit / Währung / ‹Uhr› / ‹Prozent› (ZE01, ZE02, ZE06)</li><li>Tag + Monat (ZA07)</li><li>Initiale + Nachname (SZ09; per Profil abwählbar)</li><li>Nr., S., §, Abb., Tab. + Zahl (AB03, ZA09)</li><li>Anrede/Titel + Name (AB03; per Profil abwählbar)</li><li>Gedankenstrich an das vorangehende Wort (ST01, ST11)</li><li>Abkürzungsteile (AB02)</li><li>Einzelbuchstabe oder Ziffer am Satzanfang und ‹à›: Stil, kein Muss; nur bei Flattersatz in schmalen Spalten</li><li>Auslassungspunkte bei Wortauslassung an das vorherige Wort (AU03)</li></ul></section><section class="anhang"><h2>Bewusste Ausnahmen (Fehlalarme vermeiden)</h2><p>3D, 4K, 5G, A4, B2B, 24/7, MP3, H2O, Windows 11, iPhone 16, Versionsnummern v1.2.3, Chemie (CO2 gehört ohnehin CO₂), Software-Einheiten im Code. Adressen, Pfade, Handles, Code und Auszeichnung schützt die Liste ‹schutz›.</p></section><section class="anhang"><h2>Normen und Sprachen</h2><p>Wo DIN 5008 (Geschäftskorrespondenz) und Buchtypografie auseinandergehen, sind beide Varianten genannt. DIN 5008 kennt nur ein Leerzeichen; der Satz unterscheidet schmale und geschützte Abstände. Satzparameter je Sprache stehen unter ‹sprachen›, CLDR als Grunddaten, Abweichungen mit Grund. Details: references/sprachen.md.</p></section>
+    <section class="anhang"><h2>Umbruchschutz (UB)</h2><p>Diese Konstruktionen dürfen nicht über ein Zeilenende getrennt werden; der Prüfer setzt dort geschützte Abstände.</p><ul><li>Zahl + Einheit / Währung / ‹Uhr› / ‹Prozent› (ZE01, ZE02, ZE06)</li><li>Tag + Monat (ZA07)</li><li>Initiale + Nachname (SZ09; per Profil abwählbar)</li><li>Nr., S., §, Abb., Tab. + Zahl (AB03, ZA09)</li><li>Anrede/Titel + Name (AB03; per Profil abwählbar)</li><li>Gedankenstrich an das vorangehende Wort (ST01, ST11)</li><li>Abkürzungsteile (AB02)</li><li>Einzelbuchstabe oder Ziffer am Satzanfang und ‹à›: Stil, kein Muss; nur bei Flattersatz in schmalen Spalten</li><li>Auslassungspunkte bei Wortauslassung an das vorherige Wort (AU03)</li></ul></section><section class="anhang"><h2>Bewusste Ausnahmen (Fehlalarme vermeiden)</h2><p>3D, 4K, 5G, A4, B2B, 24/7, MP3, H2O, Windows 11, iPhone 16, Versionsnummern v1.2.3, Chemie (CO2 gehört ohnehin CO₂), Software-Einheiten im Code. Adressen, Pfade, Handles, Code und Auszeichnung schützt die Liste ‹schutz›.</p></section><section class="anhang"><h2>Normen und Sprachen</h2><p>Wo DIN 5008 (Geschäftskorrespondenz) und Buchtypografie auseinandergehen, sind beide Varianten genannt. DIN 5008 kennt nur ein Leerzeichen; der Satz unterscheidet schmale und geschützte Abstände. Satzparameter je Sprache stehen unter ‹sprachen›, CLDR als Grunddaten, Abweichungen mit Grund. Details: references/sprachen.md.</p></section>
     <section class="quellen" id="quellen">
       <h2>Quellen</h2>
-      <ul><li id="q-SW"><span class="q-kuerzel">SW</span> <a href="https://kr-geschaefte.zug.ch/dokumente/11187/3468-2-17179_Beilage2-Schreibweisungen-Bund.pdf">Schweizerische Bundeskanzlei: Schreibweisungen</a><span class="q-zusatz">2. Aufl. 2013, korr. 2015</span></li><li id="q-DIN5008"><span class="q-kuerzel">DIN5008</span> <a href="https://www.uni-passau.de/fileadmin/dokumente/beschaeftigte/kommunikation_marketing/webredaktion/DIN_5008.pdf">DIN 5008:2020-03 Schreib- und Gestaltungsregeln für die Text- und Informationsverarbeitung</a><span class="q-zusatz">2020-03, Berichtigung 1:2020-07</span><span class="q-zusatz">Normtext kostenpflichtig, nur über Sekundärquellen gelesen.</span></li><li id="q-DIN1338"><span class="q-kuerzel">DIN1338</span> DIN 1338 Formelschreibweise und Formelsatz<span class="q-zusatz">Im Katalog genannt, nicht gelesen.</span></li><li id="q-DUDEN"><span class="q-kuerzel">DUDEN</span> <a href="https://www.duden.de/sprachwissen/rechtschreibregeln">Duden, Sprachwissen und Rechtschreibregeln</a></li><li id="q-DT"><span class="q-kuerzel">DT</span> Forssman, de Jong: Detailtypografie<span class="q-zusatz">Ausgabe unklar (Text nennt QuarkXPress 4, InDesign 2.0)</span></li><li id="q-BRINGHURST"><span class="q-kuerzel">BRINGHURST</span> Robert Bringhurst: The Elements of Typographic Style<span class="q-zusatz">Version 3.0</span></li><li id="q-UAX14"><span class="q-kuerzel">UAX14</span> <a href="https://www.unicode.org/reports/tr14/">Unicode Standard Annex #14: Unicode Line Breaking Algorithm</a><span class="q-zusatz">Rev. 57, Unicode 18.0.0</span></li><li id="q-SELNOLIG"><span class="q-kuerzel">SELNOLIG</span> <a href="https://ctan.org/pkg/selnolig">selnolig (LuaLaTeX)</a><span class="q-zusatz">Dokumentation 2015/10/26</span></li><li id="q-SI"><span class="q-kuerzel">SI</span> BIPM: Le Système international d’unités (SI-Broschüre)<span class="q-zusatz">Im Katalog genannt, nicht gelesen.</span></li><li id="q-IN"><span class="q-kuerzel">IN</span> Imprimerie nationale: Lexique des règles typographiques en usage à l’Imprimerie nationale<span class="q-zusatz">In sprachen.md genannt, nicht im Wortlaut gelesen.</span></li><li id="q-CLDR"><span class="q-kuerzel">CLDR</span> <a href="https://cldr.unicode.org/">Unicode CLDR</a><span class="q-zusatz">49.0.0 (npm cldr-misc-full, cldr-numbers-full)</span></li><li id="q-WF"><span class="q-kuerzel">WF</span> Hans Peter Willberg, Friedrich Forssman: Lesetypografie<span class="q-zusatz">Das magische Viereck aus Schrift, Zeilenlänge, Zeilenabstand und Umraum. Nicht im Wortlaut gelesen.</span></li><li id="q-WCAG"><span class="q-kuerzel">WCAG</span> <a href="https://www.w3.org/TR/WCAG22/">W3C: Web Content Accessibility Guidelines (WCAG) 2.2</a></li></ul>
+      <ul><li id="q-SW"><span class="q-kuerzel">SW</span> <a href="https://kr-geschaefte.zug.ch/dokumente/11187/3468-2-17179_Beilage2-Schreibweisungen-Bund.pdf">Schweizerische Bundeskanzlei: Schreibweisungen</a><span class="q-zusatz">2. Aufl. 2013, korr. 2015</span></li><li id="q-DIN5008"><span class="q-kuerzel">DIN5008</span> <a href="https://www.uni-passau.de/fileadmin/dokumente/beschaeftigte/kommunikation_marketing/webredaktion/DIN_5008.pdf">DIN 5008:2020-03 Schreib- und Gestaltungsregeln für die Text- und Informationsverarbeitung</a><span class="q-zusatz">2020-03, Berichtigung 1:2020-07</span><span class="q-zusatz">Normtext kostenpflichtig, nur über Sekundärquellen gelesen.</span></li><li id="q-DIN1338"><span class="q-kuerzel">DIN1338</span> DIN 1338 Formelschreibweise und Formelsatz<span class="q-zusatz">Im Katalog genannt, nicht gelesen.</span></li><li id="q-DUDEN"><span class="q-kuerzel">DUDEN</span> <a href="https://www.duden.de/sprachwissen/rechtschreibregeln">Duden, Sprachwissen und Rechtschreibregeln</a></li><li id="q-DT"><span class="q-kuerzel">DT</span> Forssman, de Jong: Detailtypografie<span class="q-zusatz">Ausgabe unklar (Text nennt QuarkXPress 4, InDesign 2.0)</span></li><li id="q-BRINGHURST"><span class="q-kuerzel">BRINGHURST</span> Robert Bringhurst: The Elements of Typographic Style<span class="q-zusatz">Version 3.0</span></li><li id="q-UAX14"><span class="q-kuerzel">UAX14</span> <a href="https://www.unicode.org/reports/tr14/">Unicode Standard Annex #14: Unicode Line Breaking Algorithm</a><span class="q-zusatz">Rev. 57, Unicode 18.0.0</span></li><li id="q-SELNOLIG"><span class="q-kuerzel">SELNOLIG</span> <a href="https://ctan.org/pkg/selnolig">selnolig (LuaLaTeX)</a><span class="q-zusatz">Dokumentation 2015/10/26</span></li><li id="q-SI"><span class="q-kuerzel">SI</span> BIPM: Le Système international d’unités (SI-Broschüre)<span class="q-zusatz">Im Katalog genannt, nicht gelesen.</span></li><li id="q-IN"><span class="q-kuerzel">IN</span> Imprimerie nationale: Lexique des règles typographiques en usage à l’Imprimerie nationale<span class="q-zusatz">In sprachen.md genannt, nicht im Wortlaut gelesen.</span></li><li id="q-CLDR"><span class="q-kuerzel">CLDR</span> <a href="https://cldr.unicode.org/">Unicode CLDR</a><span class="q-zusatz">49.0.0 (npm cldr-misc-full, cldr-numbers-full)</span></li><li id="q-WF"><span class="q-kuerzel">WF</span> Hans Peter Willberg, Friedrich Forssman: Lesetypografie<span class="q-zusatz">Das magische Viereck aus Schrift, Zeilenlänge, Zeilenabstand und Umraum. Nicht im Wortlaut gelesen.</span></li><li id="q-WCAG"><span class="q-kuerzel">WCAG</span> <a href="https://www.w3.org/TR/WCAG22/">W3C: Web Content Accessibility Guidelines (WCAG) 2.2</a></li><li id="q-GFDS"><span class="q-kuerzel">GFDS</span> <a href="https://gfds.de/die-korrekte-worttrennung/">Gesellschaft für deutsche Sprache: Die korrekte Worttrennung</a></li></ul>
     </section>
   </main>
 </div>
 
 <footer class="fuss huelle">
-  <p>Erzeugt aus der Regeldatei 1.2.0 und mit /feinsatz 0.2.0 geprüft: Fliesstext und richtige Beispiele ohne Fund, jedes falsche Beispiel mit Fund. Zeilenmass, Umbruch, Rand und Durchschuss misst das eigene Satzbild.</p>
+  <p>Erzeugt aus der Regeldatei 1.3.0 und mit /feinsatz 0.3.0 geprüft: Fliesstext und richtige Beispiele ohne Fund, jedes falsche Beispiel mit Fund. Zeilenmass, Umbruch, Rand und Durchschuss misst das eigene Satzbild.</p>
   <p>Lexikon <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Code MIT. Schrift Inclusive Duldeck. <a href="https://saetzerei.com">sætzerei</a></p>
 </footer>
 
+<script src="umbruch.js" defer data-absaetze="main p, .fuss p"></script>
 <script>
 (() => {
   const feld = document.getElementById("suche"), aus = document.getElementById("treffer");

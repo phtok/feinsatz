@@ -24,7 +24,7 @@ feinsatz fix           # sichere Korrekturen schreiben
 | 2 Schrift | technische Güte einer Schrift: Kerning, Kollisionen, Leerzeichenbreiten | `feinsatz schrift <datei>` |
 | 3 Urteil | Schriftwahl, Komposition, Trennung im Einzelfall | Lexikon, Agentin Typografin; nie Tor |
 
-Dazu das abwählbare **Satzbild**: die Familie MA (Zeilenmass, Umbruch, Rand, Durchschuss), im Browser gemessen (`browser/`).
+Dazu das abwählbare **Satzbild**: die Familie MA (Zeilenmass, Umbruch, Rand, Durchschuss, Sprache), im Browser gemessen (`browser/`). Stufen wie im Kern: F und W sind Tor, H nur Bericht. Gegen Cliffhanger rechnet `browser/umbruch.js` den Flattersatz, statt kleine Wörter zu binden.
 
 ## Einrichten
 

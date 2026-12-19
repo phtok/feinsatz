@@ -43,20 +43,32 @@ Wenn ein Optical-Size-Feature (`opsz`) vorhanden ist, nutzt du zuerst dieses (`f
 
 ## 3 Silbentrennung
 
+Eine Trennung ist ein Eingriff ins Wort: Der Leser setzt es über den Zeilenwechsel wieder zusammen. Sie lohnt sich nur, wo die Zeile ohne den Strich schlechter dasteht (MA12). Der häufigste Fehler ist nicht die fehlende, sondern die beiläufige Trennung: getrennt, weil das Programm es anbietet.
+
+Rangfolge:
+1. **Blocksatz** braucht Trennung, sonst reissen die Wortzwischenräume auf.
+2. **Flattersatz** braucht sie nur stellenweise, wo die Lücke am Zeilenende sonst zu gross wird. Ganz ohne Trennung (englischer Flattersatz) geht es im Deutschen wegen der langen Wörter kaum.
+3. **Überschriften, Titeleien, Namen, kurze Zeilen** werden nicht getrennt (MA10).
+
 | Regel | Wert | Stufe |
 |---|---|---|
 | Kürzestes trennbares Wort | 6 Buchstaben (in schmalen Spalten 5) | H |
-| Mindestens vor der Trennung | 3 Buchstaben (Duden erlaubt 2, etwa `Ei-mer`, `Ab-bau`; ein einzelner Vokal wird nie abgetrennt. Typografisch vermeiden.) | W |
+| Mindestens vor der Trennung | 3 Buchstaben (Duden erlaubt 2, etwa `Ei-mer`, `Ab-bau`; ein einzelner Vokal wird nie abgetrennt: nicht `A-bend`. Typografisch vermeiden.) | W |
 | Mindestens nach der Trennung | 3 Buchstaben | W |
-| Max. aufeinanderfolgende Trennungen | 2 (höchstens 3) | W |
+| Max. aufeinanderfolgende Trennungen | 2 im Lesetext, höchstens 3 (Bringhurst 2.4.3; Satzbild MA07 meldet ab 4) | W |
 | Keine Trennung im letzten Wort eines Absatzes, einer Spalte, einer Seite | | W |
-| Keine Trennung von Eigennamen, Abkürzungen, Zahlen, URLs, E-Mail | | W |
-| Sinnentstellende Trennungen vermeiden (`Urin-stinkt`, `Spar-gelder` statt `Spargel-der`, `beinhal-ten` statt `bein-halten`) | Ausschlussliste | W |
+| Keine Trennung von Eigennamen, Abkürzungen, Zahlen, URLs, E-Mail | Namensliste als Tabu-Liste an den Trenner | W |
+| Sinnentstellende Trennungen vermeiden (`Urin-stinkt` statt `Ur-instinkt`, `Spargel-der` statt `Spar-gelder`, `bein-halten` statt `be-inhalten`, `Drucker-zeugnis` statt `Druck-erzeugnis`, `Fluch-torte` statt `Flucht-orte`) | Ausschlussliste, nie vollständig (MA13) | W |
 | Trennung an Wortfugen bevorzugen (`Druck-erzeugnis` statt `Drucker-zeugnis`) | Trennmuster mit Gewichtung, `&shy;` | H |
+| Mindestgewinn: nur trennen, wenn die Zeile spürbar besser schliesst (rund eine Silbe) | Umbruch rechnen | H |
 | Bindestrich-Wörter nur am Bindestrich trennen | | W |
-| Trennung in Versalzeilen, Headlines, Marginalien vermeiden | | H |
+| Trennung in Versalzeilen, Headlines, Marginalien vermeiden | Satzbild MA10 | W |
 
-CSS: `hyphens: auto; hyphenate-limit-chars: 6 3 3; -webkit-hyphenate-limit-before: 3; -webkit-hyphenate-limit-after: 3;` plus `lang="de"` auf `<html>`. Fehlt `lang`, trennt der Browser nicht (F).
+CSS: `hyphens: auto; hyphenate-limit-chars: 6 3 3; -webkit-hyphenate-limit-before: 3; -webkit-hyphenate-limit-after: 3;` plus `lang="de"` auf `<html>`. Fehlt `lang`, trennt der Browser nicht (MA08, F).
+
+`hyphens: auto` liefert nur die Trennmuster (Liangs Algorithmus): wo getrennt werden *darf*, nicht ob es *soll*. Leiter, Schlusswort, Mindestgewinn und sinnentstellende Stellen kennen die Muster nicht; wer sie einhalten will, rechnet den Umbruch selbst. Im Browser begrenzt höchstens `hyphenate-limit-lines` die Leiter, wo es unterstützt wird.
+
+Was Profilwahl bleibt, nicht Regel: Vor- und Nachname im Fliesstext binden (Hausprofile binden sie nur in Namenslisten, weil der Block auf schmalen Bildschirmen Löcher reisst) und ‹je Folge› binden. Artikel und Präpositionen nie ans nächste Wort binden (LZ11): Gegen Cliffhanger hilft rechnen, nicht binden (`browser/umbruch.js`, MA09).
 
 ## 4 Umbruch (Zeilen, Spalten, Seiten)
 
@@ -67,8 +79,9 @@ CSS: `hyphens: auto; hyphenate-limit-chars: 6 3 3; -webkit-hyphenate-limit-befor
 | **Hurenkind** (letzte Absatzzeile allein am Spalten- oder Seitenanfang) | „Nicht trennen von letzten 2 Zeilen“, CSS `widows: 2` | F |
 | Überschrift allein am Seitenende | „Nicht trennen von nächsten 2 Zeilen“, `break-after: avoid` | F |
 | Sehr kurze Ausgangszeile (< 4 Zeichen oder < 10 % der Zeilenlänge, „Witwe“ im Sinne von engl. *runt*) | `text-wrap: pretty` / manuell | H |
-| Mehr als 3 Zeilen hintereinander mit Trennstrich | „Trennstriche“ ≤ 2 | W |
-| Gleiche Wörter oder Silben übereinander am Zeilenanfang bzw. -ende („Stapel“) | Render-Prüfung | H |
+| Mehr als 3 Zeilen hintereinander mit Trennstrich | „Trennstriche“ ≤ 2; Satzbild MA07 | W |
+| Gleiche Wörter oder Silben übereinander am Zeilenanfang bzw. -ende („Stapel“) | Satzbild MA11 (Wörter) | H |
+| **Cliffhanger**: kleines Wort (Artikel, Präposition, Konjunktion) am Zeilenende, die nächste Zeile endet links davon | Satzbild MA09; Abhilfe `browser/umbruch.js`, nicht binden | W |
 | Headlines ausgeglichen umbrechen, nach Sinneinheiten | `text-wrap: balance` | H |
 | Kein Umbruch zwischen den Bestandteilen aus dem Lexikon (`LEXIKON.md`) | Leerzeichenart | W |
 
@@ -114,7 +127,8 @@ Was nur am gesetzten Ergebnis messbar ist, lässt sich im Browser mit Playwright
 2. **Zeichen pro Zeile** zählen → Abschnitt 5.
 3. **Wortabstände je Zeile** im Blocksatz: Zeilenbreite minus Wortbreiten geteilt durch die Lückenzahl; Verhältnis zum Normalabstand > 1,5 → „Loch“.
 4. **Gießbäche**: Lücken in aufeinanderfolgenden Zeilen, deren x-Positionen innerhalb eines Wortabstands übereinanderliegen, über ≥ 3 Zeilen → Hinweis.
-5. **Trennstriche in Folge**: Zeilen mit Ende `-` (bzw. `hyphens`-Umbruch über die Differenz von Range-Text und Zeilenende).
-6. **Ausgangszeile**: Breite der letzten Zeile < 10 % der Satzbreite oder < 1 Wort mit ≤ 4 Zeichen.
-7. **Hurenkinder** bei Spalten oder Paginierung (`columns`, Print-CSS): erste Zeile einer Spalte ist die letzte des Absatzes.
+5. **Trennstriche in Folge**: ein Wort, dessen Kästen (`Range.getClientRects()`) über zwei Zeilen laufen, ist getrennt; mehr als drei in Folge → MA07. Im Titel schon eines → MA10.
+6. **Cliffhanger und Stapel**: erstes und letztes Wort je Zeile aus den Wortkästen → MA09, MA11.
+7. **Ausgangszeile**: Breite der letzten Zeile < 10 % der Satzbreite oder < 1 Wort mit ≤ 4 Zeichen.
+8. **Hurenkinder** bei Spalten oder Paginierung (`columns`, Print-CSS): erste Zeile einer Spalte ist die letzte des Absatzes.
 Für PDFs gilt dasselbe Prinzip mit `pdfplumber` (Wortpositionen je Zeile).

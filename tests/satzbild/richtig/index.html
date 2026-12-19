@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Satzbild: richtig</title>
 <style>
-  /* Dieselben Inhalte, richtig gesetzt: kein Fund auf keiner Achse. */
+  /* Dieselben Inhalte, richtig gesetzt: kein Fund auf keiner Achse, auch kein Hinweis. */
   body { margin: 0; font: 18px/1.5 sans-serif; text-wrap: pretty; }
   main { max-width: 32em; margin: 0 auto; padding: 0 16px; }
   h1, h2 { text-wrap: balance; line-height: 1.1; }
   pre { overflow-x: auto; }
+  .schmal { max-width: 14ch; font-family: monospace; }
   .vorleser { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>
 </head>
@@ -17,7 +18,8 @@
 <span class="vorleser">Nur für Vorleser, darf am Rand stehen</span>
 <main>
 <h1>Ein Titel, der auf schmalen Bildschirmen ausgeglichen umbricht</h1>
-<p>Dieser Absatz hält das Zeilenmass, den Durchschuss und den Rand. Er ist lang genug, um auf jeder Achse mehrere Zeilen zu füllen, und endet nicht mit einem einzelnen Wort allein.</p>
+<p>Dieser Absatz hält Zeilenmass, Durchschuss sowie Rand. Er reicht lang genug, damit jede Achse mehrere Zeilen füllt; zuletzt steht kein einzelnes Wort allein.</p>
+<p class="schmal">Zwei Trenn&shy;striche nacheinander sind erlaubt: Donau&shy;dampf&shy;schiff&shy;fahrts&shy;gesellschaft.</p>
 <pre><code>eine Codezeile darf breiter sein als der Bildschirm, denn sie scrollt in ihrem eigenen Kasten seitlich weiter</code></pre>
 <p data-rand="frei" style="margin-left:-16px">Ausgenommen.</p>
 </main>
