@@ -126,6 +126,7 @@ python3 tests/test_plugin.py   # Plugin: Manifest, Starter, Hook, init --claude
 claude plugin validate .
 feinsatz lexikon --pruefen
 python3 werkzeuge/seite.py --pruefen
+node werkzeuge/rand.cjs        # Website: 16 px Rand, schmal und breit, hell und dunkel
 ```
 
 Nur Python-Standardbibliothek (ab 3.10). `feinsatz schrift` braucht `pip install 'feinsatz[schrift]'`, das Satzbild Node und `playwright-core`.
