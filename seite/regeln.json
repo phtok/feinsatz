@@ -1,6 +1,6 @@
 {
   "$schema": "./regeln.schema.json",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "stand": "2026-12-19",
   "lizenz": {
     "lexikon": "CC-BY-4.0",
@@ -59,6 +59,15 @@
       "ausgabe": "49.0.0 (npm cldr-misc-full, cldr-numbers-full)",
       "url": "https://cldr.unicode.org/",
       "lizenz": "Unicode-3.0"
+    },
+    "WF": {
+      "titel": "Hans Peter Willberg, Friedrich Forssman: Lesetypografie",
+      "hinweis": "Das magische Viereck aus Schrift, Zeilenlänge, Zeilenabstand und Umraum. Nicht im Wortlaut gelesen."
+    },
+    "WCAG": {
+      "titel": "W3C: Web Content Accessibility Guidelines (WCAG) 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "stelle": "Erfolgskriterium"
     }
   },
   "zeichen": {
@@ -879,6 +888,11 @@
       "id": "FR",
       "titel": "Französisch",
       "text": "Bisher nur im Prüfer, jetzt im Lexikon. Quelle laut sprachen.md: Imprimerie nationale (nicht im Wortlaut gelesen)."
+    },
+    {
+      "id": "MA",
+      "titel": "Makro: Zeilenmass, Umbruch, Rand, Durchschuss",
+      "text": "Lesbarkeit ist nach Willberg und Forssman ein magisches Viereck aus Schrift, Zeilenlänge, Zeilenabstand und Umraum. Keine Ecke lässt sich allein richtig stellen: Längere Zeilen verlangen mehr Durchschuss, eine offene Schrift verlangt mehr Umraum. Das Viereck als Ganzes ist Urteil (MA06). Ins Tor kommen nur die messbaren Ecken; sie misst das Satzbild im Browser (`browser/satzbild.mjs`), auf 375, 812 und 1440\u202fpx Breite."
     }
   ],
   "regeln": [
@@ -3404,6 +3418,179 @@
           "richtig": "«\u202ftexte\u202f»"
         }
       ]
+    },
+    {
+      "id": "MA01",
+      "familie": "MA",
+      "titel": "Zeilenmass",
+      "regel": "Lesetext läuft höchstens 75 Zeichen je Zeile, Wortzwischenräume mitgezählt. Angenehm sind 45 bis 75, ideal rund 66.",
+      "ring": 1,
+      "sprachen": [
+        "*"
+      ],
+      "schwere": "F",
+      "reparierbar": "M",
+      "pruefbar": "ja",
+      "pruefer": "satzbild",
+      "geprueft_von": [
+        "MA01"
+      ],
+      "messung": "Die breiteste Zeile jedes Textknotens ab 40 Zeichen. Grenze mit `--max` einstellbar.",
+      "beleg": [
+        {
+          "quelle": "BRINGHURST",
+          "stelle": "2.1.2",
+          "art": "Z"
+        },
+        {
+          "quelle": "WF",
+          "stelle": "Zeilenlänge",
+          "art": "Z"
+        }
+      ],
+      "beispiele": []
+    },
+    {
+      "id": "MA02",
+      "familie": "MA",
+      "titel": "Titel ausgleichen",
+      "regel": "Mehrzeilige Titel brechen ausgeglichen um: Die Schlusszeile ist mindestens halb so lang wie die längste.",
+      "ring": 1,
+      "sprachen": [
+        "*"
+      ],
+      "schwere": "W",
+      "reparierbar": "M",
+      "pruefbar": "ja",
+      "pruefer": "satzbild",
+      "geprueft_von": [
+        "MA02"
+      ],
+      "messung": "Titel (`h1` bis `h6`, `legend`, `summary`) ohne `text-wrap: balance`.",
+      "beleg": [
+        {
+          "quelle": "DT",
+          "stelle": "Zeilenfall in Überschriften (Stelle nicht verifiziert)",
+          "art": "Z"
+        }
+      ],
+      "beispiele": []
+    },
+    {
+      "id": "MA03",
+      "familie": "MA",
+      "titel": "Kein Wort allein in der Schlusszeile",
+      "regel": "Ein Absatz endet nicht mit einem einzelnen kurzen Wort in der letzten Zeile.",
+      "ring": 1,
+      "sprachen": [
+        "*"
+      ],
+      "schwere": "W",
+      "reparierbar": "M",
+      "pruefbar": "ja",
+      "pruefer": "satzbild",
+      "geprueft_von": [
+        "MA03"
+      ],
+      "messung": "Absätze ab sechs Wörtern ohne `text-wrap: pretty`: Schlusszeile mit einem einzigen Wort und kürzer als ein Viertel der längsten Zeile.",
+      "beleg": [
+        {
+          "quelle": "DT",
+          "stelle": "Ausgangszeile (Stelle nicht verifiziert)",
+          "art": "Z"
+        }
+      ],
+      "beispiele": []
+    },
+    {
+      "id": "MA04",
+      "familie": "MA",
+      "titel": "Rand",
+      "regel": "Text hält am Bildschirm mindestens 16\u202fpx Abstand zum Rand, und die Seite scrollt nicht seitlich.",
+      "ring": 1,
+      "sprachen": [
+        "*"
+      ],
+      "schwere": "F",
+      "reparierbar": "M",
+      "pruefbar": "ja",
+      "pruefer": "satzbild",
+      "geprueft_von": [
+        "MA04"
+      ],
+      "messung": "Jeder sichtbare Text. Ausgenommen sind seitlich scrollbare Bereiche (Codezeilen) und `data-rand=\"frei\"`. Abstand mit `--rand` einstellbar.",
+      "beleg": [
+        {
+          "quelle": "WCAG",
+          "stelle": "1.4.10 Reflow",
+          "art": "Z"
+        },
+        {
+          "quelle": "WF",
+          "stelle": "Umraum",
+          "art": "Z"
+        },
+        {
+          "quelle": "BRINGHURST",
+          "stelle": "Kap.\u00a08, Seitenränder (Nummer nicht verifiziert)",
+          "art": "Z"
+        }
+      ],
+      "beispiele": [],
+      "hinweis": "Die 16\u202fpx sind ein Wert für Telefone, kein Zitat: Die Quellen begründen den Umraum, nicht die Zahl."
+    },
+    {
+      "id": "MA05",
+      "familie": "MA",
+      "titel": "Durchschuss",
+      "regel": "Fliesstext hat einen Zeilenabstand von 115 bis 170\u202f% des Schriftgrads; je länger die Zeile, desto mehr.",
+      "ring": 1,
+      "sprachen": [
+        "*"
+      ],
+      "schwere": "W",
+      "reparierbar": "M",
+      "pruefbar": "ja",
+      "pruefer": "satzbild",
+      "geprueft_von": [
+        "MA05"
+      ],
+      "messung": "Absätze ab 40 Zeichen und zwei Zeilen: `line-height` geteilt durch den Schriftgrad. Titel sind ausgenommen.",
+      "beleg": [
+        {
+          "quelle": "BRINGHURST",
+          "stelle": "2.2.1",
+          "art": "Z"
+        },
+        {
+          "quelle": "WF",
+          "stelle": "Zeilenabstand",
+          "art": "Z"
+        }
+      ],
+      "beispiele": []
+    },
+    {
+      "id": "MA06",
+      "familie": "MA",
+      "titel": "Das magische Viereck",
+      "regel": "Schrift, Zeilenlänge, Zeilenabstand und Umraum gemeinsam abstimmen: Ändert sich eine Ecke, werden die anderen nachgezogen. Lesekomfort ist die Summe, nicht ein Einzelwert.",
+      "ring": 3,
+      "sprachen": [
+        "*"
+      ],
+      "schwere": null,
+      "reparierbar": null,
+      "pruefbar": "nein",
+      "geprueft_von": [],
+      "beleg": [
+        {
+          "quelle": "WF",
+          "stelle": "Das magische Viereck",
+          "art": "Z"
+        }
+      ],
+      "beispiele": []
     }
   ],
   "pruefungen": [

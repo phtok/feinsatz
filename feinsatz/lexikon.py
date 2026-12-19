@@ -53,6 +53,8 @@ def belege(r, quellen):
 def pruefer(r):
     if r["pruefbar"] == "nein":
         return "–"
+    if r.get("pruefer") == "satzbild":
+        return "Satzbild" + (" teilweise" if r["pruefbar"] == "teilweise" else "")
     eigen = [g for g in r["geprueft_von"] if g == r["id"]]
     fremd = [g for g in r["geprueft_von"] if g != r["id"]]
     s = "✓" if eigen else "über " + ", ".join(fremd)
@@ -73,7 +75,8 @@ def erzeugen(d):
         "- **Stufe**: `F` Fehler · `W` Warnung · `H` Hinweis",
         "- **Auto**: `A` sicher automatisch korrigierbar · `H` heuristisch · `M` nur melden",
         "- **Ring**: 1 Tor · 2 Schriftprüfung · 3 Urteil",
-        "- **Prüfer**: ✓ eigene Prüfung im Kern (`feinsatz/kern.py`), sonst über welche",
+        "- **Prüfer**: ✓ eigene Prüfung im Kern (`feinsatz/kern.py`), sonst über welche;"
+        " Satzbild: im Browser gemessen (`browser/satzbild.mjs`)",
         "- **Beleg**: Quelle und Stelle; ohne Zusatz selbst gelesen, `[S]` nur Sekundärquelle, `[Z]` zitiert, nicht nachgeprüft",
         "- Zeichen: `␣` U+0020 · `⍽` U+00A0 · `⸱` U+202F · `ǀ` U+200A · `‸` U+200C · `⇥` Tab · `⏎` Zeilenende",
         "",
@@ -88,6 +91,8 @@ def erzeugen(d):
               "|---|---|---|---|---|---|---|---|"]
         for r in regels_sortiert(regeln):
             text = zelle(r["regel"]) + (f" *{zelle(r['hinweis'])}*" if r.get("hinweis") else "")
+            if r.get("messung"):
+                text += f" Satzbild misst: {zelle(r['messung'])}"
             z.append(f"| {r['id']} | {text} | {beispiele(r)} | {r['schwere'] or '–'} | {r['reparierbar'] or '–'} "
                      f"| {r['ring']} | {pruefer(r)} | {belege(r, d['quellen'])} |")
         if fam["id"] == "AB":

@@ -4,13 +4,15 @@
 1. Schema: regeln.json gegen regeln.schema.json (JSON Schema 2020-12), wenn
    das Paket jsonschema da ist; sonst nur die Querbezüge.
 2. Querbezüge: jede Prüfung gehört zu einer Regel, jede Regel, die als
-   prüfbar gilt, nennt Prüfungen, die es gibt.
+   prüfbar gilt, nennt Prüfungen, die es gibt: im Kern oder, für die
+   Familie MA, im Satzbild (browser/satzbild.mjs).
 3. Beispiele sind Tests: ‹falsch› muss einen Fund der Regel liefern und,
    wo der Prüfer repariert, genau ‹richtig› ergeben; ‹richtig› darf keinen
    Fund dieser Regel liefern.
 """
 import json
 import os
+import re
 import sys
 
 HIER = os.path.dirname(os.path.abspath(__file__))
@@ -18,6 +20,15 @@ sys.path.insert(0, os.path.join(HIER, ".."))
 from feinsatz.kern import Checker, REGELN, REGELN_PFAD, vis  # noqa: E402
 
 SCHEMA = os.path.join(os.path.dirname(REGELN_PFAD), "regeln.schema.json")
+SATZBILD = os.path.join(HIER, "..", "browser", "satzbild.mjs")
+
+
+def satzbild_ids():
+    """Die Regel-IDs, die das Satzbild meldet (const REGELN = { MA01: …})."""
+    with open(SATZBILD, encoding="utf-8") as f:
+        quelle = f.read()
+    block = re.search(r"const REGELN = \{(.*?)\}", quelle, re.S).group(1)
+    return set(re.findall(r"\b([A-Z]{2}\d{2}):", block))
 
 
 def schema():
@@ -45,11 +56,15 @@ def bezuege():
     for p in REGELN["pruefungen"]:
         if p["regel"] not in ids:
             fehler.append(f"Prüfung {p['nr']} nennt unbekannte Regel {p['regel']}")
+    im_satzbild = satzbild_ids()
     for r in REGELN["regeln"]:
         if r["familie"] not in familien:
             fehler.append(f"{r['id']}: Familie {r['familie']} fehlt")
+        satzbild = r.get("pruefer") == "satzbild"
         for g in r["geprueft_von"]:
-            if g not in geprueft:
+            if satzbild and g not in im_satzbild:
+                fehler.append(f"{r['id']}: geprüft von {g}, aber das Satzbild kennt {g} nicht")
+            if not satzbild and g not in geprueft:
                 fehler.append(f"{r['id']}: geprüft von {g}, aber keine Prüfung {g}")
         for b in r["beleg"]:
             if b["quelle"] not in REGELN["quellen"]:
@@ -58,6 +73,8 @@ def bezuege():
     zugeordnet = {g for r in REGELN["regeln"] for g in r["geprueft_von"]}
     for g in sorted(geprueft - zugeordnet):
         fehler.append(f"Prüfung {g} ist keiner Regel als geprueft_von zugeordnet")
+    for g in sorted(im_satzbild - zugeordnet):
+        fehler.append(f"Satzbild meldet {g}, aber keine Regel nennt es in geprueft_von")
     if [p["nr"] for p in REGELN["pruefungen"]] != list(range(1, len(REGELN["pruefungen"]) + 1)):
         fehler.append("Prüfungen nicht lückenlos nummeriert")
     for f in fehler:
@@ -68,7 +85,7 @@ def bezuege():
 def beispiele():
     fehler = n = 0
     for r in REGELN["regeln"]:
-        if r["pruefbar"] == "nein":
+        if r["pruefbar"] == "nein" or r.get("pruefer") == "satzbild":
             continue
         ids = set(r["geprueft_von"])
         for b in r["beispiele"]:

@@ -11,7 +11,7 @@ inputs:
     description: auch heuristische Hinweise zeigen (kein Tor)
     default: "false"
   satzbild:
-    description: Zeilenmass und Umbruch im Browser messen (braucht Node; Tor)
+    description: Familie MA im Browser messen, Zeilenmass, Umbruch, Rand und Durchschuss (braucht Node; Tor)
     default: "false"
   satzbild-ordner:
     description: Ordner mit den HTML-Seiten für das Satzbild

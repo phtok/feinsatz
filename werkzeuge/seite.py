@@ -148,6 +148,8 @@ def belege(r, quellen):
 def pruefer(r):
     if r["pruefbar"] == "nein":
         return "nicht prüfbar"
+    if r.get("pruefer") == "satzbild":
+        return "Satzbild, im Browser" + (", teilweise" if r["pruefbar"] == "teilweise" else "")
     eigen = r["id"] in r["geprueft_von"]
     fremd = [g for g in r["geprueft_von"] if g != r["id"]]
     links = ", ".join(f'<a href="#{g}">{g}</a>' for g in fremd)
@@ -159,7 +161,14 @@ def pruefer(r):
 
 def regel(r, d, pr):
     bsp = "".join(beispiel(r, b, pr) for b in r["beispiele"])
-    bsp = f'<ul class="beispiele">{bsp}</ul>' if bsp else '<p class="leer">Noch ohne Beispiel.</p>'
+    if bsp:
+        bsp = f'<ul class="beispiele">{bsp}</ul>'
+    elif r.get("messung"):
+        bsp = f'<p class="messung"><span class="messung-titel">Satzbild misst</span> {text(r["messung"])}</p>'
+    elif r["ring"] == 3:
+        bsp = ""
+    else:
+        bsp = '<p class="leer">Noch ohne Beispiel.</p>'
     hinweis = f'<p class="hinweis">{text(r["hinweis"])}</p>' if r.get("hinweis") else ""
     sprachen = ", ".join(SPRACHE.get(s, s) for s in r["sprachen"])
     stufe = STUFE.get(r["schwere"], "–")
@@ -206,12 +215,12 @@ def erzeugen(d, pr):
         text_f = f'<p class="familie-text">{text(fam["text"])}</p>' if fam.get("text") else ""
         extra = ""
         if fam["id"] == "AB":
-            extra = ('<p class="liste"><span class="liste-titel">Mehrteilige Abkürzungen im Prüfer</span> '
+            extra = ('<p class="liste" data-umbruch="frei"><span class="liste-titel">Mehrteilige Abkürzungen im Prüfer</span> '
                      + e(", ".join(a.replace(" ", NN) for a in d["listen"]["abkuerzungen"])) + "</p>")
         if fam["id"] == "ZE":
-            extra = ('<p class="liste"><span class="liste-titel">Einheiten im Prüfer</span> '
+            extra = ('<p class="liste" data-umbruch="frei"><span class="liste-titel">Einheiten im Prüfer</span> '
                      + e(" · ".join(d["listen"]["einheiten_sicher"]))
-                     + '</p><p class="liste"><span class="liste-titel">Nur heuristisch</span> '
+                     + '</p><p class="liste" data-umbruch="frei"><span class="liste-titel">Nur heuristisch</span> '
                      + e(" · ".join(d["listen"]["einheiten_mehrdeutig"])) + "</p>")
         teile.append(f"""
 <section class="familie" id="{fam['id']}-familie">

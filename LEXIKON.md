@@ -2,13 +2,13 @@
 
 <!-- Erzeugt aus feinsatz/regeln/regeln.json mit `feinsatz lexikon`. Nicht von Hand ändern. -->
 
-Regeldatei 1.1.1, Stand 2026-12-19. Lexikon CC-BY-4.0, Prüfer MIT.
+Regeldatei 1.2.0, Stand 2026-12-19. Lexikon CC-BY-4.0, Prüfer MIT.
 
 Legende
 - **Stufe**: `F` Fehler · `W` Warnung · `H` Hinweis
 - **Auto**: `A` sicher automatisch korrigierbar · `H` heuristisch · `M` nur melden
 - **Ring**: 1 Tor · 2 Schriftprüfung · 3 Urteil
-- **Prüfer**: ✓ eigene Prüfung im Kern (`feinsatz/kern.py`), sonst über welche
+- **Prüfer**: ✓ eigene Prüfung im Kern (`feinsatz/kern.py`), sonst über welche; Satzbild: im Browser gemessen (`browser/satzbild.mjs`)
 - **Beleg**: Quelle und Stelle; ohne Zusatz selbst gelesen, `[S]` nur Sekundärquelle, `[Z]` zitiert, nicht nachgeprüft
 - Zeichen: `␣` U+0020 · `⍽` U+00A0 · `⸱` U+202F · `ǀ` U+200A · `‸` U+200C · `⇥` Tab · `⏎` Zeilenende
 
@@ -164,6 +164,19 @@ Bisher nur im Prüfer, jetzt im Lexikon. Quelle laut sprachen.md: Imprimerie nat
 | FR02 | Französisch: geschützter Wortabstand vor `:` | `Note␣:␣ceci` → `Note⍽:␣ceci` (fr) | F | A | 1 | ✓ | IN Ponctuation [Z] |
 | FR03 | Französisch: schmaler geschützter Abstand innerhalb `« »`. | `«␣texte␣»` → `«⸱texte⸱»` (fr) | F | A | 1 | ✓ | IN Guillemets [Z] |
 
+## Makro: Zeilenmass, Umbruch, Rand, Durchschuss (MA)
+
+Lesbarkeit ist nach Willberg und Forssman ein magisches Viereck aus Schrift, Zeilenlänge, Zeilenabstand und Umraum. Keine Ecke lässt sich allein richtig stellen: Längere Zeilen verlangen mehr Durchschuss, eine offene Schrift verlangt mehr Umraum. Das Viereck als Ganzes ist Urteil (MA06). Ins Tor kommen nur die messbaren Ecken; sie misst das Satzbild im Browser (`browser/satzbild.mjs`), auf 375, 812 und 1440 px Breite.
+
+| ID | Regel | Falsch → Richtig | Stufe | Auto | Ring | Prüfer | Beleg |
+|---|---|---|---|---|---|---|---|
+| MA01 | Lesetext läuft höchstens 75 Zeichen je Zeile, Wortzwischenräume mitgezählt. Angenehm sind 45 bis 75, ideal rund 66. Satzbild misst: Die breiteste Zeile jedes Textknotens ab 40 Zeichen. Grenze mit `--max` einstellbar. | – | F | M | 1 | Satzbild | BRINGHURST 2.1.2 [Z]; WF Zeilenlänge [Z] |
+| MA02 | Mehrzeilige Titel brechen ausgeglichen um: Die Schlusszeile ist mindestens halb so lang wie die längste. Satzbild misst: Titel (`h1` bis `h6`, `legend`, `summary`) ohne `text-wrap: balance`. | – | W | M | 1 | Satzbild | DT Zeilenfall in Überschriften (Stelle nicht verifiziert) [Z] |
+| MA03 | Ein Absatz endet nicht mit einem einzelnen kurzen Wort in der letzten Zeile. Satzbild misst: Absätze ab sechs Wörtern ohne `text-wrap: pretty`: Schlusszeile mit einem einzigen Wort und kürzer als ein Viertel der längsten Zeile. | – | W | M | 1 | Satzbild | DT Ausgangszeile (Stelle nicht verifiziert) [Z] |
+| MA04 | Text hält am Bildschirm mindestens 16 px Abstand zum Rand, und die Seite scrollt nicht seitlich. *Die 16 px sind ein Wert für Telefone, kein Zitat: Die Quellen begründen den Umraum, nicht die Zahl.* Satzbild misst: Jeder sichtbare Text. Ausgenommen sind seitlich scrollbare Bereiche (Codezeilen) und `data-rand="frei"`. Abstand mit `--rand` einstellbar. | – | F | M | 1 | Satzbild | WCAG 1.4.10 Reflow [Z]; WF Umraum [Z]; BRINGHURST Kap. 8, Seitenränder (Nummer nicht verifiziert) [Z] |
+| MA05 | Fliesstext hat einen Zeilenabstand von 115 bis 170 % des Schriftgrads; je länger die Zeile, desto mehr. Satzbild misst: Absätze ab 40 Zeichen und zwei Zeilen: `line-height` geteilt durch den Schriftgrad. Titel sind ausgenommen. | – | W | M | 1 | Satzbild | BRINGHURST 2.2.1 [Z]; WF Zeilenabstand [Z] |
+| MA06 | Schrift, Zeilenlänge, Zeilenabstand und Umraum gemeinsam abstimmen: Ändert sich eine Ecke, werden die anderen nachgezogen. Lesekomfort ist die Summe, nicht ein Einzelwert. | – | – | – | 3 | – | WF Das magische Viereck [Z] |
+
 ## Umbruchschutz-Kombinationen (UB)
 
 Diese Konstruktionen dürfen nicht über ein Zeilenende getrennt werden; der Prüfer setzt dort geschützte Abstände.
@@ -199,3 +212,5 @@ Wo DIN 5008 (Geschäftskorrespondenz) und Buchtypografie auseinandergehen, sind 
 - **SI**: BIPM: Le Système international d’unités (SI-Broschüre), Im Katalog genannt, nicht gelesen.
 - **IN**: Imprimerie nationale: Lexique des règles typographiques en usage à l’Imprimerie nationale, In sprachen.md genannt, nicht im Wortlaut gelesen.
 - **CLDR**: Unicode CLDR, 49.0.0 (npm cldr-misc-full, cldr-numbers-full) <https://cldr.unicode.org/>
+- **WF**: Hans Peter Willberg, Friedrich Forssman: Lesetypografie, Das magische Viereck aus Schrift, Zeilenlänge, Zeilenabstand und Umraum. Nicht im Wortlaut gelesen.
+- **WCAG**: W3C: Web Content Accessibility Guidelines (WCAG) 2.2 <https://www.w3.org/TR/WCAG22/>
