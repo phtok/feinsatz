@@ -2,8 +2,10 @@
 
 **Typografie als Code.** Mikrotypografie prüfen und reparieren: Abstände, Striche, Anführung, Abkürzungen, Zahl und Einheit. Ohne Sprachmodell, mit einsehbaren Regeln und Belegen.
 
+Lexikon: **[fein.saetzerei.com](https://fein.saetzerei.com)**
+
 ```sh
-pip install feinsatz
+pip install git+https://github.com/phtok/feinsatz@v0
 feinsatz init          # feinsatz.json und CI-Vorlage
 feinsatz check         # Tor: Exit 1 bei Fund
 feinsatz fix           # sichere Korrekturen schreiben
@@ -110,6 +112,7 @@ Ein Profil hält die Entscheide eines Hauses oder Projekts fest; es ändert kein
 87 Regeln in `feinsatz/regeln/regeln.json`: je ID, Ring, Sprachen (BCP 47), Beleg, Beispiele falsch/richtig, prüfbar, reparierbar. Jedes Beispiel ist ein Test.
 
 - `LEXIKON.md`: alle Regeln lesbar, erzeugt mit `feinsatz lexikon`
+- [fein.saetzerei.com](https://fein.saetzerei.com): dasselbe als Website, je Regel mit Beispiel, Beleg und Prüfer; `seite/`, erzeugt mit `python3 werkzeuge/seite.py` (Vorlage `werkzeuge/seite.html`). Die Seite prüft sich selbst: Fliesstext und richtige Beispiele ohne Fund, jedes falsche Beispiel mit Fund. Vercel liefert `seite/` aus, jeder Merge auf `main` geht live
 - `feinsatz regel ST01`: eine Regel erklären
 - `docs/typopo.md`: Abgleich mit [typopo](https://github.com/surfinzap/typopo)
 
@@ -122,6 +125,7 @@ python3 tests/test_tor.py      # leeres Projekt, Verstoss, Korrektur
 python3 tests/test_plugin.py   # Plugin: Manifest, Starter, Hook, init --claude
 claude plugin validate .
 feinsatz lexikon --pruefen
+python3 werkzeuge/seite.py --pruefen
 ```
 
 Nur Python-Standardbibliothek (ab 3.10). `feinsatz schrift` braucht `pip install 'feinsatz[schrift]'`, das Satzbild Node und `playwright-core`.

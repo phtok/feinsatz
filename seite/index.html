@@ -1,0 +1,1518 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/feinsatz · Lexikon der Mikrotypografie</title>
+<meta name="description" content="Jede Regel der Mikrotypografie mit Beispiel, Beleg und Prüfer: Abstände, Striche, Anführung, Abkürzungen, Zahl und Einheit. Typografie als Code.">
+<link rel="canonical" href="https://fein.saetzerei.com/">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="preload" href="schrift/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="/feinsatz · Lexikon der Mikrotypografie">
+<meta property="og:description" content="87 Regeln mit Beispiel, Beleg und Prüfer. Typografie als Code.">
+<meta property="og:image" content="https://fein.saetzerei.com/icon.png">
+<style>
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-display: swap; font-weight: 200 900;
+  src: url(schrift/source-serif-4-latin-standard-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-display: swap; font-weight: 200 900;
+  src: url(schrift/source-serif-4-latin-ext-standard-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Source Serif 4"; font-style: italic; font-display: swap; font-weight: 200 900;
+  src: url(schrift/source-serif-4-latin-standard-italic.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Source Serif 4"; font-style: italic; font-display: swap; font-weight: 200 900;
+  src: url(schrift/source-serif-4-latin-ext-standard-italic.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Source Code Pro"; font-style: normal; font-display: swap; font-weight: 400;
+  src: url(schrift/source-code-pro-latin-400-normal.woff2) format("woff2"); }
+
+:root {
+  --papier: #f7f2e8; --flaeche: #efe8da; --tinte: #1c2321; --grau: #5d6663; --linie: #d9d0bf;
+  --petrol: #0e5f58; --petrol-hell: #d5e6e1; --rot: #9b3b2a; --rot-hell: #f1ddd5;
+  --serif: "Source Serif 4", Georgia, serif; --mono: "Source Code Pro", ui-monospace, Menlo, monospace;
+  --mass: 40rem; --rand: 16px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papier: #101a19; --flaeche: #182523; --tinte: #ebe5d8; --grau: #9ca7a3; --linie: #2c3b38;
+    --petrol: #7cc4b8; --petrol-hell: #1d3a36; --rot: #e48f7a; --rot-hell: #3a2420;
+  }
+}
+:root[data-theme="dark"] {
+  --papier: #101a19; --flaeche: #182523; --tinte: #ebe5d8; --grau: #9ca7a3; --linie: #2c3b38;
+  --petrol: #7cc4b8; --petrol-hell: #1d3a36; --rot: #e48f7a; --rot-hell: #3a2420;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+body {
+  margin: 0; background: var(--papier); color: var(--tinte);
+  font: 400 1.0625rem/1.55 var(--serif); font-optical-sizing: auto;
+  font-kerning: normal; font-variant-ligatures: common-ligatures;
+  hyphens: manual; text-wrap: pretty;
+}
+h1, h2, h3, .unterzeile, .lead { text-wrap: balance; }
+a { color: var(--petrol); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+code, kbd { font-family: var(--mono); font-size: .86em; }
+.huelle { max-width: calc(var(--mass) + 2 * var(--rand)); margin: 0 auto; padding: 0 var(--rand); }
+
+/* Kopf */
+.kopf { padding: 3.5rem 0 2rem; }
+.marke { display: flex; align-items: center; gap: .75rem; margin: 0 0 1.75rem; }
+.marke img { width: 2.75rem; height: 2.75rem; border-radius: .6rem; }
+.marke span { font-size: .95rem; color: var(--grau); letter-spacing: .02em; }
+h1 { font-size: clamp(2.6rem, 8vw, 4.2rem); line-height: 1; font-weight: 640; letter-spacing: -.02em; margin: 0; }
+.unterzeile { font-size: clamp(1.25rem, 3.6vw, 1.6rem); font-style: italic; font-weight: 380; margin: .4rem 0 1.5rem; color: var(--petrol); }
+.lead { font-size: 1.2rem; line-height: 1.45; margin: 0 0 1.75rem; }
+.fakten { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .25rem 1.5rem; margin: 0 0 2rem; padding: 1rem 0; border-block: 1px solid var(--linie); }
+.fakten div { display: flex; flex-direction: column; padding: .35rem 0; }
+.fakten dt { font-size: .8rem; color: var(--grau); letter-spacing: .03em; }
+.fakten dd { margin: 0; text-wrap: balance; font-variant-numeric: lining-nums tabular-nums; }
+.einrichten h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 .6rem; }
+.einrichten ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.einrichten li { display: grid; gap: .15rem; }
+.einrichten .wo { font-size: .85rem; color: var(--grau); }
+.einrichten code { display: block; background: var(--flaeche); border-radius: .4rem; padding: .45rem .65rem; overflow-x: auto; white-space: pre; font-size: .82rem; }
+
+/* Suche und Inhalt */
+.leiste { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--papier) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--linie); }
+.leiste .huelle { display: flex; align-items: center; gap: .75rem; padding-block: .6rem; }
+.leiste label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.leiste input { flex: 1; min-width: 0; font: inherit; font-size: 1rem; color: inherit; background: var(--flaeche); border: 1px solid var(--linie); border-radius: .5rem; padding: .5rem .75rem; }
+.leiste input:focus { outline: 2px solid var(--petrol); outline-offset: 1px; }
+.leiste output { font-size: .85rem; color: var(--grau); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.inhalt { margin: 2rem 0 1rem; }
+.inhalt h2 { font-size: .85rem; font-weight: 600; letter-spacing: .04em; color: var(--grau); margin: 0 0 .5rem; }
+.inhalt ol { margin: 0; padding: 0; list-style: none; columns: 2 14rem; column-gap: 1.5rem; }
+.inhalt li { break-inside: avoid; padding: .1rem 0; }
+
+/* Familien und Regeln */
+.familie { padding-top: 2.5rem; }
+.familie > h2 { font-size: 1.7rem; line-height: 1.2; font-weight: 600; margin: 0 0 .75rem; padding-bottom: .6rem; border-bottom: 2px solid var(--tinte); }
+.kuerzel { font-family: var(--mono); font-size: .55em; font-weight: 400; color: var(--grau); vertical-align: .2em; margin-left: .3rem; }
+.familie-text { color: var(--grau); }
+.regel { padding: 1.4rem 0 1.5rem; border-bottom: 1px solid var(--linie); }
+.regel:target { background: linear-gradient(var(--petrol-hell), var(--petrol-hell)) no-repeat; background-size: 100% 100%; box-shadow: 0 0 0 .75rem var(--petrol-hell); border-radius: .25rem; }
+.regel h3 { font-size: 1.2rem; line-height: 1.3; font-weight: 600; margin: 0 0 .35rem; display: flex; align-items: baseline; gap: .6rem; }
+.regel .id { font-family: var(--mono); font-size: .78rem; font-weight: 400; text-decoration: none; color: var(--petrol); border: 1px solid currentColor; border-radius: .3rem; padding: .05rem .35rem; flex: none; }
+.regel .text { margin: 0 0 .4rem; }
+.regel .hinweis { margin: 0 0 .4rem; font-style: italic; color: var(--grau); }
+.leer { color: var(--grau); font-style: italic; }
+p.leer { margin: .4rem 0; }
+.beispiele { list-style: none; margin: .75rem 0; padding: 0; display: grid; gap: .5rem; }
+.bsp { background: var(--flaeche); border-radius: .5rem; padding: .55rem .8rem; }
+.bsp-satz { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; font-size: 1.1rem; }
+.bsp del { color: var(--rot); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--rot) 60%, transparent); text-decoration-thickness: 1.5px; }
+.bsp ins { text-decoration: none; color: var(--tinte); }
+.bsp .pfeil { color: var(--grau); }
+.bsp .land { margin-left: auto; font-size: .75rem; color: var(--grau); letter-spacing: .02em; }
+.bsp-zeichen { display: flex; flex-wrap: wrap; gap: .2rem 1.25rem; margin-top: .35rem; }
+.bsp-zeichen code { font-size: .8rem; white-space: pre-wrap; word-break: break-all; }
+.bsp-zeichen .falsch { color: var(--rot); }
+.z { display: inline-block; min-width: .35em; border-bottom: 2px solid; border-radius: 0 0 2px 2px; margin: 0 .5px; }
+.z-sp { border-color: var(--linie); }
+.z-nb { border-color: var(--petrol); background: var(--petrol-hell); }
+.z-nn { border-color: var(--petrol); background: var(--petrol-hell); min-width: .2em; border-bottom-style: double; border-bottom-width: 3px; }
+.z-th, .z-ha, .z-wj, .z-zw, .z-z0 { border-color: var(--rot); min-width: .2em; }
+.z-tb { border-color: var(--rot); min-width: 1.5em; }
+.z-nl { border: 0; color: var(--grau); }
+.daten { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .5rem 1.25rem; margin: .9rem 0 0; font-size: .9rem; }
+.daten div { min-width: 0; }
+.daten dt { font-size: .75rem; color: var(--grau); letter-spacing: .03em; }
+.daten dd { margin: 0; }
+.daten .beleg { grid-column: 1 / -1; }
+.belege { margin: 0; padding: 0; list-style: none; }
+.belege .art { color: var(--grau); }
+.liste { font-size: .9rem; color: var(--grau); margin: 1rem 0 0; }
+.liste-titel { display: block; font-size: .75rem; letter-spacing: .03em; color: var(--tinte); }
+.anhang { padding-top: 2.5rem; }
+.anhang h2, .quellen h2 { font-size: 1.4rem; font-weight: 600; margin: 0 0 .6rem; }
+.anhang ul { padding-left: 1.1rem; }
+.quellen { padding: 2.5rem 0 1rem; }
+.quellen ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.quellen li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0 .75rem; }
+.q-kuerzel { font-family: var(--mono); font-size: .8rem; color: var(--grau); padding-top: .2rem; grid-row: span 3; }
+.q-zusatz { display: block; font-size: .88rem; color: var(--grau); }
+.zeichen-legende { list-style: none; margin: 0 0 2rem; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font-size: .85rem; color: var(--grau); }
+.zeichen-legende code { color: var(--tinte); }
+.fuss { margin-top: 3rem; padding: 2rem 0 3rem; border-top: 1px solid var(--linie); font-size: .9rem; color: var(--grau); }
+.fuss p { margin: 0 0 .5rem; }
+.verborgen { display: none !important; }
+@media (min-width: 72rem) {
+  .mit-rand { display: grid; grid-template-columns: 14rem minmax(0, var(--mass)); gap: 3rem; max-width: calc(14rem + 3rem + var(--mass) + 2 * var(--rand)); }
+  .mit-rand .inhalt { position: sticky; top: 4.5rem; align-self: start; margin-top: 2.5rem; font-size: .92rem; }
+  .mit-rand .inhalt ol { columns: auto; }
+  .kopf, .fuss, .leiste .huelle { max-width: calc(14rem + 3rem + var(--mass) + 2 * var(--rand)); padding-left: calc(var(--rand) + 17rem); }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media print { .leiste, .inhalt { display: none; } .regel { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="kopf huelle">
+  <p class="marke"><img src="icon.png" alt="" width="44" height="44"><span>sætzerei</span></p>
+  <h1>/feinsatz</h1>
+  <p class="unterzeile">Typografie als Code</p>
+  <p class="lead">Lexikon der Mikrotypografie: jede Regel mit Beispiel, Beleg und Prüfer. Dieselbe Regeldatei prüft und repariert Texte, ohne Sprachmodell.</p>
+  <dl class="fakten">
+    <div><dt>Regeln</dt><dd>87, davon 69 prüfbar, 37 belegt</dd></div>
+    <div><dt>Regeldatei</dt><dd><a href="regeln.json">1.1.1</a>, Stand 19. Dezember 2026</dd></div>
+    <div><dt>Prüfer</dt><dd>/feinsatz 0.1.1</dd></div>
+    <div><dt>Lizenz</dt><dd>Lexikon CC BY 4.0, Code MIT</dd></div>
+    <div><dt>Quelle</dt><dd><a href="https://github.com/phtok/feinsatz">github.com/phtok/feinsatz</a></dd></div>
+  </dl>
+  <section class="einrichten" aria-labelledby="einrichten">
+    <h2 id="einrichten">Einrichten</h2>
+    <ul>
+      <li><span class="wo">GitHub Actions</span><code>- uses: phtok/feinsatz@v0</code></li>
+      <li><span class="wo">Claude Code</span><code>/plugin install feinsatz --marketplace phtok/feinsatz</code></li>
+      <li><span class="wo">Kommandozeile</span><code>pip install git+https://github.com/phtok/feinsatz@v0
+feinsatz check</code></li>
+    </ul>
+  </section>
+</header>
+
+<div class="leiste" role="search">
+  <div class="huelle">
+    <label for="suche">Regeln durchsuchen</label>
+    <input id="suche" type="search" placeholder="Suchen: Regel, ID, Stichwort" autocomplete="off" spellcheck="false">
+    <output id="treffer" for="suche" aria-live="polite">87 Regeln</output>
+  </div>
+</div>
+
+<div class="huelle mit-rand">
+  <nav class="inhalt" aria-labelledby="inhalt-titel">
+    <h2 id="inhalt-titel">Inhalt</h2>
+    <ol><li><a href="#LZ-familie">Leerzeichen allgemein</a></li><li><a href="#AB-familie">Abkürzungen</a></li><li><a href="#ZE-familie">Zahlen, Einheiten, Währungen</a></li><li><a href="#ZA-familie">Zahlen gliedern, Datum, Ordnungszahl</a></li><li><a href="#ST-familie">Striche</a></li><li><a href="#AZ-familie">Anführungen und Apostroph</a></li><li><a href="#AU-familie">Auslassungspunkte</a></li><li><a href="#SZ-familie">Schrägstrich, Klammern, Sonderzeichen</a></li><li><a href="#LW-familie">Gesperrter Text und Laufweite im Text</a></li><li><a href="#LI-familie">Ligaturen an Wortfugen</a></li><li><a href="#FR-familie">Französisch</a></li><li><a href="#quellen">Quellen</a></li></ol>
+  </nav>
+  <main>
+    <ul class="zeichen-legende" aria-label="Zeichen in den Beispielen">
+      <li><code><span class="z z-sp"> </span></code> Wortzwischenraum</li>
+      <li><code><span class="z z-nb"> </span></code> geschützt</li>
+      <li><code><span class="z z-nn"> </span></code> schmal geschützt</li>
+      <li><code><span class="z z-th"> </span></code> Sonderzeichen, Titel zeigt welches</li>
+    </ul>
+    
+<section class="familie" id="LZ-familie">
+  <h2>Leerzeichen allgemein <span class="kuerzel">LZ</span></h2>
+  
+  
+<article class="regel" id="LZ01" data-ring="1" data-such="lz01 kein doppeltes leerzeichen kein doppeltes leerzeichen, auch nicht nach dem satzende. ">
+  <h3><a class="id" href="#LZ01">LZ01</a> <span class="titel">Kein doppeltes Leerzeichen</span></h3>
+  <p class="text">Kein doppeltes Leerzeichen, auch nicht nach dem Satzende.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Ende.  Neu</del><span class="pfeil" aria-hidden="true">→</span><ins>Ende. Neu</ins></div><div class="bsp-zeichen"><code class="falsch">Ende.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span><span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Neu</code><code class="richtig">Ende.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Neu</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="LZ02" data-ring="1" data-such="lz02 kein abstand vor satzzeichen kein leerzeichen vor , . ; : ! ? ) ] } und vor schließenden anführungen. ">
+  <h3><a class="id" href="#LZ02">LZ02</a> <span class="titel">Kein Abstand vor Satzzeichen</span></h3>
+  <p class="text">Kein Leerzeichen vor <code>,</code> <code>.</code> <code>;</code> <code>:</code> <code>!</code> <code>?</code> <code>)</code> <code>]</code> <code>}</code> und vor schließenden Anführungen.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Wort !</del><span class="pfeil" aria-hidden="true">→</span><ins>Wort!</ins></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="en">Ende .</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="en">Ende.</ins><span class="land">Englisch</span></div></li><li class="bsp"><div class="bsp-satz"><ins>Ein Emoticon :)</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="LZ03" data-ring="1" data-such="lz03 abstand nach satzzeichen nach , ; : . ! ? folgt ein leerzeichen, außer vor ziffern (dezimalzahl, uhrzeit), in abkürzungen, urls, dateinamen. ">
+  <h3><a class="id" href="#LZ03">LZ03</a> <span class="titel">Abstand nach Satzzeichen</span></h3>
+  <p class="text">Nach <code>,</code> <code>;</code> <code>:</code> <code>.</code> <code>!</code> <code>?</code> folgt ein Leerzeichen, außer vor Ziffern (Dezimalzahl, Uhrzeit), in Abkürzungen, URLs, Dateinamen.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">rot,grün</del><span class="pfeil" aria-hidden="true">→</span><ins>rot, grün</ins></div></li><li class="bsp"><div class="bsp-satz"><ins>3,14 und 14:30</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="LZ04" data-ring="1" data-such="lz04 kein abstand innen an klammern kein leerzeichen nach öffnender und vor schließender klammer oder anführung. ">
+  <h3><a class="id" href="#LZ04">LZ04</a> <span class="titel">Kein Abstand innen an Klammern</span></h3>
+  <p class="text">Kein Leerzeichen nach öffnender und vor schließender Klammer oder Anführung.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">( Text )</del><span class="pfeil" aria-hidden="true">→</span><ins>(Text)</ins></div></li><li class="bsp"><div class="bsp-satz"><ins>- [ ] offen</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="LZ05" data-ring="1" data-such="lz05 kein abstand am zeilenende kein leerzeichen am zeilen- oder absatzende. ">
+  <h3><a class="id" href="#LZ05">LZ05</a> <span class="titel">Kein Abstand am Zeilenende</span></h3>
+  <p class="text">Kein Leerzeichen am Zeilen- oder Absatzende.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Ende. <br>Neu</del><span class="pfeil" aria-hidden="true">→</span><ins>Ende.<br>Neu</ins></div><div class="bsp-zeichen"><code class="falsch">Ende.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span><span class="z z-nl" title="Zeilenende">⏎</span>Neu</code><code class="richtig">Ende.<span class="z z-nl" title="Zeilenende">⏎</span>Neu</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="LZ06" data-ring="1" data-such="lz06 kein leerzeichen als einzug keine leerzeichen als einzug oder zum ausrichten (tabulator bzw. absatzformat verwenden). geprüft nur in text, nicht in code und markdown-listen. ">
+  <h3><a class="id" href="#LZ06">LZ06</a> <span class="titel">Kein Leerzeichen als Einzug</span></h3>
+  <p class="text">Keine Leerzeichen als Einzug oder zum Ausrichten (Tabulator bzw. Absatzformat verwenden). Geprüft nur in Text, nicht in Code und Markdown-Listen.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Satz.<br>    Absatz</del></div><div class="bsp-zeichen"><code class="falsch">Satz.<span class="z z-nl" title="Zeilenende">⏎</span><span class="z z-sp" title="Wortzwischenraum U+0020"> </span><span class="z z-sp" title="Wortzwischenraum U+0020"> </span><span class="z z-sp" title="Wortzwischenraum U+0020"> </span><span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Absatz</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="LZ07" data-ring="1" data-such="lz07 kein tabulator im fließtext kein tabulator im fließtext. ">
+  <h3><a class="id" href="#LZ07">LZ07</a> <span class="titel">Kein Tabulator im Fließtext</span></h3>
+  <p class="text">Kein Tabulator im Fließtext.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Wort	Wort</del></div><div class="bsp-zeichen"><code class="falsch">Wort<span class="z z-tb" title="Tabulator"> </span>Wort</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="LZ08" data-ring="1" data-such="lz08 fußnotenzeichen ohne abstand kein leerzeichen zwischen wort und fußnotenzeichen. das fußnotenzeichen steht nach dem satzzeichen, wenn es sich auf den satz bezieht, sonst direkt am wort. ">
+  <h3><a class="id" href="#LZ08">LZ08</a> <span class="titel">Fußnotenzeichen ohne Abstand</span></h3>
+  <p class="text">Kein Leerzeichen zwischen Wort und Fußnotenzeichen. Das Fußnotenzeichen steht nach dem Satzzeichen, wenn es sich auf den Satz bezieht, sonst direkt am Wort.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Wort ¹</del><span class="pfeil" aria-hidden="true">→</span><ins>Wort¹</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="LZ09" data-ring="1" data-such="lz09 keine unsichtbaren störzeichen unsichtbare störzeichen: u+200b (nullbreite) im fließtext, u+feff mitten im text, gemischte leerzeichenarten in derselben konstruktion. gemischte leerzeichenarten prüft der prüfer nicht; u+200b repariert er nur heuristisch.">
+  <h3><a class="id" href="#LZ09">LZ09</a> <span class="titel">Keine unsichtbaren Störzeichen</span></h3>
+  <p class="text">Unsichtbare Störzeichen: U+200B (Nullbreite) im Fließtext, U+FEFF mitten im Text, gemischte Leerzeichenarten in derselben Konstruktion.</p>
+  <p class="hinweis">Gemischte Leerzeichenarten prüft der Prüfer nicht; U+200B repariert er nur heuristisch.</p>
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Text​mehr</del><span class="pfeil" aria-hidden="true">→</span><ins>Textmehr</ins></div><div class="bsp-zeichen"><code class="falsch">Text<span class="z z-z0" title="Nullbreite U+200B">​</span>mehr</code><code class="richtig">Textmehr</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung, teilweise</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="LZ10" data-ring="1" data-such="lz10 apostroph der auslassung ohne abstand kein leerzeichen vor dem apostroph bei auslassung im wortinneren; vor auslassung am wortanfang schon. ">
+  <h3><a class="id" href="#LZ10">LZ10</a> <span class="titel">Apostroph der Auslassung ohne Abstand</span></h3>
+  <p class="text">Kein Leerzeichen vor dem Apostroph bei Auslassung im Wortinneren; vor Auslassung am Wortanfang schon.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">geht ’s</del><span class="pfeil" aria-hidden="true">→</span><ins>geht’s</ins></div></li><li class="bsp"><div class="bsp-satz"><ins>’s Wetter</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+  
+</section>
+<section class="familie" id="AB-familie">
+  <h2>Abkürzungen <span class="kuerzel">AB</span></h2>
+  
+  
+<article class="regel" id="AB01" data-ring="1" data-such="ab01 mehrteilige abkürzung mit abstand mehrteilige abkürzungen mit abstand zwischen den teilen. ">
+  <h3><a class="id" href="#AB01">AB01</a> <span class="titel">Mehrteilige Abkürzung mit Abstand</span></h3>
+  <p class="text">Mehrteilige Abkürzungen mit Abstand zwischen den Teilen.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">z.B. heute</del><span class="pfeil" aria-hidden="true">→</span><ins>z. B. heute</ins></div><div class="bsp-zeichen"><code class="falsch">z.B.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>heute</code><code class="richtig">z.<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>B.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>heute</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">d.h. morgen</del><span class="pfeil" aria-hidden="true">→</span><ins>d. h. morgen</ins></div><div class="bsp-zeichen"><code class="falsch">d.h.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>morgen</code><code class="richtig">d.<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>h.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>morgen</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-DUDEN" title="Duden, Sprachwissen und Rechtschreibregeln">DUDEN</a> Abkürzungen (im Katalog genannt) <span class="art">(zitiert, nicht nachgeprüft)</span></li><li><a href="#q-DIN5008" title="DIN 5008:2020-03 Schreib- und Gestaltungsregeln für die Text- und Informationsverarbeitung">DIN5008</a> Abkürzungen <span class="art">(Sekundärquelle)</span></li><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 438</li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="AB02" data-ring="1" data-such="ab02 abstand in abkürzung schmal und geschützt der abstand in mehrteiligen abkürzungen ist schmal und geschützt, damit er nicht umbricht. in din 5008 genügt ein geschütztes wortleerzeichen. ">
+  <h3><a class="id" href="#AB02">AB02</a> <span class="titel">Abstand in Abkürzung schmal und geschützt</span></h3>
+  <p class="text">Der Abstand in mehrteiligen Abkürzungen ist schmal und geschützt, damit er nicht umbricht. In DIN 5008 genügt ein geschütztes Wortleerzeichen.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">z. B. heute</del><span class="pfeil" aria-hidden="true">→</span><ins>z. B. heute</ins></div><div class="bsp-zeichen"><code class="falsch">z.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>B.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>heute</code><code class="richtig">z.<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>B.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>heute</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>über <a href="#AB01">AB01</a></dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 438</li><li><a href="#q-DT" title="Forssman, de Jong: Detailtypografie">DT</a> Flexibles Leerzeichen</li><li><a href="#q-BRINGHURST" title="Robert Bringhurst: The Elements of Typographic Style">BRINGHURST</a> 2.1.5</li><li><a href="#q-UAX14" title="Unicode Standard Annex #14: Unicode Line Breaking Algorithm">UAX14</a> U+202F GL</li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="AB03" data-ring="1" data-such="ab03 abkürzung vor zahl oder name geschützt abkürzung vor zahl oder namen: geschützt (nr., s., abs., art., kap., abb., tab., bd., ca.; hr., fr., dr., st.). titel vor namen nur heuristisch (stufe h); per profil abwählbar, wo namen nie gebunden werden.">
+  <h3><a class="id" href="#AB03">AB03</a> <span class="titel">Abkürzung vor Zahl oder Name geschützt</span></h3>
+  <p class="text">Abkürzung vor Zahl oder Namen: geschützt (Nr., S., Abs., Art., Kap., Abb., Tab., Bd., ca.; Hr., Fr., Dr., St.).</p>
+  <p class="hinweis">Titel vor Namen nur heuristisch (Stufe H); per Profil abwählbar, wo Namen nie gebunden werden.</p>
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Siehe Nr. 5</del><span class="pfeil" aria-hidden="true">→</span><ins>Siehe Nr. 5</ins></div><div class="bsp-zeichen"><code class="falsch">Siehe<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Nr.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>5</code><code class="richtig">Siehe<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Nr.<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>5</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">S. 12 lesen</del><span class="pfeil" aria-hidden="true">→</span><ins>S. 12 lesen</ins></div><div class="bsp-zeichen"><code class="falsch">S.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>12<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>lesen</code><code class="richtig">S.<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>12<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>lesen</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="AB04" data-ring="1" data-such="ab04 akronyme ohne inneren abstand abkürzungen ohne punkt (akronyme) bekommen keinen inneren abstand. ">
+  <h3><a class="id" href="#AB04">AB04</a> <span class="titel">Akronyme ohne inneren Abstand</span></h3>
+  <p class="text">Abkürzungen ohne Punkt (Akronyme) bekommen keinen inneren Abstand.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">G m b H</del><span class="pfeil" aria-hidden="true">→</span><ins>GmbH</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="AB05" data-ring="1" data-such="ab05 kein doppelter punkt nach abkürzung endet ein satz mit einer abkürzung, entfällt der schlusspunkt (kein doppelter punkt). ">
+  <h3><a class="id" href="#AB05">AB05</a> <span class="titel">Kein doppelter Punkt nach Abkürzung</span></h3>
+  <p class="text">Endet ein Satz mit einer Abkürzung, entfällt der Schlusspunkt (kein doppelter Punkt).</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Äpfel, Birnen usw..</del><span class="pfeil" aria-hidden="true">→</span><ins>Äpfel, Birnen usw.</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="AB06" data-ring="1" data-such="ab06 abkürzungsteil nie allein am zeilenende am zeilenende darf kein abkürzungsteil allein stehen. folgt aus ab02. ">
+  <h3><a class="id" href="#AB06">AB06</a> <span class="titel">Abkürzungsteil nie allein am Zeilenende</span></h3>
+  <p class="text">Am Zeilenende darf kein Abkürzungsteil allein stehen. Folgt aus AB02.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">u. a. auch</del><span class="pfeil" aria-hidden="true">→</span><ins>u. a. auch</ins></div><div class="bsp-zeichen"><code class="falsch">u.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>a.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>auch</code><code class="richtig">u.<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>a.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>auch</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>über <a href="#AB01">AB01</a></dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="AB07" data-ring="1" data-such="ab07 abkürzung am satzanfang ausschreiben mehrteilige abkürzung am satzanfang ausschreiben. ">
+  <h3><a class="id" href="#AB07">AB07</a> <span class="titel">Abkürzung am Satzanfang ausschreiben</span></h3>
+  <p class="text">Mehrteilige Abkürzung am Satzanfang ausschreiben.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Z. B. gilt das.</del><span class="pfeil" aria-hidden="true">→</span><ins>Zum Beispiel gilt das.</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 436</li></ul></dd></div>
+  </dl>
+</article>
+  <p class="liste"><span class="liste-titel">Mehrteilige Abkürzungen im Prüfer</span> a. a. O., a. D., d. h., d. i., d. J., d. M., i. A., i. Allg., i. d. R., i. e. S., i. V., i. w. S., m. E., m. W., n. Chr., o. Ä., o. ä., o. g., s. o., s. u., u. a., u. Ä., u. ä., u. a. m., u. E., u. U., u. v. a., u. v. m., u. W., v. a., v. Chr., v. H., z. B., z. Hd., z. K., z. T., z. Z., z. Zt., z. H.</p>
+</section>
+<section class="familie" id="ZE-familie">
+  <h2>Zahlen, Einheiten, Währungen <span class="kuerzel">ZE</span></h2>
+  
+  
+<article class="regel" id="ZE01" data-ring="1" data-such="ze01 zahl und einheit mit abstand zwischen zahl und einheit steht ein abstand. ">
+  <h3><a class="id" href="#ZE01">ZE01</a> <span class="titel">Zahl und Einheit mit Abstand</span></h3>
+  <p class="text">Zwischen Zahl und Einheit steht ein Abstand.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Er wiegt 10kg.</del><span class="pfeil" aria-hidden="true">→</span><ins>Er wiegt 10 kg.</ins></div><div class="bsp-zeichen"><code class="falsch">Er<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>wiegt<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>10kg.</code><code class="richtig">Er<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>wiegt<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>10<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>kg.</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch, Französisch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-SI" title="BIPM: Le Système international d’unités (SI-Broschüre)">SI</a> Zahl und Einheit <span class="art">(zitiert, nicht nachgeprüft)</span></li><li><a href="#q-DIN1338" title="DIN 1338 Formelschreibweise und Formelsatz">DIN1338</a> <span class="art">(zitiert, nicht nachgeprüft)</span></li><li><a href="#q-DIN5008" title="DIN 5008:2020-03 Schreib- und Gestaltungsregeln für die Text- und Informationsverarbeitung">DIN5008</a> <span class="art">(Sekundärquelle)</span></li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZE02" data-ring="1" data-such="ze02 abstand vor einheit geschützt und schmal der abstand zwischen zahl und einheit ist geschützt, typografisch schmal. ">
+  <h3><a class="id" href="#ZE02">ZE02</a> <span class="titel">Abstand vor Einheit geschützt und schmal</span></h3>
+  <p class="text">Der Abstand zwischen Zahl und Einheit ist geschützt, typografisch schmal.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Er wiegt 10 kg.</del><span class="pfeil" aria-hidden="true">→</span><ins>Er wiegt 10 kg.</ins></div><div class="bsp-zeichen"><code class="falsch">Er<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>wiegt<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>10<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>kg.</code><code class="richtig">Er<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>wiegt<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>10<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>kg.</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>über <a href="#ZE01">ZE01</a></dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch, Französisch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-UAX14" title="Unicode Standard Annex #14: Unicode Line Breaking Algorithm">UAX14</a> U+202F GL</li><li><a href="#q-DT" title="Forssman, de Jong: Detailtypografie">DT</a> Flexibles Leerzeichen</li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZE03" data-ring="1" data-such="ze03 prozent mit abstand prozent und promille mit abstand. in zusammensetzungen kein abstand (0,5‰-grenze); ableitung ausschreiben (4,5-prozentig). ">
+  <h3><a class="id" href="#ZE03">ZE03</a> <span class="titel">Prozent mit Abstand</span></h3>
+  <p class="text">Prozent und Promille mit Abstand. In Zusammensetzungen kein Abstand (0,5‰-Grenze); Ableitung ausschreiben (4,5-prozentig).</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Plus 5% mehr</del><span class="pfeil" aria-hidden="true">→</span><ins>Plus 5 % mehr</ins></div><div class="bsp-zeichen"><code class="falsch">Plus<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>5%<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>mehr</code><code class="richtig">Plus<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>5<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>%<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>mehr</code></div></li><li class="bsp"><div class="bsp-satz"><ins>die 0,5‰-Grenze</ins></div></li><li class="bsp"><div class="bsp-satz"><ins>5%ige Lösung</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>über <a href="#ZE01">ZE01</a></dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch, Französisch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 554</li><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 555</li><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 556</li><li><a href="#q-DT" title="Forssman, de Jong: Detailtypografie">DT</a> Prozentzeichen</li><li><a href="#q-DIN5008" title="DIN 5008:2020-03 Schreib- und Gestaltungsregeln für die Text- und Informationsverarbeitung">DIN5008</a> <span class="art">(Sekundärquelle)</span></li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZE04" data-ring="1" data-such="ze04 grad celsius zusammenhalten grad celsius/fahrenheit: abstand vor °c; ° und c sind untrennbar. ">
+  <h3><a class="id" href="#ZE04">ZE04</a> <span class="titel">Grad Celsius zusammenhalten</span></h3>
+  <p class="text">Grad Celsius/Fahrenheit: Abstand vor °C; ° und C sind untrennbar.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Es hat 20°C</del><span class="pfeil" aria-hidden="true">→</span><ins>Es hat 20 °C</ins></div><div class="bsp-zeichen"><code class="falsch">Es<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>hat<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>20°C</code><code class="richtig">Es<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>hat<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>20<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>°C</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Es hat 20° C</del><span class="pfeil" aria-hidden="true">→</span><ins>Es hat 20 °C</ins></div><div class="bsp-zeichen"><code class="falsch">Es<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>hat<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>20°<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>C</code><code class="richtig">Es<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>hat<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>20<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>°C</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung, dazu <a href="#ZE01">ZE01</a></dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZE05" data-ring="1" data-such="ze05 winkelgrad ohne abstand winkelgrad, bogenminute, bogensekunde: ohne abstand. strich (′ u+2032) und doppelstrich (″ u+2033) statt apostroph und anführung. geprüft wird nur der grad, nicht minute und sekunde.">
+  <h3><a class="id" href="#ZE05">ZE05</a> <span class="titel">Winkelgrad ohne Abstand</span></h3>
+  <p class="text">Winkelgrad, Bogenminute, Bogensekunde: ohne Abstand. Strich (′ U+2032) und Doppelstrich (″ U+2033) statt Apostroph und Anführung.</p>
+  <p class="hinweis">Geprüft wird nur der Grad, nicht Minute und Sekunde.</p>
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Winkel 90 °</del><span class="pfeil" aria-hidden="true">→</span><ins>Winkel 90°</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung, teilweise</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZE06" data-ring="1" data-such="ze06 währung mit geschütztem abstand währung nach dem betrag mit geschütztem abstand; währungscode vor dem betrag ebenso. ohne abstand fehler, mit ungeschütztem abstand warnung.">
+  <h3><a class="id" href="#ZE06">ZE06</a> <span class="titel">Währung mit geschütztem Abstand</span></h3>
+  <p class="text">Währung nach dem Betrag mit geschütztem Abstand; Währungscode vor dem Betrag ebenso.</p>
+  <p class="hinweis">Ohne Abstand Fehler, mit ungeschütztem Abstand Warnung.</p>
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Kostet 10€</del><span class="pfeil" aria-hidden="true">→</span><ins>Kostet 10 €</ins></div><div class="bsp-zeichen"><code class="falsch">Kostet<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>10€</code><code class="richtig">Kostet<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>10<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>€</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Kostet CHF 10</del><span class="pfeil" aria-hidden="true">→</span><ins>Kostet CHF 10</ins></div><div class="bsp-zeichen"><code class="falsch">Kostet<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>CHF<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>10</code><code class="richtig">Kostet<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>CHF<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>10</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung, dazu <a href="#ZE01">ZE01</a></dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch, Französisch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZE07" data-ring="1" data-such="ze07 glatter betrag mit halbgeviertstrich glatte beträge: 10,– € bzw. in der schweiz fr. 10.– (halbgeviertstrich, nicht bindestrich). ">
+  <h3><a class="id" href="#ZE07">ZE07</a> <span class="titel">Glatter Betrag mit Halbgeviertstrich</span></h3>
+  <p class="text">Glatte Beträge: 10,– € bzw. in der Schweiz Fr. 10.– (Halbgeviertstrich, nicht Bindestrich).</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Kosten 49,- €</del><span class="pfeil" aria-hidden="true">→</span><ins>Kosten 49,– €</ins></div><div class="bsp-zeichen"><code class="falsch">Kosten<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>49,-<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>€</code><code class="richtig">Kosten<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>49,–<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>€</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="de-CH">Preis Fr. 10.-</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="de-CH">Preis Fr. 10.–</ins><span class="land">Deutsch (Schweiz)</span></div><div class="bsp-zeichen"><code class="falsch">Preis<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Fr.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>10.-</code><code class="richtig">Preis<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Fr.<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>10.–</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 236</li><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 514</li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZE08" data-ring="1" data-such="ze08 uhrzeit uhrzeit: din 5008 14:30 uhr; in der schweiz 14.30 uhr, der doppelpunkt ist ausgeschlossen. vor ‹uhr› geschützt. ">
+  <h3><a class="id" href="#ZE08">ZE08</a> <span class="titel">Uhrzeit</span></h3>
+  <p class="text">Uhrzeit: DIN 5008 14:30 Uhr; in der Schweiz 14.30 Uhr, der Doppelpunkt ist ausgeschlossen. Vor ‹Uhr› geschützt.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="de-CH">um 14:30 Uhr</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="de-CH">um 14.30 Uhr</ins><span class="land">Deutsch (Schweiz)</span></div><div class="bsp-zeichen"><code class="falsch">um<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>14:30<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Uhr</code><code class="richtig">um<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>14.30<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>Uhr</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">um 14:30 Uhr</del><span class="pfeil" aria-hidden="true">→</span><ins>um 14:30 Uhr</ins></div><div class="bsp-zeichen"><code class="falsch">um<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>14:30<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Uhr</code><code class="richtig">um<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>14:30<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>Uhr</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung, dazu <a href="#ZE01">ZE01</a></dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch, Deutsch (Schweiz)</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 533</li><li><a href="#q-DIN5008" title="DIN 5008:2020-03 Schreib- und Gestaltungsregeln für die Text- und Informationsverarbeitung">DIN5008</a> Uhrzeit <span class="art">(Sekundärquelle)</span></li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZE09" data-ring="1" data-such="ze09 malzeichen statt x mal-zeichen × (u+00d7) statt x, mit abstand. bei maßen jede zahl mit einheit oder klammern. ">
+  <h3><a class="id" href="#ZE09">ZE09</a> <span class="titel">Malzeichen statt x</span></h3>
+  <p class="text">Mal-Zeichen × (U+00D7) statt x, mit Abstand. Bei Maßen jede Zahl mit Einheit oder Klammern.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Format 3x4</del><span class="pfeil" aria-hidden="true">→</span><ins>Format 3 × 4</ins></div><div class="bsp-zeichen"><code class="falsch">Format<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>3x4</code><code class="richtig">Format<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>3<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>×<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>4</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">5 x 4 x 3</del><span class="pfeil" aria-hidden="true">→</span><ins>5 × 4 × 3</ins></div><div class="bsp-zeichen"><code class="falsch">5<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>x<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>4<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>x<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>3</code><code class="richtig">5<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>×<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>4<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>×<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>3</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZE10" data-ring="1" data-such="ze10 minus statt bindestrich minus − (u+2212) statt bindestrich. als rechenzeichen mit abstand, als vorzeichen ohne. geprüft wird nur das vorzeichen. die bundeskanzlei (sw 235) setzt den halbgeviertstrich als minus; in de-ch-amtstexten kein fehler.">
+  <h3><a class="id" href="#ZE10">ZE10</a> <span class="titel">Minus statt Bindestrich</span></h3>
+  <p class="text">Minus − (U+2212) statt Bindestrich. Als Rechenzeichen mit Abstand, als Vorzeichen ohne.</p>
+  <p class="hinweis">Geprüft wird nur das Vorzeichen. Die Bundeskanzlei (SW 235) setzt den Halbgeviertstrich als Minus; in de-CH-Amtstexten kein Fehler.</p>
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">bei -5 Grad</del><span class="pfeil" aria-hidden="true">→</span><ins>bei −5 Grad</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung, teilweise</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 235</li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZE11" data-ring="1" data-such="ze11 rechenzeichen mit abstand rechenzeichen + − × ÷ = ± &lt; &gt; mit (schmalem) abstand. als vorzeichen ohne. geprüft werden nur + und =.">
+  <h3><a class="id" href="#ZE11">ZE11</a> <span class="titel">Rechenzeichen mit Abstand</span></h3>
+  <p class="text">Rechenzeichen + − × ÷ = ± &lt; &gt; mit (schmalem) Abstand. Als Vorzeichen ohne.</p>
+  <p class="hinweis">Geprüft werden nur + und =.</p>
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">2+2=4</del><span class="pfeil" aria-hidden="true">→</span><ins>2 + 2 = 4</ins></div><div class="bsp-zeichen"><code class="falsch">2+2=4</code><code class="richtig">2<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>+<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>2<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>=<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>4</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung, teilweise</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZE12" data-ring="1" data-such="ze12 maßstab und verhältnis maßstab und verhältnis mit abstand: 1⸱:⸱1000. spielstand und uhrzeit ohne: 3:1, 14:30. ">
+  <h3><a class="id" href="#ZE12">ZE12</a> <span class="titel">Maßstab und Verhältnis</span></h3>
+  <p class="text">Maßstab und Verhältnis mit Abstand: 1⸱:⸱1000. Spielstand und Uhrzeit ohne: 3:1, 14:30.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><ins>Maßstab 1 : 1000</ins></div><div class="bsp-zeichen"><code class="richtig">Maßstab<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>1<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>:<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>1000</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZE13" data-ring="1" data-such="ze13 echte brüche bruchzahlen: echte brüche (½) oder bruchstrich ⁄ (u+2044) mit zähler- und nennerziffern (frac), nicht 1/2 im fließtext gesetzter texte. ">
+  <h3><a class="id" href="#ZE13">ZE13</a> <span class="titel">Echte Brüche</span></h3>
+  <p class="text">Bruchzahlen: echte Brüche (½) oder Bruchstrich ⁄ (U+2044) mit Zähler- und Nennerziffern (frac), nicht 1/2 im Fließtext gesetzter Texte.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">ein 1/2 Liter</del><span class="pfeil" aria-hidden="true">→</span><ins>ein ½ Liter</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZE14" data-ring="1" data-such="ze14 zoll und fuß zoll und fuß: ″ und ′, nicht &quot; und &#x27;. der prüfer meldet nur (stufe m).">
+  <h3><a class="id" href="#ZE14">ZE14</a> <span class="titel">Zoll und Fuß</span></h3>
+  <p class="text">Zoll und Fuß: <code>″</code> und <code>′</code>, nicht <code>&quot;</code> und <code>&#x27;</code>.</p>
+  <p class="hinweis">Der Prüfer meldet nur (Stufe M).</p>
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">ein 27&quot; Bildschirm</del><span class="pfeil" aria-hidden="true">→</span><ins>ein 27″ Bildschirm</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+  <p class="liste"><span class="liste-titel">Einheiten im Prüfer</span> % · ‰ · °C · °F · kg · mg · µg · km · cm · mm · µm · nm · m² · m³ · km² · cm² · mm² · ha · ml · dl · cl · hl · ms · µs · ns · min · Hz · kHz · MHz · GHz · kW · MW · GW · Wh · kWh · MWh · mV · kV · mA · Ω · kΩ · Pa · hPa · kPa · MPa · bar · mbar · kJ · MJ · kcal · kN · dB · lx · mol · px · pt · dpi · ppi · KB · kB · MB · GB · TB · PB · kbit · Mbit · Gbit · € · EUR · CHF · USD · GBP · JPY · Euro · Franken · Prozent · Uhr · Mio. · Mrd. · Tsd. · Std. · Min. · Sek. · Jh. · Jhd. · Fr. · m · g · l · h</p><p class="liste"><span class="liste-titel">Nur heuristisch</span> s · t · d · A · V · W · N · J · K · L · B · Bit · cal · lm · cd · pc</p>
+</section>
+<section class="familie" id="ZA-familie">
+  <h2>Zahlen gliedern, Datum, Ordnungszahl <span class="kuerzel">ZA</span></h2>
+  
+  
+<article class="regel" id="ZA01" data-ring="1" data-such="za01 große zahlen gliedern zahlen ab 5 stellen in dreiergruppen gliedern, von der dezimalstelle aus. vierstellige nicht gliedern; ausnahme: in tabellen neben fünfstelligen auch vierstellige. ‹auch nach dem komma› ist unbelegt.">
+  <h3><a class="id" href="#ZA01">ZA01</a> <span class="titel">Große Zahlen gliedern</span></h3>
+  <p class="text">Zahlen ab 5 Stellen in Dreiergruppen gliedern, von der Dezimalstelle aus. Vierstellige nicht gliedern; Ausnahme: in Tabellen neben fünfstelligen auch vierstellige.</p>
+  <p class="hinweis">‹Auch nach dem Komma› ist unbelegt.</p>
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">1234567 Einwohner</del><span class="pfeil" aria-hidden="true">→</span><ins>1 234 567 Einwohner</ins></div><div class="bsp-zeichen"><code class="falsch">1234567<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Einwohner</code><code class="richtig">1<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>234<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>567<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Einwohner</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch, Französisch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 512</li><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 513</li><li><a href="#q-DIN5008" title="DIN 5008:2020-03 Schreib- und Gestaltungsregeln für die Text- und Informationsverarbeitung">DIN5008</a> <span class="art">(Sekundärquelle)</span></li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZA02" data-ring="1" data-such="za02 gliederungsabstand schmal und geschützt gliederungsabstand schmal und geschützt (kein normales leerzeichen, das umbricht). der prüfer erkennt die zahl nur vor einheit oder zählwort und repariert heuristisch (stufe h).">
+  <h3><a class="id" href="#ZA02">ZA02</a> <span class="titel">Gliederungsabstand schmal und geschützt</span></h3>
+  <p class="text">Gliederungsabstand schmal und geschützt (kein normales Leerzeichen, das umbricht).</p>
+  <p class="hinweis">Der Prüfer erkennt die Zahl nur vor Einheit oder Zählwort und repariert heuristisch (Stufe H).</p>
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">10 000 Einwohner</del><span class="pfeil" aria-hidden="true">→</span><ins>10 000 Einwohner</ins></div><div class="bsp-zeichen"><code class="falsch">10<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>000<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Einwohner</code><code class="richtig">10<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>000<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Einwohner</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch, Französisch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZA03" data-ring="1" data-such="za03 kein tausenderpunkt, kein apostroph tausenderpunkt (10.000) und apostroph (10’000) als gliederung vermeiden; gegliedert wird mit schmalem abstand. nie mischen. eine din-/duden-erlaubnis für den punkt ist unbelegt. geprüft: mischung (de), apostroph (de-ch, heuristisch).">
+  <h3><a class="id" href="#ZA03">ZA03</a> <span class="titel">Kein Tausenderpunkt, kein Apostroph</span></h3>
+  <p class="text">Tausenderpunkt (10.000) und Apostroph (10’000) als Gliederung vermeiden; gegliedert wird mit schmalem Abstand. Nie mischen. Eine DIN-/Duden-Erlaubnis für den Punkt ist unbelegt.</p>
+  <p class="hinweis">Geprüft: Mischung (de), Apostroph (de-CH, heuristisch).</p>
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">10.000 und 20 000</del></div><div class="bsp-zeichen"><code class="falsch">10.000<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>und<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>20<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>000</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="de-CH">1&#x27;000&#x27;000 Franken</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="de-CH">1 000 000 Franken</ins><span class="land">Deutsch (Schweiz)</span></div><div class="bsp-zeichen"><code class="falsch">1&#x27;000&#x27;000<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Franken</code><code class="richtig">1<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>000<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>000<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>Franken</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung, teilweise</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch, Deutsch (Schweiz)</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 512</li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZA04" data-ring="1" data-such="za04 nicht gliedern nicht gegliedert werden: jahreszahlen, postleitzahlen, seitenzahlen, hausnummern, kontonummern, zahlen in code oder modellbezeichnungen. ">
+  <h3><a class="id" href="#ZA04">ZA04</a> <span class="titel">Nicht gliedern</span></h3>
+  <p class="text">Nicht gegliedert werden: Jahreszahlen, Postleitzahlen, Seitenzahlen, Hausnummern, Kontonummern, Zahlen in Code oder Modellbezeichnungen.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><ins>8001 Zürich</ins></div></li><li class="bsp"><div class="bsp-satz"><ins>im Jahr 2026</ins></div></li><li class="bsp"><div class="bsp-satz"><ins>80331 München</ins></div></li><li class="bsp"><div class="bsp-satz"><ins>Windows 11 und 3D</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>–</dd></div>
+    <div><dt>Korrektur</dt><dd>–</dd></div>
+    <div><dt>Prüfer</dt><dd>über <a href="#ZA01">ZA01</a></dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZA05" data-ring="1" data-such="za05 iban in vierergruppen iban in vierergruppen (gruppen geschützt verbinden oder per satz-einstellung zusammenhalten). der prüfer gliedert heuristisch (stufe h) mit gewöhnlichem leerzeichen; den schutz übernimmt der satz.">
+  <h3><a class="id" href="#ZA05">ZA05</a> <span class="titel">IBAN in Vierergruppen</span></h3>
+  <p class="text">IBAN in Vierergruppen (Gruppen geschützt verbinden oder per Satz-Einstellung zusammenhalten).</p>
+  <p class="hinweis">Der Prüfer gliedert heuristisch (Stufe H) mit gewöhnlichem Leerzeichen; den Schutz übernimmt der Satz.</p>
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">IBAN CH9300762011623852957</del><span class="pfeil" aria-hidden="true">→</span><ins>IBAN CH93 0076 2011 6238 5295 7</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung, teilweise</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZA06" data-ring="1" data-such="za06 telefonnummer telefon nach din 5008: +49 30 12345678, durchwahl mit bindestrich. keine zweiergruppen und keine klammern. schweiz: 026 324 11 13, international +41 26 324 11 13. ‹geschützt› ist unbelegt.">
+  <h3><a class="id" href="#ZA06">ZA06</a> <span class="titel">Telefonnummer</span></h3>
+  <p class="text">Telefon nach DIN 5008: +49 30 12345678, Durchwahl mit Bindestrich. Keine Zweiergruppen und keine Klammern. Schweiz: 026 324 11 13, international +41 26 324 11 13.</p>
+  <p class="hinweis">‹Geschützt› ist unbelegt.</p>
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><ins data-feinsatz="aus" lang="de-CH">+41 26 324 11 13</ins><span class="land">Deutsch (Schweiz)</span></div><div class="bsp-zeichen"><code class="richtig">+41<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>26<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>324<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>11<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>13</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch, Deutsch (Schweiz)</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 519</li><li><a href="#q-DIN5008" title="DIN 5008:2020-03 Schreib- und Gestaltungsregeln für die Text- und Informationsverarbeitung">DIN5008</a> Telefon <span class="art">(Sekundärquelle)</span></li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZA07" data-ring="1" data-such="za07 tag und monat untrennbar datum numerisch ohne leerzeichen: 07.12.2026 oder iso 2026-12-07. ausgeschrieben: 7.⍽dezember 2026 (tag und monat untrennbar). ">
+  <h3><a class="id" href="#ZA07">ZA07</a> <span class="titel">Tag und Monat untrennbar</span></h3>
+  <p class="text">Datum numerisch ohne Leerzeichen: 07.12.2026 oder ISO 2026-12-07. Ausgeschrieben: 7.⍽Dezember 2026 (Tag und Monat untrennbar).</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">am 7. Dezember</del><span class="pfeil" aria-hidden="true">→</span><ins>am 7. Dezember</ins></div><div class="bsp-zeichen"><code class="falsch">am<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>7.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Dezember</code><code class="richtig">am<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>7.<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>Dezember</code></div></li><li class="bsp"><div class="bsp-satz"><ins>2026-12-07</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZA08" data-ring="1" data-such="za08 ordnungszahl und substantiv ordnungszahl vor substantiv nicht trennen: 3.⍽auflage, ludwig⍽xiv. geprüft vor einer liste von substantiven (auflage, jahrhundert, platz u. a.), nicht bei römischen zahlen.">
+  <h3><a class="id" href="#ZA08">ZA08</a> <span class="titel">Ordnungszahl und Substantiv</span></h3>
+  <p class="text">Ordnungszahl vor Substantiv nicht trennen: 3.⍽Auflage, Ludwig⍽XIV.</p>
+  <p class="hinweis">Geprüft vor einer Liste von Substantiven (Auflage, Jahrhundert, Platz u. a.), nicht bei römischen Zahlen.</p>
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">im 20. Jahrhundert</del><span class="pfeil" aria-hidden="true">→</span><ins>im 20. Jahrhundert</ins></div><div class="bsp-zeichen"><code class="falsch">im<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>20.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Jahrhundert</code><code class="richtig">im<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>20.<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>Jahrhundert</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung, teilweise</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZA09" data-ring="1" data-such="za09 paragraf und zahl § und §§ mit schmalem geschütztem abstand vor der zahl. ohne zahl wird das wort ausgeschrieben. stufe w: din-regel unbelegt, detailtypografie stützt nur die empfehlung.">
+  <h3><a class="id" href="#ZA09">ZA09</a> <span class="titel">Paragraf und Zahl</span></h3>
+  <p class="text">§ und §§ mit schmalem geschütztem Abstand vor der Zahl. Ohne Zahl wird das Wort ausgeschrieben.</p>
+  <p class="hinweis">Stufe W: DIN-Regel unbelegt, Detailtypografie stützt nur die Empfehlung.</p>
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">nach §5 gilt</del><span class="pfeil" aria-hidden="true">→</span><ins>nach § 5 gilt</ins></div><div class="bsp-zeichen"><code class="falsch">nach<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>§5<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>gilt</code><code class="richtig">nach<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>§<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>5<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>gilt</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">nach §§ 5–7</del><span class="pfeil" aria-hidden="true">→</span><ins>nach §§ 5–7</ins></div><div class="bsp-zeichen"><code class="falsch">nach<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>§§<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>5–7</code><code class="richtig">nach<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>§§<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>5–7</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-DT" title="Forssman, de Jong: Detailtypografie">DT</a> Paragrafzeichen</li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZA10" data-ring="1" data-such="za10 tabellenziffern tabellen und listen: tabellenziffern (tnum), ausrichtung am komma, auffüllen mit ziffernleerzeichen u+2007. ebene 3 (satz), nicht im text prüfbar.">
+  <h3><a class="id" href="#ZA10">ZA10</a> <span class="titel">Tabellenziffern</span></h3>
+  <p class="text">Tabellen und Listen: Tabellenziffern (tnum), Ausrichtung am Komma, auffüllen mit Ziffernleerzeichen U+2007.</p>
+  <p class="hinweis">Ebene 3 (Satz), nicht im Text prüfbar.</p>
+  <p class="leer">Noch ohne Beispiel.</p>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ZA11" data-ring="1" data-such="za11 vierstellige nicht gliedern vierstellige zahl nicht gliedern (ausser in tabellen). ">
+  <h3><a class="id" href="#ZA11">ZA11</a> <span class="titel">Vierstellige nicht gliedern</span></h3>
+  <p class="text">Vierstellige Zahl nicht gliedern (ausser in Tabellen).</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Kosten 4 500</del><span class="pfeil" aria-hidden="true">→</span><ins>Kosten 4500</ins></div><div class="bsp-zeichen"><code class="falsch">Kosten<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>4<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>500</code><code class="richtig">Kosten<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>4500</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 512</li></ul></dd></div>
+  </dl>
+</article>
+  
+</section>
+<section class="familie" id="ST-familie">
+  <h2>Striche <span class="kuerzel">ST</span></h2>
+  
+  
+<article class="regel" id="ST01" data-ring="1" data-such="st01 gedankenstrich gedankenstrich ist der halbgeviertstrich – (u+2013) mit wortabstand davor und danach. der abstand vor dem strich ist geschützt, damit der strich nicht am zeilenanfang steht. ">
+  <h3><a class="id" href="#ST01">ST01</a> <span class="titel">Gedankenstrich</span></h3>
+  <p class="text">Gedankenstrich ist der Halbgeviertstrich <code>–</code> (U+2013) mit Wortabstand davor und danach. Der Abstand vor dem Strich ist geschützt, damit der Strich nicht am Zeilenanfang steht.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Text - Text</del><span class="pfeil" aria-hidden="true">→</span><ins>Text – Text</ins></div><div class="bsp-zeichen"><code class="falsch">Text<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>-<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Text</code><code class="richtig">Text<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>–<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Text</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="en">word - word</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="en">word—word</ins><span class="land">Englisch</span></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch, Französisch, Englisch (GB)</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-DUDEN" title="Duden, Sprachwissen und Rechtschreibregeln">DUDEN</a> Gedankenstrich <span class="art">(zitiert, nicht nachgeprüft)</span></li><li><a href="#q-UAX14" title="Unicode Standard Annex #14: Unicode Line Breaking Algorithm">UAX14</a> U+00A0 GL</li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ST02" data-ring="1" data-such="st02 kein geviertstrich im deutschen geviertstrich — (u+2014) ist im deutschen als gedankenstrich unüblich. erlaubt in tabellen als leerfeld und als strich im us-englischen. ">
+  <h3><a class="id" href="#ST02">ST02</a> <span class="titel">Kein Geviertstrich im Deutschen</span></h3>
+  <p class="text">Geviertstrich <code>—</code> (U+2014) ist im Deutschen als Gedankenstrich unüblich. Erlaubt in Tabellen als Leerfeld und als Strich im US-Englischen.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Wort—Wort</del><span class="pfeil" aria-hidden="true">→</span><ins>Wort – Wort</ins></div><div class="bsp-zeichen"><code class="falsch">Wort—Wort</code><code class="richtig">Wort<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>–<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Wort</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung, dazu <a href="#ST01">ST01</a></dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch, Französisch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ST03" data-ring="1" data-such="st03 bis-strich ohne abstand bis-strich ist – ohne abstände bei einfachen gliedern. din 5008 setzt ihn mit abständen (7 – 10 euro); im satz und nach bundeskanzlei ohne. ">
+  <h3><a class="id" href="#ST03">ST03</a> <span class="titel">Bis-Strich ohne Abstand</span></h3>
+  <p class="text">Bis-Strich ist <code>–</code> ohne Abstände bei einfachen Gliedern. DIN 5008 setzt ihn mit Abständen (7 – 10 Euro); im Satz und nach Bundeskanzlei ohne.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Sprechstunde 10-12 Uhr</del><span class="pfeil" aria-hidden="true">→</span><ins>Sprechstunde 10–12 Uhr</ins></div><div class="bsp-zeichen"><code class="falsch">Sprechstunde<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>10-12<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Uhr</code><code class="richtig">Sprechstunde<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>10–12<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>Uhr</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Mo-Fr offen</del><span class="pfeil" aria-hidden="true">→</span><ins>Mo–Fr offen</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 234</li><li><a href="#q-DIN5008" title="DIN 5008:2020-03 Schreib- und Gestaltungsregeln für die Text- und Informationsverarbeitung">DIN5008</a> Bis-Strich <span class="art">(Sekundärquelle)</span></li><li><a href="#q-DUDEN" title="Duden, Sprachwissen und Rechtschreibregeln">DUDEN</a> Streckenstrich</li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ST04" data-ring="1" data-such="st04 bis-strich bei mehrteiligen gliedern bis-strich mit abständen bei mehrteiligen gliedern. ">
+  <h3><a class="id" href="#ST04">ST04</a> <span class="titel">Bis-Strich bei mehrteiligen Gliedern</span></h3>
+  <p class="text">Bis-Strich mit Abständen bei mehrteiligen Gliedern.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><ins>1. Januar – 31. März</ins></div><div class="bsp-zeichen"><code class="richtig">1.<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>Januar<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>–<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>31.<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>März</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 233</li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ST05" data-ring="1" data-such="st05 streckenstrich streckenstrich – ohne abstände. ">
+  <h3><a class="id" href="#ST05">ST05</a> <span class="titel">Streckenstrich</span></h3>
+  <p class="text">Streckenstrich <code>–</code> ohne Abstände.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Basel-Zürich</del><span class="pfeil" aria-hidden="true">→</span><ins>Basel–Zürich</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-DUDEN" title="Duden, Sprachwissen und Rechtschreibregeln">DUDEN</a> Streckenstrich</li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ST06" data-ring="1" data-such="st06 gegen-strich ‹gegen› mit – und abständen. ">
+  <h3><a class="id" href="#ST06">ST06</a> <span class="titel">Gegen-Strich</span></h3>
+  <p class="text">‹gegen› mit <code>–</code> und Abständen.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">FCZ - FCB</del><span class="pfeil" aria-hidden="true">→</span><ins>FCZ – FCB</ins></div><div class="bsp-zeichen"><code class="falsch">FCZ<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>-<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>FCB</code><code class="richtig">FCZ<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>–<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>FCB</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>über <a href="#ST01">ST01</a></dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ST07" data-ring="1" data-such="st07 bindestrich und ergänzungsstrich bindestrich - (u+002d) ohne abstände, ergänzungsstrich mit abstand danach. ">
+  <h3><a class="id" href="#ST07">ST07</a> <span class="titel">Bindestrich und Ergänzungsstrich</span></h3>
+  <p class="text">Bindestrich <code>-</code> (U+002D) ohne Abstände, Ergänzungsstrich mit Abstand danach.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Ein - und Ausgang</del><span class="pfeil" aria-hidden="true">→</span><ins>Ein- und Ausgang</ins></div></li><li class="bsp"><div class="bsp-satz"><ins>Ein- und Ausgang</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ST08" data-ring="1" data-such="st08 kein doppel-bindestrich doppel-bindestrich -- ist kein strich. ">
+  <h3><a class="id" href="#ST08">ST08</a> <span class="titel">Kein Doppel-Bindestrich</span></h3>
+  <p class="text">Doppel-Bindestrich <code>--</code> ist kein Strich.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Seiten 10--12</del><span class="pfeil" aria-hidden="true">→</span><ins>Seiten 10–12</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ST09" data-ring="1" data-such="st09 geschützter bindestrich bindestrich, der nicht umbrechen soll: geschützter bindestrich u+2011, nur wenn die schrift ihn hat. ">
+  <h3><a class="id" href="#ST09">ST09</a> <span class="titel">Geschützter Bindestrich</span></h3>
+  <p class="text">Bindestrich, der nicht umbrechen soll: geschützter Bindestrich U+2011, nur wenn die Schrift ihn hat.</p>
+  
+  <p class="leer">Noch ohne Beispiel.</p>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ST10" data-ring="1" data-such="st10 strich bei glatten beträgen strich statt doppelnull bei glatten beträgen: 10,– (ze07). ">
+  <h3><a class="id" href="#ST10">ST10</a> <span class="titel">Strich bei glatten Beträgen</span></h3>
+  <p class="text">Strich statt Doppelnull bei glatten Beträgen: 10,– (ZE07).</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Preis 10,-</del><span class="pfeil" aria-hidden="true">→</span><ins>Preis 10,–</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>über <a href="#ZE07">ZE07</a></dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ST11" data-ring="1" data-such="st11 kein gedankenstrich am zeilenanfang kein gedankenstrich am zeilenanfang. folgt aus st01. ">
+  <h3><a class="id" href="#ST11">ST11</a> <span class="titel">Kein Gedankenstrich am Zeilenanfang</span></h3>
+  <p class="text">Kein Gedankenstrich am Zeilenanfang. Folgt aus ST01.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Wort – Wort</del><span class="pfeil" aria-hidden="true">→</span><ins>Wort – Wort</ins></div><div class="bsp-zeichen"><code class="falsch">Wort<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>–<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Wort</code><code class="richtig">Wort<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>–<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Wort</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>über <a href="#ST01">ST01</a></dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-UAX14" title="Unicode Standard Annex #14: Unicode Line Breaking Algorithm">UAX14</a> U+00A0 GL</li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="ST12" data-ring="1" data-such="st12 kein bis-strich nach von, vom, zwischen kein bis-strich nach ‹von›/‹vom›/‹zwischen›: entweder ‹von … bis› oder strich allein. ">
+  <h3><a class="id" href="#ST12">ST12</a> <span class="titel">Kein Bis-Strich nach von, vom, zwischen</span></h3>
+  <p class="text">Kein Bis-Strich nach ‹von›/‹vom›/‹zwischen›: entweder ‹von … bis› oder Strich allein.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">von 1939–1945</del><span class="pfeil" aria-hidden="true">→</span><ins>von 1939 bis 1945</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 234</li></ul></dd></div>
+  </dl>
+</article>
+  
+</section>
+<section class="familie" id="AZ-familie">
+  <h2>Anführungen und Apostroph <span class="kuerzel">AZ</span></h2>
+  
+  
+<article class="regel" id="AZ01" data-ring="1" data-such="az01 keine zollzeichen als anführung keine zoll-zeichen &quot; &#x27; als anführungen. ">
+  <h3><a class="id" href="#AZ01">AZ01</a> <span class="titel">Keine Zollzeichen als Anführung</span></h3>
+  <p class="text">Keine Zoll-Zeichen <code>&quot;</code> <code>&#x27;</code> als Anführungen.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Er sagte &quot;Hallo&quot;.</del><span class="pfeil" aria-hidden="true">→</span><ins>Er sagte „Hallo“.</ins></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="de-CH">Er sagte &quot;Grüezi&quot;.</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="de-CH">Er sagte «Grüezi».</ins><span class="land">Deutsch (Schweiz)</span></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="en">He said &quot;hi&quot;.</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="en">He said “hi”.</ins><span class="land">Englisch</span></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-CLDR" title="Unicode CLDR">CLDR</a> delimiters</li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="AZ02" data-ring="1" data-such="az02 deutsche anführung deutsche anführungen: „ (u+201e) unten öffnend, “ (u+201c) oben schließend. die englische form “…” ist falsch. ">
+  <h3><a class="id" href="#AZ02">AZ02</a> <span class="titel">Deutsche Anführung</span></h3>
+  <p class="text">Deutsche Anführungen: <code>„</code> (U+201E) unten öffnend, <code>“</code> (U+201C) oben schließend. Die englische Form <code>“…”</code> ist falsch.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Das ist “falsch”.</del><span class="pfeil" aria-hidden="true">→</span><ins>Das ist „falsch“.</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-CLDR" title="Unicode CLDR">CLDR</a> delimiters de</li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="AZ03" data-ring="1" data-such="az03 halbe anführung halbe anführungen: ‚…‘ (u+201a / u+2018). gerade einfache anführung repariert der prüfer nur heuristisch (stufe h).">
+  <h3><a class="id" href="#AZ03">AZ03</a> <span class="titel">Halbe Anführung</span></h3>
+  <p class="text">Halbe Anführungen: ‚…‘ (U+201A / U+2018).</p>
+  <p class="hinweis">Gerade einfache Anführung repariert der Prüfer nur heuristisch (Stufe H).</p>
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Er sagte &#x27;ja&#x27; laut</del><span class="pfeil" aria-hidden="true">→</span><ins>Er sagte ‚ja‘ laut</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>über <a href="#AZ01">AZ01</a></dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-CLDR" title="Unicode CLDR">CLDR</a> delimiters de</li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="AZ04" data-ring="1" data-such="az04 guillemets je land guillemets im deutschen buchsatz zeigen nach innen »text«, in der schweiz nach außen «text». ">
+  <h3><a class="id" href="#AZ04">AZ04</a> <span class="titel">Guillemets je Land</span></h3>
+  <p class="text">Guillemets im deutschen Buchsatz zeigen nach innen »Text«, in der Schweiz nach außen «Text».</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">«Text» in Deutschland</del></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="de-CH">Er sagte „Grüezi“.</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="de-CH">Er sagte «Grüezi».</ins><span class="land">Deutsch (Schweiz)</span></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch, Deutsch (Schweiz)</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 202</li><li><a href="#q-BRINGHURST" title="Robert Bringhurst: The Elements of Typographic Style">BRINGHURST</a> Kap. 5, Guillemets</li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="AZ05" data-ring="1" data-such="az05 kein abstand innen an anführungen kein abstand innen (de). ausnahme französisch: «⸱texte⸱». ">
+  <h3><a class="id" href="#AZ05">AZ05</a> <span class="titel">Kein Abstand innen an Anführungen</span></h3>
+  <p class="text">Kein Abstand innen (de). Ausnahme Französisch: «⸱texte⸱».</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">„ Text “</del><span class="pfeil" aria-hidden="true">→</span><ins>„Text“</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>über <a href="#LZ04">LZ04</a></dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="AZ06" data-ring="1" data-such="az06 apostroph apostroph ist ’ (u+2019). &#x27; und ´ ‘ sind falsch. ">
+  <h3><a class="id" href="#AZ06">AZ06</a> <span class="titel">Apostroph</span></h3>
+  <p class="text">Apostroph ist <code>’</code> (U+2019). <code>&#x27;</code> und <code>´</code> <code>‘</code> sind falsch.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">geht&#x27;s</del><span class="pfeil" aria-hidden="true">→</span><ins>geht’s</ins></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">geht´s</del><span class="pfeil" aria-hidden="true">→</span><ins>geht’s</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="AZ07" data-ring="1" data-such="az07 kein apostroph vor genitiv-s kein apostroph vor genitiv-s (außer zur verdeutlichung des namens). bei namen auf s, z, x ist der apostroph richtig (buess’ rücktritt). ">
+  <h3><a class="id" href="#AZ07">AZ07</a> <span class="titel">Kein Apostroph vor Genitiv-s</span></h3>
+  <p class="text">Kein Apostroph vor Genitiv-s (außer zur Verdeutlichung des Namens). Bei Namen auf s, z, x ist der Apostroph richtig (Buess’ Rücktritt).</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Peter&#x27;s Laden</del><span class="pfeil" aria-hidden="true">→</span><ins>Peters Laden</ins></div></li><li class="bsp"><div class="bsp-satz"><ins>Buess’ Rücktritt</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 209</li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="AZ08" data-ring="2" data-such="az08 optischer ausgleich an anführungen zwischen anführung und kursivtext oder zwischen verschachtelten anführungen wie ‚“ kann ein haarspatium nötig sein. eigentlich aufgabe des kernings. ">
+  <h3><a class="id" href="#AZ08">AZ08</a> <span class="titel">Optischer Ausgleich an Anführungen</span></h3>
+  <p class="text">Zwischen Anführung und Kursivtext oder zwischen verschachtelten Anführungen wie ‚“ kann ein Haarspatium nötig sein. Eigentlich Aufgabe des Kernings.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">„‚Text‘“</del><span class="pfeil" aria-hidden="true">→</span><ins>„ ‚Text‘ “</ins></div><div class="bsp-zeichen"><code class="falsch">„‚Text‘“</code><code class="richtig">„<span class="z z-ha" title="Haarspatium U+200A"> </span>‚Text‘<span class="z z-ha" title="Haarspatium U+200A"> </span>“</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>2 · Schrift</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+  
+</section>
+<section class="familie" id="AU-familie">
+  <h2>Auslassungspunkte <span class="kuerzel">AU</span></h2>
+  
+  
+<article class="regel" id="AU01" data-ring="1" data-such="au01 auslassungszeichen drei punkte als ein zeichen … (u+2026). ist … in der schrift zu eng: .ǀ.ǀ. ">
+  <h3><a class="id" href="#AU01">AU01</a> <span class="titel">Auslassungszeichen</span></h3>
+  <p class="text">Drei Punkte als ein Zeichen <code>…</code> (U+2026). Ist <code>…</code> in der Schrift zu eng: <code>.ǀ.ǀ.</code></p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Warte...</del><span class="pfeil" aria-hidden="true">→</span><ins>Warte…</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="AU02" data-ring="1" data-such="au02 nie vier punkte nie vier punkte. am satzende gibt es keinen zusätzlichen schlusspunkt. frage- und ausrufezeichen bleiben stehen. ">
+  <h3><a class="id" href="#AU02">AU02</a> <span class="titel">Nie vier Punkte</span></h3>
+  <p class="text">Nie vier Punkte. Am Satzende gibt es keinen zusätzlichen Schlusspunkt. Frage- und Ausrufezeichen bleiben stehen.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Ende....</del><span class="pfeil" aria-hidden="true">→</span><ins>Ende…</ins></div></li><li class="bsp"><div class="bsp-satz"><ins>Was…?</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 212</li><li><a href="#q-DUDEN" title="Duden, Sprachwissen und Rechtschreibregeln">DUDEN</a> D 17–18 <span class="art">(Sekundärquelle)</span></li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="AU03" data-ring="1" data-such="au03 abstand vor auslassung fehlt ein ganzes wort, steht ein abstand vor … (geschützt). fehlt ein wortteil, steht keiner. ">
+  <h3><a class="id" href="#AU03">AU03</a> <span class="titel">Abstand vor Auslassung</span></h3>
+  <p class="text">Fehlt ein ganzes Wort, steht ein Abstand vor <code>…</code> (geschützt). Fehlt ein Wortteil, steht keiner.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Er sagte …</del><span class="pfeil" aria-hidden="true">→</span><ins>Er sagte …</ins></div><div class="bsp-zeichen"><code class="falsch">Er<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>sagte<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>…</code><code class="richtig">Er<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>sagte<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>…</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="AU04" data-ring="1" data-such="au04 auslassung in zitaten auslassung in zitaten: […] ohne abstand innen. ">
+  <h3><a class="id" href="#AU04">AU04</a> <span class="titel">Auslassung in Zitaten</span></h3>
+  <p class="text">Auslassung in Zitaten: […] ohne Abstand innen.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Zitat [ … ] Ende</del><span class="pfeil" aria-hidden="true">→</span><ins>Zitat […] Ende</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>über <a href="#LZ04">LZ04</a></dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 213</li></ul></dd></div>
+  </dl>
+</article>
+  
+</section>
+<section class="familie" id="SZ-familie">
+  <h2>Schrägstrich, Klammern, Sonderzeichen <span class="kuerzel">SZ</span></h2>
+  
+  
+<article class="regel" id="SZ01" data-ring="1" data-such="sz01 schrägstrich ohne abstand schrägstrich ohne abstände zwischen einfachen wörtern. der prüfer meldet nur (stufe m).">
+  <h3><a class="id" href="#SZ01">SZ01</a> <span class="titel">Schrägstrich ohne Abstand</span></h3>
+  <p class="text">Schrägstrich ohne Abstände zwischen einfachen Wörtern.</p>
+  <p class="hinweis">Der Prüfer meldet nur (Stufe M).</p>
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Sie kommen und / oder gehen.</del><span class="pfeil" aria-hidden="true">→</span><ins>Sie kommen und/oder gehen.</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-DUDEN" title="Duden, Sprachwissen und Rechtschreibregeln">DUDEN</a> Der Schrägstrich</li><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 252</li><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 253</li><li><a href="#q-DIN5008" title="DIN 5008:2020-03 Schreib- und Gestaltungsregeln für die Text- und Informationsverarbeitung">DIN5008</a> <span class="art">(Sekundärquelle)</span></li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="SZ02" data-ring="1" data-such="sz02 schrägstrich mit abstand bei wortgruppen schrägstrich mit abständen zwischen mehrteiligen gliedern. ">
+  <h3><a class="id" href="#SZ02">SZ02</a> <span class="titel">Schrägstrich mit Abstand bei Wortgruppen</span></h3>
+  <p class="text">Schrägstrich mit Abständen zwischen mehrteiligen Gliedern.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Maria Müller/Manuela Meier</del><span class="pfeil" aria-hidden="true">→</span><ins>Maria Müller / Manuela Meier</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-DUDEN" title="Duden, Sprachwissen und Rechtschreibregeln">DUDEN</a> Der Schrägstrich</li><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 257</li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="SZ03" data-ring="1" data-such="sz03 haarspatium um den schrägstrich ein haarspatium um den schrägstrich ist optional (optisch zwischen versalien oder ziffern). ">
+  <h3><a class="id" href="#SZ03">SZ03</a> <span class="titel">Haarspatium um den Schrägstrich</span></h3>
+  <p class="text">Ein Haarspatium um den Schrägstrich ist optional (optisch zwischen Versalien oder Ziffern).</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><ins>2025 / 26</ins></div><div class="bsp-zeichen"><code class="richtig">2025<span class="z z-ha" title="Haarspatium U+200A"> </span>/<span class="z z-ha" title="Haarspatium U+200A"> </span>26</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="SZ04" data-ring="1" data-such="sz04 et-zeichen mit abstand &amp; mit wortabständen. in firmennamen nach schreibweise der firma. ">
+  <h3><a class="id" href="#SZ04">SZ04</a> <span class="titel">Et-Zeichen mit Abstand</span></h3>
+  <p class="text">&amp; mit Wortabständen. In Firmennamen nach Schreibweise der Firma.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Müller&amp;Co.</del><span class="pfeil" aria-hidden="true">→</span><ins>Müller &amp; Co.</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="SZ05" data-ring="1" data-such="sz05 handle und hashtag @, # ohne abstand an das folgewort (handles, hashtags). kein prüfer; der prüfer schützt handles und hashtags vor allen regeln.">
+  <h3><a class="id" href="#SZ05">SZ05</a> <span class="titel">Handle und Hashtag</span></h3>
+  <p class="text">@, # ohne Abstand an das Folgewort (Handles, Hashtags).</p>
+  <p class="hinweis">Kein Prüfer; der Prüfer schützt Handles und Hashtags vor allen Regeln.</p>
+  <p class="leer">Noch ohne Beispiel.</p>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>–</dd></div>
+    <div><dt>Korrektur</dt><dd>–</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="SZ06" data-ring="1" data-such="sz06 ziffer in klammer ziffer in klammer (1): kein abstand innen. nach der klammer wortabstand. ">
+  <h3><a class="id" href="#SZ06">SZ06</a> <span class="titel">Ziffer in Klammer</span></h3>
+  <p class="text">Ziffer in Klammer (1): kein Abstand innen. Nach der Klammer Wortabstand.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Punkt ( 1 ) gilt</del><span class="pfeil" aria-hidden="true">→</span><ins>Punkt (1) gilt</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>über <a href="#LZ04">LZ04</a></dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="SZ07" data-ring="1" data-such="sz07 gradzeichen statt ordinalindikator gradzeichen ° (u+00b0) nicht durch º (u+00ba, ordinalindikator) oder hochgestellte 0 ersetzen. ">
+  <h3><a class="id" href="#SZ07">SZ07</a> <span class="titel">Gradzeichen statt Ordinalindikator</span></h3>
+  <p class="text">Gradzeichen ° (U+00B0) nicht durch º (U+00BA, Ordinalindikator) oder hochgestellte 0 ersetzen.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Es hat 20º.</del><span class="pfeil" aria-hidden="true">→</span><ins>Es hat 20°.</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="SZ08" data-ring="1" data-such="sz08 multiplikationspunkt multiplikationspunkt · (u+00b7) bzw. ⋅ (u+22c5) mit schmalem abstand. ">
+  <h3><a class="id" href="#SZ08">SZ08</a> <span class="titel">Multiplikationspunkt</span></h3>
+  <p class="text">Multiplikationspunkt · (U+00B7) bzw. ⋅ (U+22C5) mit schmalem Abstand.</p>
+  
+  <p class="leer">Noch ohne Beispiel.</p>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="SZ09" data-ring="1" data-such="sz09 initialen initialen mit schmalem geschütztem abstand. der prüfer repariert heuristisch (stufe h). per profil abwählbar, wo namen nie gebunden werden.">
+  <h3><a class="id" href="#SZ09">SZ09</a> <span class="titel">Initialen</span></h3>
+  <p class="text">Initialen mit schmalem geschütztem Abstand.</p>
+  <p class="hinweis">Der Prüfer repariert heuristisch (Stufe H). Per Profil abwählbar, wo Namen nie gebunden werden.</p>
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">J.R.R. Tolkien</del><span class="pfeil" aria-hidden="true">→</span><ins>J. R. R. Tolkien</ins></div><div class="bsp-zeichen"><code class="falsch">J.R.R.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Tolkien</code><code class="richtig">J.<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>R.<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>R.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Tolkien</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-BRINGHURST" title="Robert Bringhurst: The Elements of Typographic Style">BRINGHURST</a> 2.1.5</li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="SZ10" data-ring="1" data-such="sz10 kein doppeltes komma als anführung mehrfache satzzeichen !!, ??, ?!? sind stil, aber ,, ist immer ein tippfehler (oft fälschlich als „). ">
+  <h3><a class="id" href="#SZ10">SZ10</a> <span class="titel">Kein doppeltes Komma als Anführung</span></h3>
+  <p class="text">Mehrfache Satzzeichen !!, ??, ?!? sind Stil, aber ,, ist immer ein Tippfehler (oft fälschlich als „).</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">,,Text&#x27;&#x27;</del><span class="pfeil" aria-hidden="true">→</span><ins>„Text“</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="SZ11" data-ring="1" data-such="sz11 lebensdaten kreuz/stern bei lebensdaten: *⸱1900, †⸱1980 (schmal geschützt). geprüft wird nur das kreuz.">
+  <h3><a class="id" href="#SZ11">SZ11</a> <span class="titel">Lebensdaten</span></h3>
+  <p class="text">Kreuz/Stern bei Lebensdaten: *⸱1900, †⸱1980 (schmal geschützt).</p>
+  <p class="hinweis">Geprüft wird nur das Kreuz.</p>
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">† 1980</del><span class="pfeil" aria-hidden="true">→</span><ins>† 1980</ins></div><div class="bsp-zeichen"><code class="falsch">†<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>1980</code><code class="richtig">†<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>1980</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung, teilweise</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+  
+</section>
+<section class="familie" id="LW-familie">
+  <h2>Gesperrter Text und Laufweite im Text <span class="kuerzel">LW</span></h2>
+  <p class="familie-text">Im Quelltext nur prüfbar, wo Auszeichnungen sichtbar sind (CSS-Klassen, Zeichenformate, LaTeX-Befehle). Details: satz-und-layout.md.</p>
+  
+<article class="regel" id="LW01" data-ring="1" data-such="lw01 versalien leicht sperren versalsatz und kapitälchen leicht sperren (5–10 % der schriftgröße bei lesegrößen; in großen graden weniger). prüfbar in css (text-transform: uppercase ohne letter-spacing); kein prüfer in etappe 1.">
+  <h3><a class="id" href="#LW01">LW01</a> <span class="titel">Versalien leicht sperren</span></h3>
+  <p class="text">Versalsatz und Kapitälchen leicht sperren (5–10 % der Schriftgröße bei Lesegrößen; in großen Graden weniger).</p>
+  <p class="hinweis">Prüfbar in CSS (text-transform: uppercase ohne letter-spacing); kein Prüfer in Etappe 1.</p>
+  <p class="leer">Noch ohne Beispiel.</p>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-BRINGHURST" title="Robert Bringhurst: The Elements of Typographic Style">BRINGHURST</a> 2.1.6</li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="LW02" data-ring="1" data-such="lw02 gemeine nicht sperren gemeine nicht sperren. ausnahme sperrung als auszeichnung: dann auch wortabstände sperren und ligaturen auflösen. ">
+  <h3><a class="id" href="#LW02">LW02</a> <span class="titel">Gemeine nicht sperren</span></h3>
+  <p class="text">Gemeine nicht sperren. Ausnahme Sperrung als Auszeichnung: dann auch Wortabstände sperren und Ligaturen auflösen.</p>
+  
+  <p class="leer">Noch ohne Beispiel.</p>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-BRINGHURST" title="Robert Bringhurst: The Elements of Typographic Style">BRINGHURST</a> 2.1.7</li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="LW03" data-ring="1" data-such="lw03 nachlaufende laufweite entfernen nachlaufende laufweite nach dem letzten buchstaben entfernen (zentrierte oder rechtsbündige versalzeilen wirken sonst verschoben). ">
+  <h3><a class="id" href="#LW03">LW03</a> <span class="titel">Nachlaufende Laufweite entfernen</span></h3>
+  <p class="text">Nachlaufende Laufweite nach dem letzten Buchstaben entfernen (zentrierte oder rechtsbündige Versalzeilen wirken sonst verschoben).</p>
+  
+  <p class="leer">Noch ohne Beispiel.</p>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="LW04" data-ring="1" data-such="lw04 nicht mit leerzeichen sperren keine leerzeichen zwischen buchstaben zum sperren. der prüfer meldet nur (stufe m).">
+  <h3><a class="id" href="#LW04">LW04</a> <span class="titel">Nicht mit Leerzeichen sperren</span></h3>
+  <p class="text">Keine Leerzeichen zwischen Buchstaben zum Sperren.</p>
+  <p class="hinweis">Der Prüfer meldet nur (Stufe M).</p>
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Titel S P E R R U N G hier</del><span class="pfeil" aria-hidden="true">→</span><ins>Titel SPERRUNG hier</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+  
+</section>
+<section class="familie" id="LI-familie">
+  <h2>Ligaturen an Wortfugen <span class="kuerzel">LI</span></h2>
+  
+  
+<article class="regel" id="LI01" data-ring="1" data-such="li01 keine ligatur über die wortfuge keine ligatur über die fuge eines zusammengesetzten worts und vor nachsilben wie -fach, -lich, -lein, -los, -ling; erlaubt bleiben fi vor -ig, -in, -isch (streifig, chefin). unterbrechen mit zwnj u+200c. geprüft über eine liste von präfixen, nicht über nachsilben. duden-primärregel unbelegt; dt und selnolig widersprechen sich bei -ig/-isch.">
+  <h3><a class="id" href="#LI01">LI01</a> <span class="titel">Keine Ligatur über die Wortfuge</span></h3>
+  <p class="text">Keine Ligatur über die Fuge eines zusammengesetzten Worts und vor Nachsilben wie -fach, -lich, -lein, -los, -ling; erlaubt bleiben fi vor -ig, -in, -isch (streifig, Chefin). Unterbrechen mit ZWNJ U+200C.</p>
+  <p class="hinweis">Geprüft über eine Liste von Präfixen, nicht über Nachsilben. Duden-Primärregel unbelegt; DT und selnolig widersprechen sich bei -ig/-isch.</p>
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Die Auflage</del><span class="pfeil" aria-hidden="true">→</span><ins>Die Auf‌lage</ins></div><div class="bsp-zeichen"><code class="falsch">Die<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Auflage</code><code class="richtig">Die<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Auf<span class="z z-zw" title="Bindehemmer U+200C">‌</span>lage</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung, teilweise</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-DT" title="Forssman, de Jong: Detailtypografie">DT</a> Ligaturen</li><li><a href="#q-SELNOLIG" title="selnolig (LuaLaTeX)">SELNOLIG</a> 2015/10/26</li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="LI02" data-ring="1" data-such="li02 ligaturen im wortstamm ligaturen bleiben innerhalb des wortstamms. ">
+  <h3><a class="id" href="#LI02">LI02</a> <span class="titel">Ligaturen im Wortstamm</span></h3>
+  <p class="text">Ligaturen bleiben innerhalb des Wortstamms.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><ins>Offizier</ins></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>–</dd></div>
+    <div><dt>Korrektur</dt><dd>–</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
+  </dl>
+</article>
+<article class="regel" id="LI03" data-ring="1" data-such="li03 keine ligaturen bei sperrung bei gesperrtem text keine ligaturen (siehe lw02). browser schalten optionale ligaturen bei letter-spacing ≠ 0 ab. ">
+  <h3><a class="id" href="#LI03">LI03</a> <span class="titel">Keine Ligaturen bei Sperrung</span></h3>
+  <p class="text">Bei gesperrtem Text keine Ligaturen (siehe LW02). Browser schalten optionale Ligaturen bei letter-spacing ≠ 0 ab.</p>
+  
+  <p class="leer">Noch ohne Beispiel.</p>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Hinweis</dd></div>
+    <div><dt>Korrektur</dt><dd>heuristisch</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-BRINGHURST" title="Robert Bringhurst: The Elements of Typographic Style">BRINGHURST</a> 2.1.7</li></ul></dd></div>
+  </dl>
+</article>
+  
+</section>
+<section class="familie" id="FR-familie">
+  <h2>Französisch <span class="kuerzel">FR</span></h2>
+  <p class="familie-text">Bisher nur im Prüfer, jetzt im Lexikon. Quelle laut sprachen.md: Imprimerie nationale (nicht im Wortlaut gelesen).</p>
+  
+<article class="regel" id="FR01" data-ring="1" data-such="fr01 abstand vor ; ! ? französisch: schmaler geschützter abstand vor ; ! ? ">
+  <h3><a class="id" href="#FR01">FR01</a> <span class="titel">Abstand vor <code>;</code> <code>!</code> <code>?</code></span></h3>
+  <p class="text">Französisch: schmaler geschützter Abstand vor <code>;</code> <code>!</code> <code>?</code></p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="fr">Bonjour !</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="fr">Bonjour !</ins><span class="land">Französisch</span></div><div class="bsp-zeichen"><code class="falsch">Bonjour<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>!</code><code class="richtig">Bonjour<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>!</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Französisch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-IN" title="Imprimerie nationale: Lexique des règles typographiques en usage à l’Imprimerie nationale">IN</a> Ponctuation <span class="art">(zitiert, nicht nachgeprüft)</span></li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="FR02" data-ring="1" data-such="fr02 abstand vor dem doppelpunkt französisch: geschützter wortabstand vor : ">
+  <h3><a class="id" href="#FR02">FR02</a> <span class="titel">Abstand vor dem Doppelpunkt</span></h3>
+  <p class="text">Französisch: geschützter Wortabstand vor <code>:</code></p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="fr">Note : ceci</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="fr">Note : ceci</ins><span class="land">Französisch</span></div><div class="bsp-zeichen"><code class="falsch">Note<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>:<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>ceci</code><code class="richtig">Note<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>:<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>ceci</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Französisch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-IN" title="Imprimerie nationale: Lexique des règles typographiques en usage à l’Imprimerie nationale">IN</a> Ponctuation <span class="art">(zitiert, nicht nachgeprüft)</span></li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="FR03" data-ring="1" data-such="fr03 abstand in guillemets französisch: schmaler geschützter abstand innerhalb « ». ">
+  <h3><a class="id" href="#FR03">FR03</a> <span class="titel">Abstand in Guillemets</span></h3>
+  <p class="text">Französisch: schmaler geschützter Abstand innerhalb <code>« »</code>.</p>
+  
+  <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="fr">« texte »</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="fr">« texte »</ins><span class="land">Französisch</span></div><div class="bsp-zeichen"><code class="falsch">«<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>texte<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>»</code><code class="richtig">«<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>texte<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>»</code></div></li></ul>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
+    <div><dt>Sprachen</dt><dd>Französisch</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-IN" title="Imprimerie nationale: Lexique des règles typographiques en usage à l’Imprimerie nationale">IN</a> Guillemets <span class="art">(zitiert, nicht nachgeprüft)</span></li></ul></dd></div>
+  </dl>
+</article>
+  
+</section>
+    <section class="anhang"><h2>Umbruchschutz-Kombinationen (UB)</h2><p>Diese Konstruktionen dürfen nicht über ein Zeilenende getrennt werden; der Prüfer setzt dort geschützte Abstände.</p><ul><li>Zahl + Einheit / Währung / ‹Uhr› / ‹Prozent› (ZE01, ZE02, ZE06)</li><li>Tag + Monat (ZA07)</li><li>Initiale + Nachname (SZ09; per Profil abwählbar)</li><li>Nr., S., §, Abb., Tab. + Zahl (AB03, ZA09)</li><li>Anrede/Titel + Name (AB03; per Profil abwählbar)</li><li>Gedankenstrich an das vorangehende Wort (ST01, ST11)</li><li>Abkürzungsteile (AB02)</li><li>Einzelbuchstabe oder Ziffer am Satzanfang und ‹à›: Stil, kein Muss; nur bei Flattersatz in schmalen Spalten</li><li>Auslassungspunkte bei Wortauslassung an das vorherige Wort (AU03)</li></ul></section><section class="anhang"><h2>Bewusste Ausnahmen (Fehlalarme vermeiden)</h2><p>3D, 4K, 5G, A4, B2B, 24/7, MP3, H2O, Windows 11, iPhone 16, Versionsnummern v1.2.3, Chemie (CO2 gehört ohnehin CO₂), Software-Einheiten im Code. Adressen, Pfade, Handles, Code und Auszeichnung schützt die Liste ‹schutz›.</p></section><section class="anhang"><h2>Normen und Sprachen</h2><p>Wo DIN 5008 (Geschäftskorrespondenz) und Buchtypografie auseinandergehen, sind beide Varianten genannt. DIN 5008 kennt nur ein Leerzeichen; der Satz unterscheidet schmale und geschützte Abstände. Satzparameter je Sprache stehen unter ‹sprachen›, CLDR als Grunddaten, Abweichungen mit Grund. Details: references/sprachen.md.</p></section>
+    <section class="quellen" id="quellen">
+      <h2>Quellen</h2>
+      <ul><li id="q-SW"><span class="q-kuerzel">SW</span> <a href="https://kr-geschaefte.zug.ch/dokumente/11187/3468-2-17179_Beilage2-Schreibweisungen-Bund.pdf">Schweizerische Bundeskanzlei: Schreibweisungen</a><span class="q-zusatz">2. Aufl. 2013, korr. 2015</span></li><li id="q-DIN5008"><span class="q-kuerzel">DIN5008</span> <a href="https://www.uni-passau.de/fileadmin/dokumente/beschaeftigte/kommunikation_marketing/webredaktion/DIN_5008.pdf">DIN 5008:2020-03 Schreib- und Gestaltungsregeln für die Text- und Informationsverarbeitung</a><span class="q-zusatz">2020-03, Berichtigung 1:2020-07</span><span class="q-zusatz">Normtext kostenpflichtig, nur über Sekundärquellen gelesen.</span></li><li id="q-DIN1338"><span class="q-kuerzel">DIN1338</span> DIN 1338 Formelschreibweise und Formelsatz<span class="q-zusatz">Im Katalog genannt, nicht gelesen.</span></li><li id="q-DUDEN"><span class="q-kuerzel">DUDEN</span> <a href="https://www.duden.de/sprachwissen/rechtschreibregeln">Duden, Sprachwissen und Rechtschreibregeln</a></li><li id="q-DT"><span class="q-kuerzel">DT</span> Forssman, de Jong: Detailtypografie<span class="q-zusatz">Ausgabe unklar (Text nennt QuarkXPress 4, InDesign 2.0)</span></li><li id="q-BRINGHURST"><span class="q-kuerzel">BRINGHURST</span> Robert Bringhurst: The Elements of Typographic Style<span class="q-zusatz">Version 3.0</span></li><li id="q-UAX14"><span class="q-kuerzel">UAX14</span> <a href="https://www.unicode.org/reports/tr14/">Unicode Standard Annex #14: Unicode Line Breaking Algorithm</a><span class="q-zusatz">Rev. 57, Unicode 18.0.0</span></li><li id="q-SELNOLIG"><span class="q-kuerzel">SELNOLIG</span> <a href="https://ctan.org/pkg/selnolig">selnolig (LuaLaTeX)</a><span class="q-zusatz">Dokumentation 2015/10/26</span></li><li id="q-SI"><span class="q-kuerzel">SI</span> BIPM: Le Système international d’unités (SI-Broschüre)<span class="q-zusatz">Im Katalog genannt, nicht gelesen.</span></li><li id="q-IN"><span class="q-kuerzel">IN</span> Imprimerie nationale: Lexique des règles typographiques en usage à l’Imprimerie nationale<span class="q-zusatz">In sprachen.md genannt, nicht im Wortlaut gelesen.</span></li><li id="q-CLDR"><span class="q-kuerzel">CLDR</span> <a href="https://cldr.unicode.org/">Unicode CLDR</a><span class="q-zusatz">49.0.0 (npm cldr-misc-full, cldr-numbers-full)</span></li></ul>
+    </section>
+  </main>
+</div>
+
+<footer class="fuss huelle">
+  <p>Erzeugt aus der Regeldatei 1.1.1 und mit /feinsatz 0.1.1 geprüft: Fliesstext und richtige Beispiele ohne Fund, jedes falsche Beispiel mit Fund.</p>
+  <p>Lexikon <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Code MIT. Schriften Source Serif 4 und Source Code Pro (SIL Open Font License). <a href="https://saetzerei.com">sætzerei</a></p>
+</footer>
+
+<script>
+(() => {
+  const feld = document.getElementById("suche"), aus = document.getElementById("treffer");
+  const regeln = [...document.querySelectorAll(".regel")], familien = [...document.querySelectorAll(".familie")];
+  const alle = regeln.length;
+  const zeigen = () => {
+    const q = feld.value.trim().toLowerCase();
+    let n = 0;
+    for (const r of regeln) {
+      const ja = !q || r.id.toLowerCase().startsWith(q) || r.dataset.such.includes(q);
+      r.classList.toggle("verborgen", !ja);
+      if (ja) n++;
+    }
+    for (const f of familien) f.classList.toggle("verborgen", !f.querySelector(".regel:not(.verborgen)"));
+    aus.textContent = q ? `${n} von ${alle}` : `${alle} Regeln`;
+  };
+  feld.addEventListener("input", zeigen);
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "/" && document.activeElement !== feld) { ev.preventDefault(); feld.focus(); }
+  });
+})();
+</script>
+</body>
+</html>

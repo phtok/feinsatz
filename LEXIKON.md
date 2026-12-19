@@ -2,7 +2,7 @@
 
 <!-- Erzeugt aus feinsatz/regeln/regeln.json mit `feinsatz lexikon`. Nicht von Hand ändern. -->
 
-Regeldatei 1.1.0, Stand 2026-12-08. Lexikon CC-BY-4.0, Prüfer MIT.
+Regeldatei 1.1.1, Stand 2026-12-19. Lexikon CC-BY-4.0, Prüfer MIT.
 
 Legende
 - **Stufe**: `F` Fehler · `W` Warnung · `H` Hinweis
@@ -19,8 +19,8 @@ Legende
 | ID | Regel | Falsch → Richtig | Stufe | Auto | Ring | Prüfer | Beleg |
 |---|---|---|---|---|---|---|---|
 | LZ01 | Kein doppeltes Leerzeichen, auch nicht nach dem Satzende. | `Ende.␣␣Neu` → `Ende.␣Neu` | F | A | 1 | ✓ | unbelegt |
-| LZ02 | Kein Leerzeichen vor , . ; : ! ? ) ] } und vor schließenden Anführungen. | `Wort␣!` → `Wort!`; `Ende␣.` → `Ende.` (en); `Ein␣Emoticon␣:)` richtig | F | A | 1 | ✓ | unbelegt |
-| LZ03 | Nach , ; : . ! ? folgt ein Leerzeichen, außer vor Ziffern (Dezimalzahl, Uhrzeit), in Abkürzungen, URLs, Dateinamen. | `rot,grün` → `rot,␣grün`; `3,14␣und␣14:30` richtig | F | H | 1 | ✓ | unbelegt |
+| LZ02 | Kein Leerzeichen vor `,` `.` `;` `:` `!` `?` `)` `]` `}` und vor schließenden Anführungen. | `Wort␣!` → `Wort!`; `Ende␣.` → `Ende.` (en); `Ein␣Emoticon␣:)` richtig | F | A | 1 | ✓ | unbelegt |
+| LZ03 | Nach `,` `;` `:` `.` `!` `?` folgt ein Leerzeichen, außer vor Ziffern (Dezimalzahl, Uhrzeit), in Abkürzungen, URLs, Dateinamen. | `rot,grün` → `rot,␣grün`; `3,14␣und␣14:30` richtig | F | H | 1 | ✓ | unbelegt |
 | LZ04 | Kein Leerzeichen nach öffnender und vor schließender Klammer oder Anführung. | `(␣Text␣)` → `(Text)`; `-␣[␣]␣offen` richtig | F | A | 1 | ✓ | unbelegt |
 | LZ05 | Kein Leerzeichen am Zeilen- oder Absatzende. | `Ende.␣⏎Neu` → `Ende.⏎Neu` | H | A | 1 | ✓ | unbelegt |
 | LZ06 | Keine Leerzeichen als Einzug oder zum Ausrichten (Tabulator bzw. Absatzformat verwenden). Geprüft nur in Text, nicht in Code und Markdown-Listen. | `Satz.⏎␣␣␣␣Absatz` falsch | W | M | 1 | ✓ | unbelegt |
@@ -53,14 +53,14 @@ Liste mehrteiliger Abkürzungen (im Prüfer): a. a. O., a. D., d. h., d. i., d. 
 | ZE04 | Grad Celsius/Fahrenheit: Abstand vor °C; ° und C sind untrennbar. | `Es␣hat␣20°C` → `Es␣hat␣20⸱°C`; `Es␣hat␣20°␣C` → `Es␣hat␣20⸱°C` | F | A | 1 | ✓ (+ ZE01) | unbelegt |
 | ZE05 | Winkelgrad, Bogenminute, Bogensekunde: ohne Abstand. Strich (′ U+2032) und Doppelstrich (″ U+2033) statt Apostroph und Anführung. *Geprüft wird nur der Grad, nicht Minute und Sekunde.* | `Winkel␣90␣°` → `Winkel␣90°` | F | A | 1 | ✓ teilweise | unbelegt |
 | ZE06 | Währung nach dem Betrag mit geschütztem Abstand; Währungscode vor dem Betrag ebenso. *Ohne Abstand Fehler, mit ungeschütztem Abstand Warnung.* | `Kostet␣10€` → `Kostet␣10⸱€`; `Kostet␣CHF␣10` → `Kostet␣CHF⸱10` | F | A | 1 | ✓ (+ ZE01) | unbelegt |
-| ZE07 | Glatte Beträge: 10,– € bzw. in der Schweiz Fr. 10.– (Halbgeviertstrich, nicht Bindestrich). | `Kosten␣49,-␣€` → `Kosten␣49,–⸱€`; `Preis␣Fr.␣10.-` → `Preis␣Fr.⸱10.–` (de-CH) | W | A | 1 | ✓ | SW 236; SW 514 |
-| ZE08 | Uhrzeit: DIN 5008 14:30 Uhr; in der Schweiz 14.30 Uhr, der Doppelpunkt ist ausgeschlossen. Vor ‹Uhr› geschützt. | `um␣14:30␣Uhr` → `um␣14.30⸱Uhr` (de-CH); `um␣14:30␣Uhr` → `um␣14:30⸱Uhr` | W | A | 1 | ✓ (+ ZE01) | SW 533; DIN5008 Uhrzeit [S] |
+| ZE07 | Glatte Beträge: 10,– € bzw. in der Schweiz Fr. 10.– (Halbgeviertstrich, nicht Bindestrich). | `Kosten␣49,-␣€` → `Kosten␣49,–⸱€`; `Preis␣Fr.␣10.-` → `Preis␣Fr.⸱10.–` (de-CH) | W | A | 1 | ✓ | SW 236; SW 514 |
+| ZE08 | Uhrzeit: DIN 5008 14:30 Uhr; in der Schweiz 14.30 Uhr, der Doppelpunkt ist ausgeschlossen. Vor ‹Uhr› geschützt. | `um␣14:30␣Uhr` → `um␣14.30⸱Uhr` (de-CH); `um␣14:30␣Uhr` → `um␣14:30⸱Uhr` | W | A | 1 | ✓ (+ ZE01) | SW 533; DIN5008 Uhrzeit [S] |
 | ZE09 | Mal-Zeichen × (U+00D7) statt x, mit Abstand. Bei Maßen jede Zahl mit Einheit oder Klammern. | `Format␣3x4` → `Format␣3⸱×⸱4`; `5␣x␣4␣x␣3` → `5⸱×⸱4⸱×⸱3` | W | H | 1 | ✓ | unbelegt |
 | ZE10 | Minus − (U+2212) statt Bindestrich. Als Rechenzeichen mit Abstand, als Vorzeichen ohne. *Geprüft wird nur das Vorzeichen. Die Bundeskanzlei (SW 235) setzt den Halbgeviertstrich als Minus; in de-CH-Amtstexten kein Fehler.* | `bei␣-5␣Grad` → `bei␣−5␣Grad` | W | H | 1 | ✓ teilweise | SW 235 |
 | ZE11 | Rechenzeichen + − × ÷ = ± < > mit (schmalem) Abstand. Als Vorzeichen ohne. *Geprüft werden nur + und =.* | `2+2=4` → `2⸱+⸱2⸱=⸱4` | H | H | 1 | ✓ teilweise | unbelegt |
 | ZE12 | Maßstab und Verhältnis mit Abstand: 1⸱:⸱1000. Spielstand und Uhrzeit ohne: 3:1, 14:30. | `Maßstab␣1⸱:⸱1000` richtig | H | M | 1 | – | unbelegt |
 | ZE13 | Bruchzahlen: echte Brüche (½) oder Bruchstrich ⁄ (U+2044) mit Zähler- und Nennerziffern (frac), nicht 1/2 im Fließtext gesetzter Texte. | `ein␣1/2␣Liter` → `ein␣½␣Liter` | H | M | 1 | ✓ | unbelegt |
-| ZE14 | Zoll und Fuß: ″ und ′, nicht " und '. *Der Prüfer meldet nur (Stufe M).* | `ein␣27"␣Bildschirm` → `ein␣27″␣Bildschirm` | W | H | 1 | ✓ | unbelegt |
+| ZE14 | Zoll und Fuß: `″` und `′`, nicht `"` und `'`. *Der Prüfer meldet nur (Stufe M).* | `ein␣27"␣Bildschirm` → `ein␣27″␣Bildschirm` | W | H | 1 | ✓ | unbelegt |
 
 Einheiten im Prüfer, sicher: % ‰ °C °F kg mg µg km cm mm µm nm m² m³ km² cm² mm² ha ml dl cl hl ms µs ns min Hz kHz MHz GHz kW MW GW Wh kWh MWh mV kV mA Ω kΩ Pa hPa kPa MPa bar mbar kJ MJ kcal kN dB lx mol px pt dpi ppi KB kB MB GB TB PB kbit Mbit Gbit € EUR CHF USD GBP JPY Euro Franken Prozent Uhr Mio. Mrd. Tsd. Std. Min. Sek. Jh. Jhd. Fr. m g l h. Mehrdeutig (nur heuristisch): s t d A V W N J K L B Bit cal lm cd pc.
 
@@ -75,7 +75,7 @@ Einheiten im Prüfer, sicher: % ‰ °C °F kg mg µg km cm mm µm nm m² m³ km
 | ZA05 | IBAN in Vierergruppen (Gruppen geschützt verbinden oder per Satz-Einstellung zusammenhalten). *Der Prüfer gliedert heuristisch (Stufe H) mit gewöhnlichem Leerzeichen; den Schutz übernimmt der Satz.* | `IBAN␣CH9300762011623852957` → `IBAN␣CH93␣0076␣2011␣6238␣5295␣7` | H | A | 1 | ✓ teilweise | unbelegt |
 | ZA06 | Telefon nach DIN 5008: +49 30 12345678, Durchwahl mit Bindestrich. Keine Zweiergruppen und keine Klammern. Schweiz: 026 324 11 13, international +41 26 324 11 13. *‹Geschützt› ist unbelegt.* | `+41⍽26⍽324⍽11⍽13` richtig (de-CH) | H | H | 1 | – | SW 519; DIN5008 Telefon [S] |
 | ZA07 | Datum numerisch ohne Leerzeichen: 07.12.2026 oder ISO 2026-12-07. Ausgeschrieben: 7.⍽Dezember 2026 (Tag und Monat untrennbar). | `am␣7.␣Dezember` → `am␣7.⍽Dezember`; `2026-12-07` richtig | W | A | 1 | ✓ | unbelegt |
-| ZA08 | Ordnungszahl vor Substantiv nicht trennen: 3.⍽Auflage, Ludwig⍽XIV. *Geprüft vor einer Liste von Substantiven (Auflage, Jahrhundert, Platz u. a.), nicht bei römischen Zahlen.* | `im␣20.␣Jahrhundert` → `im␣20.⍽Jahrhundert` | H | H | 1 | ✓ teilweise | unbelegt |
+| ZA08 | Ordnungszahl vor Substantiv nicht trennen: 3.⍽Auflage, Ludwig⍽XIV. *Geprüft vor einer Liste von Substantiven (Auflage, Jahrhundert, Platz u. a.), nicht bei römischen Zahlen.* | `im␣20.␣Jahrhundert` → `im␣20.⍽Jahrhundert` | H | H | 1 | ✓ teilweise | unbelegt |
 | ZA09 | § und §§ mit schmalem geschütztem Abstand vor der Zahl. Ohne Zahl wird das Wort ausgeschrieben. *Stufe W: DIN-Regel unbelegt, Detailtypografie stützt nur die Empfehlung.* | `nach␣§5␣gilt` → `nach␣§⸱5␣gilt`; `nach␣§§␣5–7` → `nach␣§§⸱5–7` | W | A | 1 | ✓ | DT Paragrafzeichen |
 | ZA10 | Tabellen und Listen: Tabellenziffern (tnum), Ausrichtung am Komma, auffüllen mit Ziffernleerzeichen U+2007. *Ebene 3 (Satz), nicht im Text prüfbar.* | – | W | M | 1 | – | unbelegt |
 | ZA11 | Vierstellige Zahl nicht gliedern (ausser in Tabellen). | `Kosten␣4⸱500` → `Kosten␣4500` | H | H | 1 | ✓ | SW 512 |
@@ -84,29 +84,29 @@ Einheiten im Prüfer, sicher: % ‰ °C °F kg mg µg km cm mm µm nm m² m³ km
 
 | ID | Regel | Falsch → Richtig | Stufe | Auto | Ring | Prüfer | Beleg |
 |---|---|---|---|---|---|---|---|
-| ST01 | Gedankenstrich ist der Halbgeviertstrich – (U+2013) mit Wortabstand davor und danach. Der Abstand vor dem Strich ist geschützt, damit der Strich nicht am Zeilenanfang steht. | `Text␣-␣Text` → `Text⍽–␣Text`; `word␣-␣word` → `word—word` (en) | F | A | 1 | ✓ | DUDEN Gedankenstrich [Z]; UAX14 U+00A0 GL |
-| ST02 | Geviertstrich — (U+2014) ist im Deutschen als Gedankenstrich unüblich. Erlaubt in Tabellen als Leerfeld und als Strich im US-Englischen. | `Wort—Wort` → `Wort⍽–␣Wort` | W | H | 1 | ✓ (+ ST01) | unbelegt |
-| ST03 | Bis-Strich ist – ohne Abstände bei einfachen Gliedern. DIN 5008 setzt ihn mit Abständen (7 – 10 Euro); im Satz und nach Bundeskanzlei ohne. | `Sprechstunde␣10-12␣Uhr` → `Sprechstunde␣10–12⸱Uhr`; `Mo-Fr␣offen` → `Mo–Fr␣offen` | F | H | 1 | ✓ | SW 234; DIN5008 Bis-Strich [S]; DUDEN Streckenstrich |
-| ST04 | Bis-Strich mit Abständen bei mehrteiligen Gliedern. | `1.⍽Januar␣–␣31.⍽März` richtig | H | M | 1 | – | SW 233 |
-| ST05 | Streckenstrich – ohne Abstände. | `Basel-Zürich` → `Basel–Zürich` | W | M | 1 | – | DUDEN Streckenstrich |
-| ST06 | ‹gegen› mit – und Abständen. | `FCZ␣-␣FCB` → `FCZ⍽–␣FCB` | W | H | 1 | über ST01 | unbelegt |
-| ST07 | Bindestrich - (U+002D) ohne Abstände, Ergänzungsstrich mit Abstand danach. | `Ein␣-␣und␣Ausgang` → `Ein-␣und␣Ausgang`; `Ein-␣und␣Ausgang` richtig | F | H | 1 | ✓ | unbelegt |
-| ST08 | Doppel-Bindestrich -- ist kein Strich. | `Seiten␣10--12` → `Seiten␣10–12` | F | A | 1 | ✓ | unbelegt |
+| ST01 | Gedankenstrich ist der Halbgeviertstrich `–` (U+2013) mit Wortabstand davor und danach. Der Abstand vor dem Strich ist geschützt, damit der Strich nicht am Zeilenanfang steht. | `Text␣-␣Text` → `Text⍽–␣Text`; `word␣-␣word` → `word—word` (en) | F | A | 1 | ✓ | DUDEN Gedankenstrich [Z]; UAX14 U+00A0 GL |
+| ST02 | Geviertstrich `—` (U+2014) ist im Deutschen als Gedankenstrich unüblich. Erlaubt in Tabellen als Leerfeld und als Strich im US-Englischen. | `Wort—Wort` → `Wort⍽–␣Wort` | W | H | 1 | ✓ (+ ST01) | unbelegt |
+| ST03 | Bis-Strich ist `–` ohne Abstände bei einfachen Gliedern. DIN 5008 setzt ihn mit Abständen (7 – 10 Euro); im Satz und nach Bundeskanzlei ohne. | `Sprechstunde␣10-12␣Uhr` → `Sprechstunde␣10–12⸱Uhr`; `Mo-Fr␣offen` → `Mo–Fr␣offen` | F | H | 1 | ✓ | SW 234; DIN5008 Bis-Strich [S]; DUDEN Streckenstrich |
+| ST04 | Bis-Strich mit Abständen bei mehrteiligen Gliedern. | `1.⍽Januar⍽–␣31.⍽März` richtig | H | M | 1 | – | SW 233 |
+| ST05 | Streckenstrich `–` ohne Abstände. | `Basel-Zürich` → `Basel–Zürich` | W | M | 1 | – | DUDEN Streckenstrich |
+| ST06 | ‹gegen› mit `–` und Abständen. | `FCZ␣-␣FCB` → `FCZ⍽–␣FCB` | W | H | 1 | über ST01 | unbelegt |
+| ST07 | Bindestrich `-` (U+002D) ohne Abstände, Ergänzungsstrich mit Abstand danach. | `Ein␣-␣und␣Ausgang` → `Ein-␣und␣Ausgang`; `Ein-␣und␣Ausgang` richtig | F | H | 1 | ✓ | unbelegt |
+| ST08 | Doppel-Bindestrich `--` ist kein Strich. | `Seiten␣10--12` → `Seiten␣10–12` | F | A | 1 | ✓ | unbelegt |
 | ST09 | Bindestrich, der nicht umbrechen soll: geschützter Bindestrich U+2011, nur wenn die Schrift ihn hat. | – | H | M | 1 | – | unbelegt |
 | ST10 | Strich statt Doppelnull bei glatten Beträgen: 10,– (ZE07). | `Preis␣10,-` → `Preis␣10,–` | W | A | 1 | über ZE07 | unbelegt |
 | ST11 | Kein Gedankenstrich am Zeilenanfang. Folgt aus ST01. | `Wort␣–␣Wort` → `Wort⍽–␣Wort` | W | A | 1 | über ST01 | UAX14 U+00A0 GL |
-| ST12 | Kein Bis-Strich nach ‹von›/‹vom›/‹zwischen›: entweder ‹von … bis› oder Strich allein. | `von␣1939–1945` → `von␣1939␣bis␣1945` | F | H | 1 | ✓ | SW 234 |
+| ST12 | Kein Bis-Strich nach ‹von›/‹vom›/‹zwischen›: entweder ‹von … bis› oder Strich allein. | `von␣1939–1945` → `von␣1939␣bis␣1945` | F | H | 1 | ✓ | SW 234 |
 
 ## Anführungen und Apostroph (AZ)
 
 | ID | Regel | Falsch → Richtig | Stufe | Auto | Ring | Prüfer | Beleg |
 |---|---|---|---|---|---|---|---|
-| AZ01 | Keine Zoll-Zeichen " ' als Anführungen. | `Er␣sagte␣"Hallo".` → `Er␣sagte␣„Hallo“.`; `Er␣sagte␣"Grüezi".` → `Er␣sagte␣«Grüezi».` (de-CH); `He␣said␣"hi".` → `He␣said␣“hi”.` (en) | F | A | 1 | ✓ | CLDR delimiters |
-| AZ02 | Deutsche Anführungen: „ (U+201E) unten öffnend, “ (U+201C) oben schließend. Die englische Form “…” ist falsch. | `Das␣ist␣“falsch”.` → `Das␣ist␣„falsch“.` | F | A | 1 | ✓ | CLDR delimiters de |
+| AZ01 | Keine Zoll-Zeichen `"` `'` als Anführungen. | `Er␣sagte␣"Hallo".` → `Er␣sagte␣„Hallo“.`; `Er␣sagte␣"Grüezi".` → `Er␣sagte␣«Grüezi».` (de-CH); `He␣said␣"hi".` → `He␣said␣“hi”.` (en) | F | A | 1 | ✓ | CLDR delimiters |
+| AZ02 | Deutsche Anführungen: `„` (U+201E) unten öffnend, `“` (U+201C) oben schließend. Die englische Form `“…”` ist falsch. | `Das␣ist␣“falsch”.` → `Das␣ist␣„falsch“.` | F | A | 1 | ✓ | CLDR delimiters de |
 | AZ03 | Halbe Anführungen: ‚…‘ (U+201A / U+2018). *Gerade einfache Anführung repariert der Prüfer nur heuristisch (Stufe H).* | `Er␣sagte␣'ja'␣laut` → `Er␣sagte␣‚ja‘␣laut` | F | A | 1 | über AZ01 | CLDR delimiters de |
-| AZ04 | Guillemets im deutschen Buchsatz zeigen nach innen »Text«, in der Schweiz nach außen «Text». | `«Text»␣in␣Deutschland` falsch; `Er␣sagte␣„Grüezi“.` → `Er␣sagte␣«Grüezi».` (de-CH) | H | A | 1 | ✓ | SW 202; BRINGHURST Kap. 5, Guillemets |
+| AZ04 | Guillemets im deutschen Buchsatz zeigen nach innen »Text«, in der Schweiz nach außen «Text». | `«Text»␣in␣Deutschland` falsch; `Er␣sagte␣„Grüezi“.` → `Er␣sagte␣«Grüezi».` (de-CH) | H | A | 1 | ✓ | SW 202; BRINGHURST Kap. 5, Guillemets |
 | AZ05 | Kein Abstand innen (de). Ausnahme Französisch: «⸱texte⸱». | `„␣Text␣“` → `„Text“` | F | A | 1 | über LZ04 | unbelegt |
-| AZ06 | Apostroph ist ’ (U+2019). ' und ´ ‘ sind falsch. | `geht's` → `geht’s`; `geht´s` → `geht’s` | F | A | 1 | ✓ | unbelegt |
+| AZ06 | Apostroph ist `’` (U+2019). `'` und `´` `‘` sind falsch. | `geht's` → `geht’s`; `geht´s` → `geht’s` | F | A | 1 | ✓ | unbelegt |
 | AZ07 | Kein Apostroph vor Genitiv-s (außer zur Verdeutlichung des Namens). Bei Namen auf s, z, x ist der Apostroph richtig (Buess’ Rücktritt). | `Peter's␣Laden` → `Peters␣Laden`; `Buess’␣Rücktritt` richtig | H | H | 1 | ✓ | SW 209 |
 | AZ08 | Zwischen Anführung und Kursivtext oder zwischen verschachtelten Anführungen wie ‚“ kann ein Haarspatium nötig sein. Eigentlich Aufgabe des Kernings. | `„‚Text‘“` → `„ǀ‚Text‘ǀ“` | H | M | 2 | – | unbelegt |
 
@@ -114,9 +114,9 @@ Einheiten im Prüfer, sicher: % ‰ °C °F kg mg µg km cm mm µm nm m² m³ km
 
 | ID | Regel | Falsch → Richtig | Stufe | Auto | Ring | Prüfer | Beleg |
 |---|---|---|---|---|---|---|---|
-| AU01 | Drei Punkte als ein Zeichen … (U+2026). Ist … in der Schrift zu eng: .ǀ.ǀ. | `Warte...` → `Warte…` | W | A | 1 | ✓ | unbelegt |
+| AU01 | Drei Punkte als ein Zeichen `…` (U+2026). Ist `…` in der Schrift zu eng: `.ǀ.ǀ.` | `Warte...` → `Warte…` | W | A | 1 | ✓ | unbelegt |
 | AU02 | Nie vier Punkte. Am Satzende gibt es keinen zusätzlichen Schlusspunkt. Frage- und Ausrufezeichen bleiben stehen. | `Ende....` → `Ende…`; `Was…?` richtig | F | A | 1 | ✓ | SW 212; DUDEN D 17–18 [S] |
-| AU03 | Fehlt ein ganzes Wort, steht ein Abstand vor … (geschützt). Fehlt ein Wortteil, steht keiner. | `Er␣sagte␣…` → `Er␣sagte⍽…` | W | M | 1 | ✓ | unbelegt |
+| AU03 | Fehlt ein ganzes Wort, steht ein Abstand vor `…` (geschützt). Fehlt ein Wortteil, steht keiner. | `Er␣sagte␣…` → `Er␣sagte⍽…` | W | M | 1 | ✓ | unbelegt |
 | AU04 | Auslassung in Zitaten: […] ohne Abstand innen. | `Zitat␣[␣…␣]␣Ende` → `Zitat␣[…]␣Ende` | F | A | 1 | über LZ04 | SW 213 |
 
 ## Schrägstrich, Klammern, Sonderzeichen (SZ)
@@ -141,7 +141,7 @@ Im Quelltext nur prüfbar, wo Auszeichnungen sichtbar sind (CSS-Klassen, Zeichen
 
 | ID | Regel | Falsch → Richtig | Stufe | Auto | Ring | Prüfer | Beleg |
 |---|---|---|---|---|---|---|---|
-| LW01 | Versalsatz und Kapitälchen leicht sperren (5–10 % der Schriftgröße bei Lesegrößen; in großen Graden weniger). *Prüfbar in CSS (text-transform: uppercase ohne letter-spacing); kein Prüfer in Etappe 1.* | – | W | H | 1 | – | BRINGHURST 2.1.6 |
+| LW01 | Versalsatz und Kapitälchen leicht sperren (5–10 % der Schriftgröße bei Lesegrößen; in großen Graden weniger). *Prüfbar in CSS (text-transform: uppercase ohne letter-spacing); kein Prüfer in Etappe 1.* | – | W | H | 1 | – | BRINGHURST 2.1.6 |
 | LW02 | Gemeine nicht sperren. Ausnahme Sperrung als Auszeichnung: dann auch Wortabstände sperren und Ligaturen auflösen. | – | W | H | 1 | – | BRINGHURST 2.1.7 |
 | LW03 | Nachlaufende Laufweite nach dem letzten Buchstaben entfernen (zentrierte oder rechtsbündige Versalzeilen wirken sonst verschoben). | – | H | H | 1 | – | unbelegt |
 | LW04 | Keine Leerzeichen zwischen Buchstaben zum Sperren. *Der Prüfer meldet nur (Stufe M).* | `Titel␣S␣P␣E␣R␣R␣U␣N␣G␣hier` → `Titel␣SPERRUNG␣hier` | F | A | 1 | ✓ | unbelegt |
@@ -160,9 +160,9 @@ Bisher nur im Prüfer, jetzt im Lexikon. Quelle laut sprachen.md: Imprimerie nat
 
 | ID | Regel | Falsch → Richtig | Stufe | Auto | Ring | Prüfer | Beleg |
 |---|---|---|---|---|---|---|---|
-| FR01 | Französisch: schmaler geschützter Abstand vor ; ! ? | `Bonjour␣!` → `Bonjour⸱!` (fr) | F | A | 1 | ✓ | IN Ponctuation [Z] |
-| FR02 | Französisch: geschützter Wortabstand vor : | `Note␣:␣ceci` → `Note⍽:␣ceci` (fr) | F | A | 1 | ✓ | IN Ponctuation [Z] |
-| FR03 | Französisch: schmaler geschützter Abstand innerhalb « ». | `«␣texte␣»` → `«⸱texte⸱»` (fr) | F | A | 1 | ✓ | IN Guillemets [Z] |
+| FR01 | Französisch: schmaler geschützter Abstand vor `;` `!` `?` | `Bonjour␣!` → `Bonjour⸱!` (fr) | F | A | 1 | ✓ | IN Ponctuation [Z] |
+| FR02 | Französisch: geschützter Wortabstand vor `:` | `Note␣:␣ceci` → `Note⍽:␣ceci` (fr) | F | A | 1 | ✓ | IN Ponctuation [Z] |
+| FR03 | Französisch: schmaler geschützter Abstand innerhalb `« »`. | `«␣texte␣»` → `«⸱texte⸱»` (fr) | F | A | 1 | ✓ | IN Guillemets [Z] |
 
 ## Umbruchschutz-Kombinationen (UB)
 
@@ -188,7 +188,7 @@ Wo DIN 5008 (Geschäftskorrespondenz) und Buchtypografie auseinandergehen, sind 
 
 ## Quellen
 
-- **SW**: Schweizerische Bundeskanzlei: Schreibweisungen, 2. Aufl. 2013, korr. 2015 <https://kr-geschaefte.zug.ch/dokumente/11187/3468-2-17179_Beilage2-Schreibweisungen-Bund.pdf>
+- **SW**: Schweizerische Bundeskanzlei: Schreibweisungen, 2. Aufl. 2013, korr. 2015 <https://kr-geschaefte.zug.ch/dokumente/11187/3468-2-17179_Beilage2-Schreibweisungen-Bund.pdf>
 - **DIN5008**: DIN 5008:2020-03 Schreib- und Gestaltungsregeln für die Text- und Informationsverarbeitung, 2020-03, Berichtigung 1:2020-07, Normtext kostenpflichtig, nur über Sekundärquellen gelesen. <https://www.uni-passau.de/fileadmin/dokumente/beschaeftigte/kommunikation_marketing/webredaktion/DIN_5008.pdf>
 - **DIN1338**: DIN 1338 Formelschreibweise und Formelsatz, Im Katalog genannt, nicht gelesen.
 - **DUDEN**: Duden, Sprachwissen und Rechtschreibregeln <https://www.duden.de/sprachwissen/rechtschreibregeln>

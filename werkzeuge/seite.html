@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/feinsatz · Lexikon der Mikrotypografie</title>
+<meta name="description" content="Jede Regel der Mikrotypografie mit Beispiel, Beleg und Prüfer: Abstände, Striche, Anführung, Abkürzungen, Zahl und Einheit. Typografie als Code.">
+<link rel="canonical" href="%%adresse%%/">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="preload" href="schrift/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="/feinsatz · Lexikon der Mikrotypografie">
+<meta property="og:description" content="%%zahl%% Regeln mit Beispiel, Beleg und Prüfer. Typografie als Code.">
+<meta property="og:image" content="%%adresse%%/icon.png">
+<style>
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-display: swap; font-weight: 200 900;
+  src: url(schrift/source-serif-4-latin-standard-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-display: swap; font-weight: 200 900;
+  src: url(schrift/source-serif-4-latin-ext-standard-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Source Serif 4"; font-style: italic; font-display: swap; font-weight: 200 900;
+  src: url(schrift/source-serif-4-latin-standard-italic.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Source Serif 4"; font-style: italic; font-display: swap; font-weight: 200 900;
+  src: url(schrift/source-serif-4-latin-ext-standard-italic.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Source Code Pro"; font-style: normal; font-display: swap; font-weight: 400;
+  src: url(schrift/source-code-pro-latin-400-normal.woff2) format("woff2"); }
+
+:root {
+  --papier: #f7f2e8; --flaeche: #efe8da; --tinte: #1c2321; --grau: #5d6663; --linie: #d9d0bf;
+  --petrol: #0e5f58; --petrol-hell: #d5e6e1; --rot: #9b3b2a; --rot-hell: #f1ddd5;
+  --serif: "Source Serif 4", Georgia, serif; --mono: "Source Code Pro", ui-monospace, Menlo, monospace;
+  --mass: 40rem; --rand: 16px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papier: #101a19; --flaeche: #182523; --tinte: #ebe5d8; --grau: #9ca7a3; --linie: #2c3b38;
+    --petrol: #7cc4b8; --petrol-hell: #1d3a36; --rot: #e48f7a; --rot-hell: #3a2420;
+  }
+}
+:root[data-theme="dark"] {
+  --papier: #101a19; --flaeche: #182523; --tinte: #ebe5d8; --grau: #9ca7a3; --linie: #2c3b38;
+  --petrol: #7cc4b8; --petrol-hell: #1d3a36; --rot: #e48f7a; --rot-hell: #3a2420;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+body {
+  margin: 0; background: var(--papier); color: var(--tinte);
+  font: 400 1.0625rem/1.55 var(--serif); font-optical-sizing: auto;
+  font-kerning: normal; font-variant-ligatures: common-ligatures;
+  hyphens: manual; text-wrap: pretty;
+}
+h1, h2, h3, .unterzeile, .lead { text-wrap: balance; }
+a { color: var(--petrol); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+code, kbd { font-family: var(--mono); font-size: .86em; }
+.huelle { max-width: calc(var(--mass) + 2 * var(--rand)); margin: 0 auto; padding: 0 var(--rand); }
+
+/* Kopf */
+.kopf { padding: 3.5rem 0 2rem; }
+.marke { display: flex; align-items: center; gap: .75rem; margin: 0 0 1.75rem; }
+.marke img { width: 2.75rem; height: 2.75rem; border-radius: .6rem; }
+.marke span { font-size: .95rem; color: var(--grau); letter-spacing: .02em; }
+h1 { font-size: clamp(2.6rem, 8vw, 4.2rem); line-height: 1; font-weight: 640; letter-spacing: -.02em; margin: 0; }
+.unterzeile { font-size: clamp(1.25rem, 3.6vw, 1.6rem); font-style: italic; font-weight: 380; margin: .4rem 0 1.5rem; color: var(--petrol); }
+.lead { font-size: 1.2rem; line-height: 1.45; margin: 0 0 1.75rem; }
+.fakten { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .25rem 1.5rem; margin: 0 0 2rem; padding: 1rem 0; border-block: 1px solid var(--linie); }
+.fakten div { display: flex; flex-direction: column; padding: .35rem 0; }
+.fakten dt { font-size: .8rem; color: var(--grau); letter-spacing: .03em; }
+.fakten dd { margin: 0; text-wrap: balance; font-variant-numeric: lining-nums tabular-nums; }
+.einrichten h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 .6rem; }
+.einrichten ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.einrichten li { display: grid; gap: .15rem; }
+.einrichten .wo { font-size: .85rem; color: var(--grau); }
+.einrichten code { display: block; background: var(--flaeche); border-radius: .4rem; padding: .45rem .65rem; overflow-x: auto; white-space: pre; font-size: .82rem; }
+
+/* Suche und Inhalt */
+.leiste { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--papier) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--linie); }
+.leiste .huelle { display: flex; align-items: center; gap: .75rem; padding-block: .6rem; }
+.leiste label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.leiste input { flex: 1; min-width: 0; font: inherit; font-size: 1rem; color: inherit; background: var(--flaeche); border: 1px solid var(--linie); border-radius: .5rem; padding: .5rem .75rem; }
+.leiste input:focus { outline: 2px solid var(--petrol); outline-offset: 1px; }
+.leiste output { font-size: .85rem; color: var(--grau); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.inhalt { margin: 2rem 0 1rem; }
+.inhalt h2 { font-size: .85rem; font-weight: 600; letter-spacing: .04em; color: var(--grau); margin: 0 0 .5rem; }
+.inhalt ol { margin: 0; padding: 0; list-style: none; columns: 2 14rem; column-gap: 1.5rem; }
+.inhalt li { break-inside: avoid; padding: .1rem 0; }
+
+/* Familien und Regeln */
+.familie { padding-top: 2.5rem; }
+.familie > h2 { font-size: 1.7rem; line-height: 1.2; font-weight: 600; margin: 0 0 .75rem; padding-bottom: .6rem; border-bottom: 2px solid var(--tinte); }
+.kuerzel { font-family: var(--mono); font-size: .55em; font-weight: 400; color: var(--grau); vertical-align: .2em; margin-left: .3rem; }
+.familie-text { color: var(--grau); }
+.regel { padding: 1.4rem 0 1.5rem; border-bottom: 1px solid var(--linie); }
+.regel:target { background: linear-gradient(var(--petrol-hell), var(--petrol-hell)) no-repeat; background-size: 100% 100%; box-shadow: 0 0 0 .75rem var(--petrol-hell); border-radius: .25rem; }
+.regel h3 { font-size: 1.2rem; line-height: 1.3; font-weight: 600; margin: 0 0 .35rem; display: flex; align-items: baseline; gap: .6rem; }
+.regel .id { font-family: var(--mono); font-size: .78rem; font-weight: 400; text-decoration: none; color: var(--petrol); border: 1px solid currentColor; border-radius: .3rem; padding: .05rem .35rem; flex: none; }
+.regel .text { margin: 0 0 .4rem; }
+.regel .hinweis { margin: 0 0 .4rem; font-style: italic; color: var(--grau); }
+.leer { color: var(--grau); font-style: italic; }
+p.leer { margin: .4rem 0; }
+.beispiele { list-style: none; margin: .75rem 0; padding: 0; display: grid; gap: .5rem; }
+.bsp { background: var(--flaeche); border-radius: .5rem; padding: .55rem .8rem; }
+.bsp-satz { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; font-size: 1.1rem; }
+.bsp del { color: var(--rot); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--rot) 60%, transparent); text-decoration-thickness: 1.5px; }
+.bsp ins { text-decoration: none; color: var(--tinte); }
+.bsp .pfeil { color: var(--grau); }
+.bsp .land { margin-left: auto; font-size: .75rem; color: var(--grau); letter-spacing: .02em; }
+.bsp-zeichen { display: flex; flex-wrap: wrap; gap: .2rem 1.25rem; margin-top: .35rem; }
+.bsp-zeichen code { font-size: .8rem; white-space: pre-wrap; word-break: break-all; }
+.bsp-zeichen .falsch { color: var(--rot); }
+.z { display: inline-block; min-width: .35em; border-bottom: 2px solid; border-radius: 0 0 2px 2px; margin: 0 .5px; }
+.z-sp { border-color: var(--linie); }
+.z-nb { border-color: var(--petrol); background: var(--petrol-hell); }
+.z-nn { border-color: var(--petrol); background: var(--petrol-hell); min-width: .2em; border-bottom-style: double; border-bottom-width: 3px; }
+.z-th, .z-ha, .z-wj, .z-zw, .z-z0 { border-color: var(--rot); min-width: .2em; }
+.z-tb { border-color: var(--rot); min-width: 1.5em; }
+.z-nl { border: 0; color: var(--grau); }
+.daten { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .5rem 1.25rem; margin: .9rem 0 0; font-size: .9rem; }
+.daten div { min-width: 0; }
+.daten dt { font-size: .75rem; color: var(--grau); letter-spacing: .03em; }
+.daten dd { margin: 0; }
+.daten .beleg { grid-column: 1 / -1; }
+.belege { margin: 0; padding: 0; list-style: none; }
+.belege .art { color: var(--grau); }
+.liste { font-size: .9rem; color: var(--grau); margin: 1rem 0 0; }
+.liste-titel { display: block; font-size: .75rem; letter-spacing: .03em; color: var(--tinte); }
+.anhang { padding-top: 2.5rem; }
+.anhang h2, .quellen h2 { font-size: 1.4rem; font-weight: 600; margin: 0 0 .6rem; }
+.anhang ul { padding-left: 1.1rem; }
+.quellen { padding: 2.5rem 0 1rem; }
+.quellen ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.quellen li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0 .75rem; }
+.q-kuerzel { font-family: var(--mono); font-size: .8rem; color: var(--grau); padding-top: .2rem; grid-row: span 3; }
+.q-zusatz { display: block; font-size: .88rem; color: var(--grau); }
+.zeichen-legende { list-style: none; margin: 0 0 2rem; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font-size: .85rem; color: var(--grau); }
+.zeichen-legende code { color: var(--tinte); }
+.fuss { margin-top: 3rem; padding: 2rem 0 3rem; border-top: 1px solid var(--linie); font-size: .9rem; color: var(--grau); }
+.fuss p { margin: 0 0 .5rem; }
+.verborgen { display: none !important; }
+@media (min-width: 72rem) {
+  .mit-rand { display: grid; grid-template-columns: 14rem minmax(0, var(--mass)); gap: 3rem; max-width: calc(14rem + 3rem + var(--mass) + 2 * var(--rand)); }
+  .mit-rand .inhalt { position: sticky; top: 4.5rem; align-self: start; margin-top: 2.5rem; font-size: .92rem; }
+  .mit-rand .inhalt ol { columns: auto; }
+  .kopf, .fuss, .leiste .huelle { max-width: calc(14rem + 3rem + var(--mass) + 2 * var(--rand)); padding-left: calc(var(--rand) + 17rem); }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media print { .leiste, .inhalt { display: none; } .regel { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="kopf huelle">
+  <p class="marke"><img src="icon.png" alt="" width="44" height="44"><span>sætzerei</span></p>
+  <h1>/feinsatz</h1>
+  <p class="unterzeile">Typografie als Code</p>
+  <p class="lead">Lexikon der Mikrotypografie: jede Regel mit Beispiel, Beleg und Prüfer. Dieselbe Regeldatei prüft und repariert Texte, ohne Sprachmodell.</p>
+  <dl class="fakten">
+    <div><dt>Regeln</dt><dd>%%zahl%%, davon %%pruefbar%% prüfbar, %%belegt%% belegt</dd></div>
+    <div><dt>Regeldatei</dt><dd><a href="regeln.json">%%version%%</a>, Stand %%stand%%</dd></div>
+    <div><dt>Prüfer</dt><dd>/feinsatz %%feinsatz%%</dd></div>
+    <div><dt>Lizenz</dt><dd>Lexikon CC BY 4.0, Code MIT</dd></div>
+    <div><dt>Quelle</dt><dd><a href="%%quelle%%">github.com/phtok/feinsatz</a></dd></div>
+  </dl>
+  <section class="einrichten" aria-labelledby="einrichten">
+    <h2 id="einrichten">Einrichten</h2>
+    <ul>
+      <li><span class="wo">GitHub Actions</span><code>- uses: phtok/feinsatz@v0</code></li>
+      <li><span class="wo">Claude Code</span><code>/plugin install feinsatz --marketplace phtok/feinsatz</code></li>
+      <li><span class="wo">Kommandozeile</span><code>pip install git+https://github.com/phtok/feinsatz@v0
+feinsatz check</code></li>
+    </ul>
+  </section>
+</header>
+
+<div class="leiste" role="search">
+  <div class="huelle">
+    <label for="suche">Regeln durchsuchen</label>
+    <input id="suche" type="search" placeholder="Suchen: Regel, ID, Stichwort" autocomplete="off" spellcheck="false">
+    <output id="treffer" for="suche" aria-live="polite">%%zahl%% Regeln</output>
+  </div>
+</div>
+
+<div class="huelle mit-rand">
+  <nav class="inhalt" aria-labelledby="inhalt-titel">
+    <h2 id="inhalt-titel">Inhalt</h2>
+    <ol>%%nav%%<li><a href="#quellen">Quellen</a></li></ol>
+  </nav>
+  <main>
+    <ul class="zeichen-legende" aria-label="Zeichen in den Beispielen">
+      <li><code><span class="z z-sp"> </span></code> Wortzwischenraum</li>
+      <li><code><span class="z z-nb"> </span></code> geschützt</li>
+      <li><code><span class="z z-nn"> </span></code> schmal geschützt</li>
+      <li><code><span class="z z-th"> </span></code> Sonderzeichen, Titel zeigt welches</li>
+    </ul>
+    %%familien%%
+    %%anhang%%
+    <section class="quellen" id="quellen">
+      <h2>Quellen</h2>
+      <ul>%%quellen%%</ul>
+    </section>
+  </main>
+</div>
+
+<footer class="fuss huelle">
+  <p>Erzeugt aus der Regeldatei %%version%% und mit /feinsatz %%feinsatz%% geprüft: Fliesstext und richtige Beispiele ohne Fund, jedes falsche Beispiel mit Fund.</p>
+  <p>Lexikon <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Code MIT. Schriften Source Serif 4 und Source Code Pro (SIL Open Font License). <a href="https://saetzerei.com">sætzerei</a></p>
+</footer>
+
+<script>
+(() => {
+  const feld = document.getElementById("suche"), aus = document.getElementById("treffer");
+  const regeln = [...document.querySelectorAll(".regel")], familien = [...document.querySelectorAll(".familie")];
+  const alle = regeln.length;
+  const zeigen = () => {
+    const q = feld.value.trim().toLowerCase();
+    let n = 0;
+    for (const r of regeln) {
+      const ja = !q || r.id.toLowerCase().startsWith(q) || r.dataset.such.includes(q);
+      r.classList.toggle("verborgen", !ja);
+      if (ja) n++;
+    }
+    for (const f of familien) f.classList.toggle("verborgen", !f.querySelector(".regel:not(.verborgen)"));
+    aus.textContent = q ? `${n} von ${alle}` : `${alle} Regeln`;
+  };
+  feld.addEventListener("input", zeigen);
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "/" && document.activeElement !== feld) { ev.preventDefault(); feld.focus(); }
+  });
+})();
+</script>
+</body>
+</html>
