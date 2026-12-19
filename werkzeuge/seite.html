@@ -113,7 +113,8 @@ p.leer { margin: .4rem 0; }
 .belege .art { color: var(--grau); }
 .messung { background: var(--flaeche); border-radius: .5rem; padding: .55rem .8rem; margin: .75rem 0; }
 .messung code, .familie-text code, .regel .text code { white-space: nowrap; }
-.messung-titel { display: block; font-size: .75rem; letter-spacing: .03em; color: var(--grau); }
+.messung p { margin: 0; }
+.messung-titel { font-size: .75rem; letter-spacing: .03em; color: var(--grau); }
 .liste { font-size: .9rem; color: var(--grau); margin: 1rem 0 0; max-width: 34em; }
 .liste-titel { display: block; font-size: .75rem; letter-spacing: .03em; color: var(--tinte); }
 .anhang { padding-top: 2.5rem; }
@@ -197,6 +198,7 @@ feinsatz check</code></li>
   <p>Lexikon <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Code MIT. Schrift Inclusive Duldeck. <a href="https://saetzerei.com">sætzerei</a></p>
 </footer>
 
+<script src="umbruch.js" defer data-absaetze="main p, .fuss p"></script>
 <script>
 (() => {
   const feld = document.getElementById("suche"), aus = document.getElementById("treffer");

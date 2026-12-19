@@ -36,8 +36,9 @@ oder `~/.claude/plugins/cache/*/feinsatz/*/skills/mikrotypografie/`.
 
 Liegt eine gerenderte Seite vor und sind Node und `playwright-core` da,
 kann `node "${CLAUDE_PLUGIN_ROOT}/browser/satzbild.mjs" <ordner>` die Familie
-MA messen (Zeilenmass, Umbruch, Rand, Durchschuss). Das magische Viereck
-als Ganzes (MA06) bleibt dein Urteil. Sonst urteilst du aus Quelltext und Stylesheet und
+MA messen (Zeilenmass, Umbruch, Rand, Durchschuss, Sprache). Das magische Viereck
+als Ganzes (MA06), ob und wo getrennt wird (MA12, MA13), Schusterjunge und
+Hurenkind (MA14) und der Zeilenfall nach Sinn (MA15) bleiben dein Urteil. Sonst urteilst du aus Quelltext und Stylesheet und
 sagst, was erst am gerenderten Ergebnis zu sehen ist.
 
 **Bericht.**

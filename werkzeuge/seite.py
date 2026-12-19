@@ -23,6 +23,7 @@ from feinsatz import __version__  # noqa: E402
 from feinsatz.satz import Satz  # noqa: E402
 
 REGELN = WURZEL / "feinsatz" / "regeln" / "regeln.json"
+UMBRUCH = WURZEL / "browser" / "umbruch.js"
 ZIEL = WURZEL / "seite"
 ADRESSE = "https://fein.saetzerei.com"
 QUELLE = "https://github.com/phtok/feinsatz"
@@ -164,7 +165,7 @@ def regel(r, d, pr):
     if bsp:
         bsp = f'<ul class="beispiele">{bsp}</ul>'
     elif r.get("messung"):
-        bsp = f'<p class="messung"><span class="messung-titel">Satzbild misst</span> {text(r["messung"])}</p>'
+        bsp = f'<div class="messung"><p class="messung-titel">Satzbild misst</p><p>{text(r["messung"])}</p></div>'
     elif r["ring"] == 3:
         bsp = ""
     else:
@@ -291,9 +292,13 @@ def main(argv=None):
         if (ZIEL / "regeln.json").read_bytes() != REGELN.read_bytes():
             print("seite/regeln.json ist veraltet: python3 werkzeuge/seite.py")
             rot = 1
+        if not (ZIEL / "umbruch.js").exists() or (ZIEL / "umbruch.js").read_bytes() != UMBRUCH.read_bytes():
+            print("seite/umbruch.js ist veraltet: python3 werkzeuge/seite.py")
+            rot = 1
     else:
         ziel.write_text(seite, encoding="utf-8")
         shutil.copyfile(REGELN, ZIEL / "regeln.json")
+        shutil.copyfile(UMBRUCH, ZIEL / "umbruch.js")
         print(f"geschrieben: {ziel.relative_to(WURZEL)}")
         rot = 0
     for z in pr.fehler:

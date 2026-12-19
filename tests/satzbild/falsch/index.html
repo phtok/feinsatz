@@ -1,26 +1,34 @@
 <!doctype html>
-<html lang="de">
+<html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Satzbild: falsch</title>
 <style>
-  /* Jeder Block verletzt genau eine Regel der Familie MA. */
+  /* Jeder Block verletzt eine Regel der Familie MA; <html> ohne lang (MA08). */
   body { margin: 0; font: 20px/1.5 monospace; text-wrap: wrap; }
   .ma01 { width: 1200px; margin-left: 40px; }
   .ma02 { width: 17ch; margin-left: 40px; font-size: 20px; }
   .ma03 { width: 29ch; margin-left: 40px; }
   .ma04 { margin: 0; }
   .ma05 { width: 20ch; margin-left: 40px; line-height: 1; }
+  .ma07 { width: 8ch; margin-left: 40px; }
+  .ma09 { width: 18.5ch; margin-left: 40px; }
+  .ma10 { width: 8ch; margin-left: 40px; font-size: 20px; text-wrap: balance; }
+  .ma11 { width: 9.5ch; margin-left: 40px; }
   .breit { width: 500px; height: 1px; }
 </style>
 </head>
-<body>
+<body lang="de">
 <p class="ma01">MA01 Diese Zeile ist viel zu lang, sie läuft weit über fünfundsiebzig Zeichen hinaus, ohne dass das Auge einen Halt fände.</p>
 <h2 class="ma02">aaaaaaaa bbbbbbbb c</h2>
 <p class="ma03">aaaa bbbb cccc dddd eeee ffff g</p>
 <p class="ma04">MA04 Dieser Satz steht am Rand.</p>
 <div class="breit"></div>
 <p class="ma05">MA05 Die Zeilen dieses Absatzes stehen viel zu dicht übereinander.</p>
+<p class="ma07">MA07 aaaaaa&shy;bbbbbb&shy;cccccc&shy;dddddd&shy;eeeeee&shy;ffffff</p>
+<p class="ma09">Wort Wort Wort und Schlusswort</p>
+<h2 class="ma10">Donau&shy;dampf&shy;schiff</h2>
+<p class="ma11">und aaaa und bbbb und cccc</p>
 </body>
 </html>

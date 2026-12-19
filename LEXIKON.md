@@ -2,7 +2,7 @@
 
 <!-- Erzeugt aus feinsatz/regeln/regeln.json mit `feinsatz lexikon`. Nicht von Hand ändern. -->
 
-Regeldatei 1.2.0, Stand 2026-12-19. Lexikon CC-BY-4.0, Prüfer MIT.
+Regeldatei 1.3.0, Stand 2026-12-19. Lexikon CC-BY-4.0, Prüfer MIT.
 
 Legende
 - **Stufe**: `F` Fehler · `W` Warnung · `H` Hinweis
@@ -28,6 +28,7 @@ Legende
 | LZ08 | Kein Leerzeichen zwischen Wort und Fußnotenzeichen. Das Fußnotenzeichen steht nach dem Satzzeichen, wenn es sich auf den Satz bezieht, sonst direkt am Wort. | `Wort␣¹` → `Wort¹` | F | A | 1 | ✓ | unbelegt |
 | LZ09 | Unsichtbare Störzeichen: U+200B (Nullbreite) im Fließtext, U+FEFF mitten im Text, gemischte Leerzeichenarten in derselben Konstruktion. *Gemischte Leerzeichenarten prüft der Prüfer nicht; U+200B repariert er nur heuristisch.* | `Text␣₀mehr` → `Textmehr` | W | A | 1 | ✓ teilweise | unbelegt |
 | LZ10 | Kein Leerzeichen vor dem Apostroph bei Auslassung im Wortinneren; vor Auslassung am Wortanfang schon. | `geht␣’s` → `geht’s`; `’s␣Wetter` richtig | F | H | 1 | – | unbelegt |
+| LZ11 | Nach Artikel, Präposition oder Konjunktion steht ein gewöhnliches Leerzeichen, kein geschütztes. Gebunden reisst der Block auf schmalen Bildschirmen Löcher in den Flattersatz. *Wortliste `kleine_woerter_<sprache>`. ‹je› fehlt darin mit Absicht: ‹je Folge› zu binden bleibt Wahl des Profils, ebenso Vor- und Nachname im Fliesstext. Gegen Cliffhanger (MA09) hilft neu rechnen, nicht binden.* | `mit⍽dem␣Rad` → `mit␣dem␣Rad`; `Der⍽Satz` → `Der␣Satz`; `in␣the⍽box` → `in␣the␣box` (en); `je⍽Folge` richtig | H | H | 1 | ✓ | unbelegt |
 
 ## Abkürzungen (AB)
 
@@ -166,7 +167,7 @@ Bisher nur im Prüfer, jetzt im Lexikon. Quelle laut sprachen.md: Imprimerie nat
 
 ## Makro: Zeilenmass, Umbruch, Rand, Durchschuss (MA)
 
-Lesbarkeit ist nach Willberg und Forssman ein magisches Viereck aus Schrift, Zeilenlänge, Zeilenabstand und Umraum. Keine Ecke lässt sich allein richtig stellen: Längere Zeilen verlangen mehr Durchschuss, eine offene Schrift verlangt mehr Umraum. Das Viereck als Ganzes ist Urteil (MA06). Ins Tor kommen nur die messbaren Ecken; sie misst das Satzbild im Browser (`browser/satzbild.mjs`), auf 375, 812 und 1440 px Breite.
+Lesbarkeit ist nach Willberg und Forssman ein magisches Viereck aus Schrift, Zeilenlänge, Zeilenabstand und Umraum. Keine Ecke lässt sich allein richtig stellen: Längere Zeilen verlangen mehr Durchschuss, eine offene Schrift verlangt mehr Umraum. Das Viereck als Ganzes ist Urteil (MA06). Ins Tor kommen nur die messbaren Ecken; sie misst das Satzbild im Browser (`browser/satzbild.mjs`), auf 375, 812 und 1440 px Breite. Beim Umbruch misst es, was am gesetzten Absatz sichtbar ist: Trennleiter, Cliffhanger, getrennte Titel, Stapel. Ob und wo getrennt wird, bleibt Urteil (MA12 bis MA15).
 
 | ID | Regel | Falsch → Richtig | Stufe | Auto | Ring | Prüfer | Beleg |
 |---|---|---|---|---|---|---|---|
@@ -176,8 +177,17 @@ Lesbarkeit ist nach Willberg und Forssman ein magisches Viereck aus Schrift, Zei
 | MA04 | Text hält am Bildschirm mindestens 16 px Abstand zum Rand, und die Seite scrollt nicht seitlich. *Die 16 px sind ein Wert für Telefone, kein Zitat: Die Quellen begründen den Umraum, nicht die Zahl.* Satzbild misst: Jeder sichtbare Text. Ausgenommen sind seitlich scrollbare Bereiche (Codezeilen) und `data-rand="frei"`. Abstand mit `--rand` einstellbar. | – | F | M | 1 | Satzbild | WCAG 1.4.10 Reflow [Z]; WF Umraum [Z]; BRINGHURST Kap. 8, Seitenränder (Nummer nicht verifiziert) [Z] |
 | MA05 | Fliesstext hat einen Zeilenabstand von 115 bis 170 % des Schriftgrads; je länger die Zeile, desto mehr. Satzbild misst: Absätze ab 40 Zeichen und zwei Zeilen: `line-height` geteilt durch den Schriftgrad. Titel sind ausgenommen. | – | W | M | 1 | Satzbild | BRINGHURST 2.2.1 [Z]; WF Zeilenabstand [Z] |
 | MA06 | Schrift, Zeilenlänge, Zeilenabstand und Umraum gemeinsam abstimmen: Ändert sich eine Ecke, werden die anderen nachgezogen. Lesekomfort ist die Summe, nicht ein Einzelwert. | – | – | – | 3 | – | WF Das magische Viereck [Z] |
+| MA07 | Höchstens drei Zeilen nacheinander enden mit einem Trennstrich, im Lesetext besser zwei. Mehr bilden am Rand eine Leiter, die als Muster mitliest. Satzbild misst: Absätze: Ein Wort, dessen Kästen über zwei Zeilen laufen, ist getrennt (auch am Bindestrich). Gemeldet ab vier getrennten Zeilen in Folge. | – | W | M | 1 | Satzbild | BRINGHURST 2.4.3 [Z] |
+| MA08 | Das Dokument nennt seine Sprache (`lang` an `<html>`). Ohne sie trennt der Browser nicht, und Vorleser sprechen falsch aus. Satzbild misst: `lang` an `<html>`, einmal je Seite. | – | F | M | 1 | Satzbild | WCAG 3.1.1 Language of Page [Z] |
+| MA09 | Kein kleines Wort (Artikel, Präposition, Konjunktion) am Zeilenende, unter dem die nächste Zeile schon aufgehört hat: Es hängt in der Luft und reisst den Satz auseinander. *Abhilfe ist neu rechnen oder umformulieren, nicht binden (LZ11): Gebunden wandert das Problem nur eine Zeile weiter.* Satzbild misst: Absätze: letztes Wort einer Zeile aus der Liste `kleine_woerter_<sprache>` (nach `lang`), und die nächste Zeile endet links davon. | – | W | M | 1 | Satzbild | unbelegt |
+| MA10 | Überschriften, Titeleien und kurze Zeilen werden nicht getrennt; ein Titel bricht zwischen Wörtern um. Satzbild misst: Titel (`h1` bis `h6`, `legend`, `summary`): ein Wort, dessen Kästen über zwei Zeilen laufen. | – | W | M | 1 | Satzbild | unbelegt |
+| MA11 | Dasselbe Wort steht nicht an drei Zeilenanfängen oder -enden übereinander: Das Auge springt in die falsche Zeile. Satzbild misst: Absätze: erstes und letztes Wort jeder Zeile, ohne Satzzeichen, Gross- und Kleinschreibung gleich. | – | H | M | 1 | Satzbild | unbelegt |
+| MA12 | Eine Trennung ist ein Eingriff ins Wort und lohnt sich nur, wo die Zeile ohne den Strich schlechter dasteht. Blocksatz braucht Trennung, Flattersatz nur stellenweise, Titel und Namen nie (MA10). Vor dem Strich mindestens zwei, besser drei Buchstaben, nach ihm drei; kein einzelner Vokal; Wörter unter sechs Buchstaben bleiben ganz; das letzte Wort eines Absatzes auch. Getrennt wird nur, wenn die Zeile spürbar besser schliesst, etwa um eine Silbe. *`hyphens: auto` mit `lang` liefert nur die Trennmuster: wo getrennt werden darf, nicht ob. Wer Leiter, Schlusswort und Mindestgewinn einhalten will, rechnet den Umbruch selbst.* | – | – | – | 3 | – | BRINGHURST 2.4.1 [Z]; GFDS [Z] |
+| MA13 | Keine Trennung, die ein anderes Wort lesen lässt, auch wenn die Regeln sie erlauben: Ur-instinkt statt Urin-stinkt, Spar-gelder statt Spargel-der, be-inhalten statt bein-halten, Druck-erzeugnis statt Drucker-zeugnis. Im Zweifel an der Wortfuge trennen. *Solche Listen sind nie vollständig; sie wachsen mit dem, was auffällt.* | – | – | – | 3 | – | GFDS [Z] |
+| MA14 | In Spalten und auf Seiten steht die erste Zeile eines Absatzes nicht allein am Ende (Schusterjunge), die letzte nicht allein am Anfang der nächsten Spalte oder Seite (Hurenkind). In CSS: `orphans: 2; widows: 2`. *Im Fliesstext einer Webseite gibt es weder Spalte noch Seite; die Regel gilt für Druck, Spaltensatz und Paginierung.* | – | – | – | 3 | – | unbelegt |
+| MA15 | Titel, Zitate und kurze Zeilen brechen nach Sinneinheiten, nicht nur nach Platz: Was zusammen gelesen wird, steht auf einer Zeile. Ausgleichen (MA02) gibt die Form, den Sinn wählt das Auge. | – | – | – | 3 | – | unbelegt |
 
-## Umbruchschutz-Kombinationen (UB)
+## Umbruchschutz (UB)
 
 Diese Konstruktionen dürfen nicht über ein Zeilenende getrennt werden; der Prüfer setzt dort geschützte Abstände.
 
@@ -214,3 +224,4 @@ Wo DIN 5008 (Geschäftskorrespondenz) und Buchtypografie auseinandergehen, sind 
 - **CLDR**: Unicode CLDR, 49.0.0 (npm cldr-misc-full, cldr-numbers-full) <https://cldr.unicode.org/>
 - **WF**: Hans Peter Willberg, Friedrich Forssman: Lesetypografie, Das magische Viereck aus Schrift, Zeilenlänge, Zeilenabstand und Umraum. Nicht im Wortlaut gelesen.
 - **WCAG**: W3C: Web Content Accessibility Guidelines (WCAG) 2.2 <https://www.w3.org/TR/WCAG22/>
+- **GFDS**: Gesellschaft für deutsche Sprache: Die korrekte Worttrennung <https://gfds.de/die-korrekte-worttrennung/>
