@@ -118,7 +118,7 @@ Immer als Hinweis, nie still korrigieren:
 - **Bindestrich oder Strich** bei Namen: „Müller-Lüdenscheidt“ oder „Köln–Bonn“.
 - **Ligaturen an Wortfugen**, **sinnentstellende Trennungen**.
 - **Satzbild** (Löcher, Giessbäche, Grauwert): nur am gerenderten Ergebnis;
-  `browser/satzbild.mjs` im Plugin misst Zeilenmass und Umbruch (Node, `playwright-core`).
+  `browser/satzbild.mjs` im Plugin misst die Familie MA: Zeilenmass, Umbruch, Rand, Durchschuss (Node, `playwright-core`).
 
 ## Referenzen (bei Bedarf laden)
 

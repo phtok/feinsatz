@@ -24,7 +24,7 @@ feinsatz fix           # sichere Korrekturen schreiben
 | 2 Schrift | technische Güte einer Schrift: Kerning, Kollisionen, Leerzeichenbreiten | `feinsatz schrift <datei>` |
 | 3 Urteil | Schriftwahl, Komposition, Trennung im Einzelfall | Lexikon, Agentin Typografin; nie Tor |
 
-Dazu das abwählbare **Satzbild**: Zeilenmass und Umbruch, im Browser gemessen (`browser/`).
+Dazu das abwählbare **Satzbild**: die Familie MA (Zeilenmass, Umbruch, Rand, Durchschuss), im Browser gemessen (`browser/`).
 
 ## Einrichten
 
@@ -112,7 +112,7 @@ Ein Profil hält die Entscheide eines Hauses oder Projekts fest; es ändert kein
 87 Regeln in `feinsatz/regeln/regeln.json`: je ID, Ring, Sprachen (BCP 47), Beleg, Beispiele falsch/richtig, prüfbar, reparierbar. Jedes Beispiel ist ein Test.
 
 - `LEXIKON.md`: alle Regeln lesbar, erzeugt mit `feinsatz lexikon`
-- [fein.saetzerei.com](https://fein.saetzerei.com): dasselbe als Website, je Regel mit Beispiel, Beleg und Prüfer; `seite/`, erzeugt mit `python3 werkzeuge/seite.py` (Vorlage `werkzeuge/seite.html`). Die Seite prüft sich selbst: Fliesstext und richtige Beispiele ohne Fund, jedes falsche Beispiel mit Fund. Vercel liefert `seite/` aus, jeder Merge auf `main` geht live
+- [fein.saetzerei.com](https://fein.saetzerei.com): dasselbe als Website, je Regel mit Beispiel, Beleg und Prüfer; `seite/`, erzeugt mit `python3 werkzeuge/seite.py` (Vorlage `werkzeuge/seite.html`). Die Seite prüft sich selbst: Fliesstext und richtige Beispiele ohne Fund, jedes falsche Beispiel mit Fund; Zeilenmass, Umbruch, Rand und Durchschuss im eigenen Satzbild. Vercel liefert `seite/` aus, jeder Merge auf `main` geht live
 - `feinsatz regel ST01`: eine Regel erklären
 - `docs/typopo.md`: Abgleich mit [typopo](https://github.com/surfinzap/typopo)
 
@@ -126,7 +126,8 @@ python3 tests/test_plugin.py   # Plugin: Manifest, Starter, Hook, init --claude
 claude plugin validate .
 feinsatz lexikon --pruefen
 python3 werkzeuge/seite.py --pruefen
-node werkzeuge/rand.cjs        # Website: 16 px Rand, schmal und breit, hell und dunkel
+python3 tests/test_satzbild.py # Satzbild: Prüflinge falsch und richtig (Node, playwright-core)
+node browser/satzbild.mjs seite --netz --check   # Website: Familie MA im eigenen Satzbild
 ```
 
 Nur Python-Standardbibliothek (ab 3.10). `feinsatz schrift` braucht `pip install 'feinsatz[schrift]'`, das Satzbild Node und `playwright-core`.

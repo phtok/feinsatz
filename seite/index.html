@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>/feinsatz · Lexikon der Mikrotypografie</title>
-<meta name="description" content="Jede Regel der Mikrotypografie mit Beispiel, Beleg und Prüfer: Abstände, Striche, Anführung, Abkürzungen, Zahl und Einheit. Typografie als Code.">
+<meta name="description" content="Jede Regel der Mikrotypografie mit Beispiel, Beleg und Prüfer: Abstände, Striche, Anführung, Abkürzungen, Zahl und Einheit, dazu Zeilenmass, Umbruch, Rand und Durchschuss. Typografie als Code.">
 <link rel="canonical" href="https://fein.saetzerei.com/">
 <link rel="icon" href="icon.png" type="image/png">
 <meta property="og:title" content="/feinsatz · Lexikon der Mikrotypografie">
-<meta property="og:description" content="87 Regeln mit Beispiel, Beleg und Prüfer. Typografie als Code.">
+<meta property="og:description" content="93 Regeln mit Beispiel, Beleg und Prüfer. Typografie als Code.">
 <meta property="og:image" content="https://fein.saetzerei.com/icon.png">
 <link rel="stylesheet" href="https://rsa.saetzerei.com/schrift/inclusive-duldeck.css">
 <style>
@@ -17,7 +17,7 @@
   --papier: #f7f2e8; --flaeche: #efe8da; --tinte: #1c2321; --grau: #5d6663; --linie: #d9d0bf;
   --petrol: #0e5f58; --petrol-hell: #d5e6e1; --rot: #9b3b2a; --rot-hell: #f1ddd5;
   --serif: "Inclusive Duldeck", system-ui, sans-serif; --mono: "Inclusive Duldeck", system-ui, sans-serif;
-  --mass: 40rem; --rand: 16px;
+  --mass: 35rem; --rand: 16px;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -111,7 +111,10 @@ p.leer { margin: .4rem 0; }
 .daten .beleg { grid-column: 1 / -1; }
 .belege { margin: 0; padding: 0; list-style: none; }
 .belege .art { color: var(--grau); }
-.liste { font-size: .9rem; color: var(--grau); margin: 1rem 0 0; }
+.messung { background: var(--flaeche); border-radius: .5rem; padding: .55rem .8rem; margin: .75rem 0; }
+.messung code, .familie-text code, .regel .text code { white-space: nowrap; }
+.messung-titel { display: block; font-size: .75rem; letter-spacing: .03em; color: var(--grau); }
+.liste { font-size: .9rem; color: var(--grau); margin: 1rem 0 0; max-width: 34em; }
 .liste-titel { display: block; font-size: .75rem; letter-spacing: .03em; color: var(--tinte); }
 .anhang { padding-top: 2.5rem; }
 .anhang h2, .quellen h2 { font-size: 1.4rem; font-weight: 600; margin: 0 0 .6rem; }
@@ -124,7 +127,7 @@ p.leer { margin: .4rem 0; }
 .zeichen-legende { list-style: none; margin: 0 0 2rem; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font-size: .85rem; color: var(--grau); }
 .zeichen-legende code { color: var(--tinte); }
 .fuss { margin-top: 3rem; padding-block: 2rem 3rem; border-top: 1px solid var(--linie); font-size: .9rem; color: var(--grau); }
-.fuss p { margin: 0 0 .5rem; }
+.fuss p { margin: 0 0 .5rem; max-width: 34em; }
 .verborgen { display: none !important; }
 @media (min-width: 72rem) {
   .mit-rand { display: grid; grid-template-columns: 14rem minmax(0, var(--mass)); gap: 3rem; max-width: calc(14rem + 3rem + var(--mass) + 2 * var(--rand)); }
@@ -141,11 +144,11 @@ p.leer { margin: .4rem 0; }
   <p class="marke"><img src="icon.png" alt="" width="44" height="44"><span>sætzerei</span></p>
   <h1>/feinsatz</h1>
   <p class="unterzeile">Typografie als Code</p>
-  <p class="lead">Lexikon der Mikrotypografie: jede Regel mit Beispiel, Beleg und Prüfer. Dieselbe Regeldatei prüft und repariert Texte, ohne Sprachmodell.</p>
+  <p class="lead">Lexikon der Mikrotypografie und der messbaren Makrotypografie: jede Regel mit Beispiel, Beleg und Prüfer. Dieselbe Regeldatei prüft und repariert Texte, ohne Sprachmodell.</p>
   <dl class="fakten">
-    <div><dt>Regeln</dt><dd>87, davon 69 prüfbar, 37 belegt</dd></div>
-    <div><dt>Regeldatei</dt><dd><a href="regeln.json">1.1.1</a>, Stand 19. Dezember 2026</dd></div>
-    <div><dt>Prüfer</dt><dd>/feinsatz 0.1.1</dd></div>
+    <div><dt>Regeln</dt><dd>93, davon 74 prüfbar, 43 belegt</dd></div>
+    <div><dt>Regeldatei</dt><dd><a href="regeln.json">1.2.0</a>, Stand 19. Dezember 2026</dd></div>
+    <div><dt>Prüfer</dt><dd>/feinsatz 0.2.0</dd></div>
     <div><dt>Lizenz</dt><dd>Lexikon CC&nbsp;BY&nbsp;4.0, Code MIT</dd></div>
     <div><dt>Quelle</dt><dd><a href="https://github.com/phtok/feinsatz">github.com/phtok/feinsatz</a></dd></div>
   </dl>
@@ -164,14 +167,14 @@ feinsatz check</code></li>
   <div class="huelle">
     <label for="suche">Regeln durchsuchen</label>
     <input id="suche" type="search" placeholder="Suchen: Regel, ID, Stichwort" autocomplete="off" spellcheck="false">
-    <output id="treffer" for="suche" aria-live="polite">87 Regeln</output>
+    <output id="treffer" for="suche" aria-live="polite">93 Regeln</output>
   </div>
 </div>
 
 <div class="huelle mit-rand">
   <nav class="inhalt" aria-labelledby="inhalt-titel">
     <h2 id="inhalt-titel">Inhalt</h2>
-    <ol><li><a href="#LZ-familie">Leerzeichen allgemein</a></li><li><a href="#AB-familie">Abkürzungen</a></li><li><a href="#ZE-familie">Zahlen, Einheiten, Währungen</a></li><li><a href="#ZA-familie">Zahlen gliedern, Datum, Ordnungszahl</a></li><li><a href="#ST-familie">Striche</a></li><li><a href="#AZ-familie">Anführungen und Apostroph</a></li><li><a href="#AU-familie">Auslassungspunkte</a></li><li><a href="#SZ-familie">Schrägstrich, Klammern, Sonderzeichen</a></li><li><a href="#LW-familie">Gesperrter Text und Laufweite im Text</a></li><li><a href="#LI-familie">Ligaturen an Wortfugen</a></li><li><a href="#FR-familie">Französisch</a></li><li><a href="#quellen">Quellen</a></li></ol>
+    <ol><li><a href="#LZ-familie">Leerzeichen allgemein</a></li><li><a href="#AB-familie">Abkürzungen</a></li><li><a href="#ZE-familie">Zahlen, Einheiten, Währungen</a></li><li><a href="#ZA-familie">Zahlen gliedern, Datum, Ordnungszahl</a></li><li><a href="#ST-familie">Striche</a></li><li><a href="#AZ-familie">Anführungen und Apostroph</a></li><li><a href="#AU-familie">Auslassungspunkte</a></li><li><a href="#SZ-familie">Schrägstrich, Klammern, Sonderzeichen</a></li><li><a href="#LW-familie">Gesperrter Text und Laufweite im Text</a></li><li><a href="#LI-familie">Ligaturen an Wortfugen</a></li><li><a href="#FR-familie">Französisch</a></li><li><a href="#MA-familie">Makro: Zeilenmass, Umbruch, Rand, Durchschuss</a></li><li><a href="#quellen">Quellen</a></li></ol>
   </nav>
   <main>
     <ul class="zeichen-legende" aria-label="Zeichen in den Beispielen">
@@ -429,7 +432,7 @@ feinsatz check</code></li>
     <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 436</li></ul></dd></div>
   </dl>
 </article>
-  <p class="liste"><span class="liste-titel">Mehrteilige Abkürzungen im Prüfer</span> a. a. O., a. D., d. h., d. i., d. J., d. M., i. A., i. Allg., i. d. R., i. e. S., i. V., i. w. S., m. E., m. W., n. Chr., o. Ä., o. ä., o. g., s. o., s. u., u. a., u. Ä., u. ä., u. a. m., u. E., u. U., u. v. a., u. v. m., u. W., v. a., v. Chr., v. H., z. B., z. Hd., z. K., z. T., z. Z., z. Zt., z. H.</p>
+  <p class="liste" data-umbruch="frei"><span class="liste-titel">Mehrteilige Abkürzungen im Prüfer</span> a. a. O., a. D., d. h., d. i., d. J., d. M., i. A., i. Allg., i. d. R., i. e. S., i. V., i. w. S., m. E., m. W., n. Chr., o. Ä., o. ä., o. g., s. o., s. u., u. a., u. Ä., u. ä., u. a. m., u. E., u. U., u. v. a., u. v. m., u. W., v. a., v. Chr., v. H., z. B., z. Hd., z. K., z. T., z. Z., z. Zt., z. H.</p>
 </section>
 <section class="familie" id="ZE-familie">
   <h2>Zahlen, Einheiten, Währungen <span class="kuerzel">ZE</span></h2>
@@ -631,7 +634,7 @@ feinsatz check</code></li>
     <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
   </dl>
 </article>
-  <p class="liste"><span class="liste-titel">Einheiten im Prüfer</span> % · ‰ · °C · °F · kg · mg · µg · km · cm · mm · µm · nm · m² · m³ · km² · cm² · mm² · ha · ml · dl · cl · hl · ms · µs · ns · min · Hz · kHz · MHz · GHz · kW · MW · GW · Wh · kWh · MWh · mV · kV · mA · Ω · kΩ · Pa · hPa · kPa · MPa · bar · mbar · kJ · MJ · kcal · kN · dB · lx · mol · px · pt · dpi · ppi · KB · kB · MB · GB · TB · PB · kbit · Mbit · Gbit · € · EUR · CHF · USD · GBP · JPY · Euro · Franken · Prozent · Uhr · Mio. · Mrd. · Tsd. · Std. · Min. · Sek. · Jh. · Jhd. · Fr. · m · g · l · h</p><p class="liste"><span class="liste-titel">Nur heuristisch</span> s · t · d · A · V · W · N · J · K · L · B · Bit · cal · lm · cd · pc</p>
+  <p class="liste" data-umbruch="frei"><span class="liste-titel">Einheiten im Prüfer</span> % · ‰ · °C · °F · kg · mg · µg · km · cm · mm · µm · nm · m² · m³ · km² · cm² · mm² · ha · ml · dl · cl · hl · ms · µs · ns · min · Hz · kHz · MHz · GHz · kW · MW · GW · Wh · kWh · MWh · mV · kV · mA · Ω · kΩ · Pa · hPa · kPa · MPa · bar · mbar · kJ · MJ · kcal · kN · dB · lx · mol · px · pt · dpi · ppi · KB · kB · MB · GB · TB · PB · kbit · Mbit · Gbit · € · EUR · CHF · USD · GBP · JPY · Euro · Franken · Prozent · Uhr · Mio. · Mrd. · Tsd. · Std. · Min. · Sek. · Jh. · Jhd. · Fr. · m · g · l · h</p><p class="liste" data-umbruch="frei"><span class="liste-titel">Nur heuristisch</span> s · t · d · A · V · W · N · J · K · L · B · Bit · cal · lm · cd · pc</p>
 </section>
 <section class="familie" id="ZA-familie">
   <h2>Zahlen gliedern, Datum, Ordnungszahl <span class="kuerzel">ZA</span></h2>
@@ -1465,16 +1468,106 @@ feinsatz check</code></li>
 </article>
   
 </section>
+<section class="familie" id="MA-familie">
+  <h2>Makro: Zeilenmass, Umbruch, Rand, Durchschuss <span class="kuerzel">MA</span></h2>
+  <p class="familie-text">Lesbarkeit ist nach Willberg und Forssman ein magisches Viereck aus Schrift, Zeilenlänge, Zeilenabstand und Umraum. Keine Ecke lässt sich allein richtig stellen: Längere Zeilen verlangen mehr Durchschuss, eine offene Schrift verlangt mehr Umraum. Das Viereck als Ganzes ist Urteil (MA06). Ins Tor kommen nur die messbaren Ecken; sie misst das Satzbild im Browser (<code>browser/satzbild.mjs</code>), auf 375, 812 und 1440 px Breite.</p>
+  
+<article class="regel" id="MA01" data-ring="1" data-such="ma01 zeilenmass lesetext läuft höchstens 75 zeichen je zeile, wortzwischenräume mitgezählt. angenehm sind 45 bis 75, ideal rund 66. ">
+  <h3><a class="id" href="#MA01">MA01</a> <span class="titel">Zeilenmass</span></h3>
+  <p class="text">Lesetext läuft höchstens 75 Zeichen je Zeile, Wortzwischenräume mitgezählt. Angenehm sind 45 bis 75, ideal rund 66.</p>
+  
+  <p class="messung"><span class="messung-titel">Satzbild misst</span> Die breiteste Zeile jedes Textknotens ab 40 Zeichen. Grenze mit <code>--max</code> einstellbar.</p>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>Satzbild, im Browser</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-BRINGHURST" title="Robert Bringhurst: The Elements of Typographic Style">BRINGHURST</a> 2.1.2 <span class="art">(zitiert, nicht nachgeprüft)</span></li><li><a href="#q-WF" title="Hans Peter Willberg, Friedrich Forssman: Lesetypografie">WF</a> Zeilenlänge <span class="art">(zitiert, nicht nachgeprüft)</span></li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="MA02" data-ring="1" data-such="ma02 titel ausgleichen mehrzeilige titel brechen ausgeglichen um: die schlusszeile ist mindestens halb so lang wie die längste. ">
+  <h3><a class="id" href="#MA02">MA02</a> <span class="titel">Titel ausgleichen</span></h3>
+  <p class="text">Mehrzeilige Titel brechen ausgeglichen um: Die Schlusszeile ist mindestens halb so lang wie die längste.</p>
+  
+  <p class="messung"><span class="messung-titel">Satzbild misst</span> Titel (<code>h1</code> bis <code>h6</code>, <code>legend</code>, <code>summary</code>) ohne <code>text-wrap: balance</code>.</p>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>Satzbild, im Browser</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-DT" title="Forssman, de Jong: Detailtypografie">DT</a> Zeilenfall in Überschriften (Stelle nicht verifiziert) <span class="art">(zitiert, nicht nachgeprüft)</span></li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="MA03" data-ring="1" data-such="ma03 kein wort allein in der schlusszeile ein absatz endet nicht mit einem einzelnen kurzen wort in der letzten zeile. ">
+  <h3><a class="id" href="#MA03">MA03</a> <span class="titel">Kein Wort allein in der Schlusszeile</span></h3>
+  <p class="text">Ein Absatz endet nicht mit einem einzelnen kurzen Wort in der letzten Zeile.</p>
+  
+  <p class="messung"><span class="messung-titel">Satzbild misst</span> Absätze ab sechs Wörtern ohne <code>text-wrap: pretty</code>: Schlusszeile mit einem einzigen Wort und kürzer als ein Viertel der längsten Zeile.</p>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>Satzbild, im Browser</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-DT" title="Forssman, de Jong: Detailtypografie">DT</a> Ausgangszeile (Stelle nicht verifiziert) <span class="art">(zitiert, nicht nachgeprüft)</span></li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="MA04" data-ring="1" data-such="ma04 rand text hält am bildschirm mindestens 16 px abstand zum rand, und die seite scrollt nicht seitlich. die 16 px sind ein wert für telefone, kein zitat: die quellen begründen den umraum, nicht die zahl.">
+  <h3><a class="id" href="#MA04">MA04</a> <span class="titel">Rand</span></h3>
+  <p class="text">Text hält am Bildschirm mindestens 16 px Abstand zum Rand, und die Seite scrollt nicht seitlich.</p>
+  <p class="hinweis">Die 16 px sind ein Wert für Telefone, kein Zitat: Die Quellen begründen den Umraum, nicht die Zahl.</p>
+  <p class="messung"><span class="messung-titel">Satzbild misst</span> Jeder sichtbare Text. Ausgenommen sind seitlich scrollbare Bereiche (Codezeilen) und <code>data-rand=&quot;frei&quot;</code>. Abstand mit <code>--rand</code> einstellbar.</p>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Fehler</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>Satzbild, im Browser</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-WCAG" title="W3C: Web Content Accessibility Guidelines (WCAG) 2.2">WCAG</a> 1.4.10 Reflow <span class="art">(zitiert, nicht nachgeprüft)</span></li><li><a href="#q-WF" title="Hans Peter Willberg, Friedrich Forssman: Lesetypografie">WF</a> Umraum <span class="art">(zitiert, nicht nachgeprüft)</span></li><li><a href="#q-BRINGHURST" title="Robert Bringhurst: The Elements of Typographic Style">BRINGHURST</a> Kap. 8, Seitenränder (Nummer nicht verifiziert) <span class="art">(zitiert, nicht nachgeprüft)</span></li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="MA05" data-ring="1" data-such="ma05 durchschuss fliesstext hat einen zeilenabstand von 115 bis 170 % des schriftgrads; je länger die zeile, desto mehr. ">
+  <h3><a class="id" href="#MA05">MA05</a> <span class="titel">Durchschuss</span></h3>
+  <p class="text">Fliesstext hat einen Zeilenabstand von 115 bis 170 % des Schriftgrads; je länger die Zeile, desto mehr.</p>
+  
+  <p class="messung"><span class="messung-titel">Satzbild misst</span> Absätze ab 40 Zeichen und zwei Zeilen: <code>line-height</code> geteilt durch den Schriftgrad. Titel sind ausgenommen.</p>
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>1 · Tor</dd></div>
+    <div><dt>Stufe</dt><dd>Warnung</dd></div>
+    <div><dt>Korrektur</dt><dd>nur melden</dd></div>
+    <div><dt>Prüfer</dt><dd>Satzbild, im Browser</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-BRINGHURST" title="Robert Bringhurst: The Elements of Typographic Style">BRINGHURST</a> 2.2.1 <span class="art">(zitiert, nicht nachgeprüft)</span></li><li><a href="#q-WF" title="Hans Peter Willberg, Friedrich Forssman: Lesetypografie">WF</a> Zeilenabstand <span class="art">(zitiert, nicht nachgeprüft)</span></li></ul></dd></div>
+  </dl>
+</article>
+<article class="regel" id="MA06" data-ring="3" data-such="ma06 das magische viereck schrift, zeilenlänge, zeilenabstand und umraum gemeinsam abstimmen: ändert sich eine ecke, werden die anderen nachgezogen. lesekomfort ist die summe, nicht ein einzelwert. ">
+  <h3><a class="id" href="#MA06">MA06</a> <span class="titel">Das magische Viereck</span></h3>
+  <p class="text">Schrift, Zeilenlänge, Zeilenabstand und Umraum gemeinsam abstimmen: Ändert sich eine Ecke, werden die anderen nachgezogen. Lesekomfort ist die Summe, nicht ein Einzelwert.</p>
+  
+  
+  <dl class="daten">
+    <div><dt>Ring</dt><dd>3 · Urteil</dd></div>
+    <div><dt>Stufe</dt><dd>–</dd></div>
+    <div><dt>Korrektur</dt><dd>–</dd></div>
+    <div><dt>Prüfer</dt><dd>nicht prüfbar</dd></div>
+    <div><dt>Sprachen</dt><dd>alle</dd></div>
+    <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-WF" title="Hans Peter Willberg, Friedrich Forssman: Lesetypografie">WF</a> Das magische Viereck <span class="art">(zitiert, nicht nachgeprüft)</span></li></ul></dd></div>
+  </dl>
+</article>
+  
+</section>
     <section class="anhang"><h2>Umbruchschutz-Kombinationen (UB)</h2><p>Diese Konstruktionen dürfen nicht über ein Zeilenende getrennt werden; der Prüfer setzt dort geschützte Abstände.</p><ul><li>Zahl + Einheit / Währung / ‹Uhr› / ‹Prozent› (ZE01, ZE02, ZE06)</li><li>Tag + Monat (ZA07)</li><li>Initiale + Nachname (SZ09; per Profil abwählbar)</li><li>Nr., S., §, Abb., Tab. + Zahl (AB03, ZA09)</li><li>Anrede/Titel + Name (AB03; per Profil abwählbar)</li><li>Gedankenstrich an das vorangehende Wort (ST01, ST11)</li><li>Abkürzungsteile (AB02)</li><li>Einzelbuchstabe oder Ziffer am Satzanfang und ‹à›: Stil, kein Muss; nur bei Flattersatz in schmalen Spalten</li><li>Auslassungspunkte bei Wortauslassung an das vorherige Wort (AU03)</li></ul></section><section class="anhang"><h2>Bewusste Ausnahmen (Fehlalarme vermeiden)</h2><p>3D, 4K, 5G, A4, B2B, 24/7, MP3, H2O, Windows 11, iPhone 16, Versionsnummern v1.2.3, Chemie (CO2 gehört ohnehin CO₂), Software-Einheiten im Code. Adressen, Pfade, Handles, Code und Auszeichnung schützt die Liste ‹schutz›.</p></section><section class="anhang"><h2>Normen und Sprachen</h2><p>Wo DIN 5008 (Geschäftskorrespondenz) und Buchtypografie auseinandergehen, sind beide Varianten genannt. DIN 5008 kennt nur ein Leerzeichen; der Satz unterscheidet schmale und geschützte Abstände. Satzparameter je Sprache stehen unter ‹sprachen›, CLDR als Grunddaten, Abweichungen mit Grund. Details: references/sprachen.md.</p></section>
     <section class="quellen" id="quellen">
       <h2>Quellen</h2>
-      <ul><li id="q-SW"><span class="q-kuerzel">SW</span> <a href="https://kr-geschaefte.zug.ch/dokumente/11187/3468-2-17179_Beilage2-Schreibweisungen-Bund.pdf">Schweizerische Bundeskanzlei: Schreibweisungen</a><span class="q-zusatz">2. Aufl. 2013, korr. 2015</span></li><li id="q-DIN5008"><span class="q-kuerzel">DIN5008</span> <a href="https://www.uni-passau.de/fileadmin/dokumente/beschaeftigte/kommunikation_marketing/webredaktion/DIN_5008.pdf">DIN 5008:2020-03 Schreib- und Gestaltungsregeln für die Text- und Informationsverarbeitung</a><span class="q-zusatz">2020-03, Berichtigung 1:2020-07</span><span class="q-zusatz">Normtext kostenpflichtig, nur über Sekundärquellen gelesen.</span></li><li id="q-DIN1338"><span class="q-kuerzel">DIN1338</span> DIN 1338 Formelschreibweise und Formelsatz<span class="q-zusatz">Im Katalog genannt, nicht gelesen.</span></li><li id="q-DUDEN"><span class="q-kuerzel">DUDEN</span> <a href="https://www.duden.de/sprachwissen/rechtschreibregeln">Duden, Sprachwissen und Rechtschreibregeln</a></li><li id="q-DT"><span class="q-kuerzel">DT</span> Forssman, de Jong: Detailtypografie<span class="q-zusatz">Ausgabe unklar (Text nennt QuarkXPress 4, InDesign 2.0)</span></li><li id="q-BRINGHURST"><span class="q-kuerzel">BRINGHURST</span> Robert Bringhurst: The Elements of Typographic Style<span class="q-zusatz">Version 3.0</span></li><li id="q-UAX14"><span class="q-kuerzel">UAX14</span> <a href="https://www.unicode.org/reports/tr14/">Unicode Standard Annex #14: Unicode Line Breaking Algorithm</a><span class="q-zusatz">Rev. 57, Unicode 18.0.0</span></li><li id="q-SELNOLIG"><span class="q-kuerzel">SELNOLIG</span> <a href="https://ctan.org/pkg/selnolig">selnolig (LuaLaTeX)</a><span class="q-zusatz">Dokumentation 2015/10/26</span></li><li id="q-SI"><span class="q-kuerzel">SI</span> BIPM: Le Système international d’unités (SI-Broschüre)<span class="q-zusatz">Im Katalog genannt, nicht gelesen.</span></li><li id="q-IN"><span class="q-kuerzel">IN</span> Imprimerie nationale: Lexique des règles typographiques en usage à l’Imprimerie nationale<span class="q-zusatz">In sprachen.md genannt, nicht im Wortlaut gelesen.</span></li><li id="q-CLDR"><span class="q-kuerzel">CLDR</span> <a href="https://cldr.unicode.org/">Unicode CLDR</a><span class="q-zusatz">49.0.0 (npm cldr-misc-full, cldr-numbers-full)</span></li></ul>
+      <ul><li id="q-SW"><span class="q-kuerzel">SW</span> <a href="https://kr-geschaefte.zug.ch/dokumente/11187/3468-2-17179_Beilage2-Schreibweisungen-Bund.pdf">Schweizerische Bundeskanzlei: Schreibweisungen</a><span class="q-zusatz">2. Aufl. 2013, korr. 2015</span></li><li id="q-DIN5008"><span class="q-kuerzel">DIN5008</span> <a href="https://www.uni-passau.de/fileadmin/dokumente/beschaeftigte/kommunikation_marketing/webredaktion/DIN_5008.pdf">DIN 5008:2020-03 Schreib- und Gestaltungsregeln für die Text- und Informationsverarbeitung</a><span class="q-zusatz">2020-03, Berichtigung 1:2020-07</span><span class="q-zusatz">Normtext kostenpflichtig, nur über Sekundärquellen gelesen.</span></li><li id="q-DIN1338"><span class="q-kuerzel">DIN1338</span> DIN 1338 Formelschreibweise und Formelsatz<span class="q-zusatz">Im Katalog genannt, nicht gelesen.</span></li><li id="q-DUDEN"><span class="q-kuerzel">DUDEN</span> <a href="https://www.duden.de/sprachwissen/rechtschreibregeln">Duden, Sprachwissen und Rechtschreibregeln</a></li><li id="q-DT"><span class="q-kuerzel">DT</span> Forssman, de Jong: Detailtypografie<span class="q-zusatz">Ausgabe unklar (Text nennt QuarkXPress 4, InDesign 2.0)</span></li><li id="q-BRINGHURST"><span class="q-kuerzel">BRINGHURST</span> Robert Bringhurst: The Elements of Typographic Style<span class="q-zusatz">Version 3.0</span></li><li id="q-UAX14"><span class="q-kuerzel">UAX14</span> <a href="https://www.unicode.org/reports/tr14/">Unicode Standard Annex #14: Unicode Line Breaking Algorithm</a><span class="q-zusatz">Rev. 57, Unicode 18.0.0</span></li><li id="q-SELNOLIG"><span class="q-kuerzel">SELNOLIG</span> <a href="https://ctan.org/pkg/selnolig">selnolig (LuaLaTeX)</a><span class="q-zusatz">Dokumentation 2015/10/26</span></li><li id="q-SI"><span class="q-kuerzel">SI</span> BIPM: Le Système international d’unités (SI-Broschüre)<span class="q-zusatz">Im Katalog genannt, nicht gelesen.</span></li><li id="q-IN"><span class="q-kuerzel">IN</span> Imprimerie nationale: Lexique des règles typographiques en usage à l’Imprimerie nationale<span class="q-zusatz">In sprachen.md genannt, nicht im Wortlaut gelesen.</span></li><li id="q-CLDR"><span class="q-kuerzel">CLDR</span> <a href="https://cldr.unicode.org/">Unicode CLDR</a><span class="q-zusatz">49.0.0 (npm cldr-misc-full, cldr-numbers-full)</span></li><li id="q-WF"><span class="q-kuerzel">WF</span> Hans Peter Willberg, Friedrich Forssman: Lesetypografie<span class="q-zusatz">Das magische Viereck aus Schrift, Zeilenlänge, Zeilenabstand und Umraum. Nicht im Wortlaut gelesen.</span></li><li id="q-WCAG"><span class="q-kuerzel">WCAG</span> <a href="https://www.w3.org/TR/WCAG22/">W3C: Web Content Accessibility Guidelines (WCAG) 2.2</a></li></ul>
     </section>
   </main>
 </div>
 
 <footer class="fuss huelle">
-  <p>Erzeugt aus der Regeldatei 1.1.1 und mit /feinsatz 0.1.1 geprüft: Fliesstext und richtige Beispiele ohne Fund, jedes falsche Beispiel mit Fund.</p>
+  <p>Erzeugt aus der Regeldatei 1.2.0 und mit /feinsatz 0.2.0 geprüft: Fliesstext und richtige Beispiele ohne Fund, jedes falsche Beispiel mit Fund. Zeilenmass, Umbruch, Rand und Durchschuss misst das eigene Satzbild.</p>
   <p>Lexikon <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Code MIT. Schrift Inclusive Duldeck. <a href="https://saetzerei.com">sætzerei</a></p>
 </footer>
 

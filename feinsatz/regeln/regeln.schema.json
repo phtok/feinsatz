@@ -150,11 +150,20 @@
         "geprueft_von": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
         "beleg": {"type": "array", "items": {"$ref": "#/$defs/beleg"}},
         "beispiele": {"type": "array", "items": {"$ref": "#/$defs/beispiel"}},
-        "hinweis": {"type": "string"}
+        "hinweis": {"type": "string"},
+        "pruefer": {
+          "description": "Wo die Regel geprüft wird: kern (Text, Standard) oder satzbild (im Browser gemessen, browser/satzbild.mjs)",
+          "enum": ["kern", "satzbild"]
+        },
+        "messung": {"type": "string", "description": "Was das Satzbild misst; ersetzt im Lexikon das Beispiel"}
       },
       "if": {"properties": {"pruefbar": {"const": "nein"}}},
       "then": {"properties": {"geprueft_von": {"maxItems": 0}}},
-      "else": {"properties": {"geprueft_von": {"minItems": 1}, "beispiele": {"minItems": 1}}},
+      "else": {
+        "if": {"required": ["pruefer"], "properties": {"pruefer": {"const": "satzbild"}}},
+        "then": {"required": ["messung"], "properties": {"geprueft_von": {"minItems": 1}}},
+        "else": {"properties": {"geprueft_von": {"minItems": 1}, "beispiele": {"minItems": 1}}}
+      },
       "additionalProperties": false
     },
     "pruefung": {
