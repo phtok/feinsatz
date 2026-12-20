@@ -1,6 +1,6 @@
 {
   "$schema": "./regeln.schema.json",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "stand": "2026-12-20",
   "lizenz": {
     "lexikon": "CC-BY-4.0",
@@ -1228,7 +1228,7 @@
           "A",
           "H"
         ],
-        "bedingung": "H für U+200B, A für das Byte-Order-Mark"
+        "bedingung": "U+200B nur als Vorschlag"
       },
       "beleg": [],
       "beispiele": [
@@ -1417,7 +1417,7 @@
           "A",
           "H"
         ],
-        "bedingung": "H für Titel oder Anrede vor Namen"
+        "bedingung": "Titel oder Anrede vor Namen nur als Vorschlag"
       },
       "beleg": [],
       "beispiele": [
@@ -1558,7 +1558,7 @@
           "A",
           "H"
         ],
-        "bedingung": "H für mehrdeutige Einheiten (s, t, d, A, V …)"
+        "bedingung": "mehrdeutige Einheiten (s, t, d, A, V und weitere) nur als Vorschlag"
       },
       "beleg": [
         {
@@ -1606,7 +1606,7 @@
           "A",
           "H"
         ],
-        "bedingung": "H für mehrdeutige Einheiten (s, t, d, A, V …)"
+        "bedingung": "mehrdeutige Einheiten (s, t, d, A, V und weitere) nur als Vorschlag"
       },
       "beleg": [
         {
@@ -1824,7 +1824,7 @@
           "A",
           "H"
         ],
-        "bedingung": "H für die Schweizer Form (Fr. 10.–)"
+        "bedingung": "die Schweizer Form (Fr.\u202f10.–) nur als Vorschlag"
       },
       "beleg": [
         {
@@ -2153,10 +2153,10 @@
       ],
       "heute": {
         "auto": [
-          "H",
-          "M"
+          "M",
+          "H"
         ],
-        "bedingung": "M für die Mischung, H für den Tausender-Apostroph (de-CH)"
+        "bedingung": "den Tausender-Apostroph (de-CH) als Vorschlag"
       },
       "beleg": [
         {
@@ -2482,7 +2482,7 @@
           "A",
           "H"
         ],
-        "bedingung": "A mit Abständen (über ST01), H ohne Abstände"
+        "bedingung": "ohne Abstände nur als Vorschlag"
       },
       "beleg": [],
       "beispiele": [
@@ -2510,10 +2510,10 @@
       ],
       "heute": {
         "auto": [
-          "A",
-          "H"
+          "H",
+          "A"
         ],
-        "bedingung": "A bei Wochentagen (Mo–Fr), sonst H"
+        "bedingung": "bei Wochentagen (Mo–Fr) sicher"
       },
       "beleg": [
         {
@@ -2723,7 +2723,7 @@
           "A",
           "H"
         ],
-        "bedingung": "H für die Schweizer Form (Fr. 10.–)"
+        "bedingung": "die Schweizer Form (Fr.\u202f10.–) nur als Vorschlag"
       },
       "beleg": [],
       "beispiele": [
@@ -2817,7 +2817,7 @@
           "A",
           "H"
         ],
-        "bedingung": "H, wo die Richtung unklar ist, und für die gerade einfache Anführung"
+        "bedingung": "unklare Richtung und gerade einfache Anführung nur als Vorschlag"
       },
       "beleg": [
         {
@@ -2934,7 +2934,7 @@
           "H",
           "M"
         ],
-        "bedingung": "H für die Schweiz («…» statt „…“), M für die Richtung in de-DE und de-AT"
+        "bedingung": "die Richtung in de-DE und de-AT nur gemeldet"
       },
       "beleg": [
         {
@@ -3155,7 +3155,7 @@
           "A",
           "M"
         ],
-        "bedingung": "A für den Abstand vor …, M für die Auslassung direkt am Wort"
+        "bedingung": "die Auslassung direkt am Wort nur gemeldet"
       },
       "beleg": [],
       "beispiele": [

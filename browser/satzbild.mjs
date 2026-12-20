@@ -391,7 +391,8 @@ for (const rel of liste) {
         const tor = stufe !== 'H'
         if (tor) zahl++
         else hinweise++
-        console.log(`${check && tor ? '✗' : '·'} ${rel} [${achse.tag}]  ${f.regel} ${stufe} ${name}  ${f.wo}: ${f.probe}`)
+        // wie im Kern: ✗ Tor, · Hinweis (nur Bericht)
+        console.log(`${tor ? '✗' : '·'} ${rel} [${achse.tag}]  ${f.regel} ${stufe} ${name}  ${f.wo}: ${f.probe}`)
       }
     } catch (e) {
       console.error(`${rel} [${achse.tag}]: ${e.message.split('\n')[0]}`)
@@ -409,5 +410,5 @@ const ueber = [['MA02', 'Titel', 'Titeln', 'balance'], ['MA03', 'Absatz', 'Absä
   .filter(([id]) => uebersprungen[id])
   .map(([id, eins, mehr, wert]) => `${id} in ${uebersprungen[id]} ${uebersprungen[id] === 1 ? eins : mehr} (text-wrap: ${wert})`)
 if (ueber.length) console.log(`○ übersprungen, dort gleicht der Browser aus: ${ueber.join(', ')}`)
-console.log(zahl ? `\n${zahl} Fund${zahl === 1 ? '' : 'e'} im Satzbild (${n}${h})` : `✓ Satzbild: ${n} gemessen${h}`)
+console.log(zahl ? `\n${zahl} Fund${zahl === 1 ? '' : 'e'} im Tor, Satzbild (${n}${h})` : `✓ Satzbild: ${n} gemessen${h}`)
 process.exit(check && zahl ? 1 : 0)

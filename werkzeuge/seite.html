@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>/feinsatz · Lexikon der Mikrotypografie</title>
-<meta name="description" content="Jede Regel der Mikrotypografie mit Beispiel, Beleg und Prüfer: Abstände, Striche, Anführung, Abkürzungen, Zahl und Einheit, dazu Zeilenmass, Umbruch, Rand und Durchschuss. Typografie als Code.">
+<meta name="description" content="%%satz_meta%% Abstände, Striche, Anführung, Abkürzungen, Zahl und Einheit, dazu Zeilenmass, Umbruch, Rand und Durchschuss.">
 <link rel="canonical" href="%%adresse%%/">
 <link rel="icon" href="icon.png" type="image/png">
 <meta property="og:title" content="/feinsatz · Lexikon der Mikrotypografie">
-<meta property="og:description" content="%%zahl%% Regeln mit Beispiel, Beleg und Prüfer. Typografie als Code.">
+<meta property="og:description" content="%%satz_meta%%">
 <meta property="og:image" content="%%adresse%%/icon.png">
 <link rel="stylesheet" href="https://rsa.saetzerei.com/schrift/inclusive-duldeck.css">
 <style>
@@ -53,6 +53,7 @@ h1 { font-size: clamp(2.6rem, 8vw, 4.2rem); line-height: 1; font-weight: 640; le
 .unterzeile { font-size: clamp(1.25rem, 3.6vw, 1.6rem); font-style: italic; font-weight: 380; margin: .4rem 0 1.5rem; color: var(--petrol); }
 .lead { font-size: 1.2rem; line-height: 1.45; margin: 0 0 1.75rem; }
 .fakten { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .25rem 1.5rem; margin: 0 0 2rem; padding: 1rem 0; border-block: 1px solid var(--linie); }
+.fakten .breit { grid-column: 1 / -1; }
 .fakten div { display: flex; flex-direction: column; padding: .35rem 0; }
 .fakten dt { font-size: .8rem; color: var(--grau); letter-spacing: .03em; }
 .fakten dd { margin: 0; text-wrap: balance; font-variant-numeric: lining-nums tabular-nums; }
@@ -69,6 +70,16 @@ h1 { font-size: clamp(2.6rem, 8vw, 4.2rem); line-height: 1; font-weight: 640; le
 .leiste input { flex: 1; min-width: 0; font: inherit; font-size: 1rem; color: inherit; background: var(--flaeche); border: 1px solid var(--linie); border-radius: .5rem; padding: .5rem .75rem; }
 .leiste input:focus { outline: 2px solid var(--petrol); outline-offset: 1px; }
 .leiste output { font-size: .85rem; color: var(--grau); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.leiste .feld { position: relative; flex: 1; min-width: 0; display: flex; }
+.leiste .feld input { padding-right: 2.2rem; }
+.leiste .taste { position: absolute; right: .55rem; top: 50%; transform: translateY(-50%); font: .75rem var(--mono); color: var(--grau); border: 1px solid var(--linie); border-radius: .3rem; padding: 0 .35rem; pointer-events: none; }
+.leiste input:focus + .taste, .leiste input:not(:placeholder-shown) + .taste { display: none; }
+.beste .zeichen-info { color: var(--tinte); font-weight: 600; }
+.beste[hidden] { display: none !important; }
+.beste { list-style: none; margin: 0 auto; padding-bottom: .6rem; display: flex; gap: .3rem 1.1rem; font-size: .85rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.beste a { color: var(--tinte); text-decoration: none; }
+.beste a:hover, .beste a:focus-visible { text-decoration: underline; }
+.beste .id { font-family: var(--mono); color: var(--petrol); margin-right: .3em; }
 .inhalt { margin: 2rem 0 1rem; }
 .inhalt h2 { font-size: .85rem; font-weight: 600; letter-spacing: .04em; color: var(--grau); margin: 0 0 .5rem; }
 .inhalt ol { margin: 0; padding: 0; list-style: none; columns: 2 14rem; column-gap: 1.5rem; }
@@ -108,7 +119,8 @@ p.leer { margin: .4rem 0; }
 .daten div { min-width: 0; }
 .daten dt { font-size: .75rem; color: var(--grau); letter-spacing: .03em; }
 .daten dd { margin: 0; }
-.daten .beleg { grid-column: 1 / -1; }
+.daten .heute { display: block; color: var(--grau); max-width: 28em; }
+.daten .beleg, .daten .breit { grid-column: 1 / -1; }
 .belege { margin: 0; padding: 0; list-style: none; max-width: 30em; }
 .belege .art { color: var(--grau); }
 .messung { background: var(--flaeche); border-radius: .5rem; padding: .55rem .8rem; margin: .75rem 0; }
@@ -145,9 +157,10 @@ p.leer { margin: .4rem 0; }
   <p class="marke"><img src="icon.png" alt="" width="44" height="44"><span>sætzerei</span></p>
   <h1>/feinsatz</h1>
   <p class="unterzeile">Typografie als Code</p>
-  <p class="lead">Lexikon der Mikrotypografie und der messbaren Makrotypografie: jede Regel mit Beispiel, Beleg und Prüfer. Dieselbe Regeldatei prüft und repariert Texte, ohne Sprachmodell.</p>
+  <p class="lead">%%satz%% Dieselbe Regeldatei prüft und repariert Texte, ohne Sprachmodell.</p>
   <dl class="fakten">
-    <div><dt>Regeln</dt><dd>%%zahl%%, davon %%pruefbar%% prüfbar, %%belegt%% belegt</dd></div>
+    <div class="breit"><dt>Prüfung</dt><dd>%%pruefung%%</dd></div>
+    <div class="breit"><dt>Belege</dt><dd>%%belege%%</dd></div>
     <div><dt>Regeldatei</dt><dd><a href="regeln.json">%%version%%</a>, Stand %%stand%%</dd></div>
     <div><dt>Prüfer</dt><dd>/feinsatz %%feinsatz%%</dd></div>
     <div><dt>Lizenz</dt><dd>Lexikon CC&nbsp;BY&nbsp;4.0, Code MIT</dd></div>
@@ -167,9 +180,13 @@ feinsatz check</code></li>
 <div class="leiste" role="search">
   <div class="huelle">
     <label for="suche">Regeln durchsuchen</label>
-    <input id="suche" type="search" placeholder="Suchen: Regel, ID, Stichwort" autocomplete="off" spellcheck="false">
+    <span class="feld">
+      <input id="suche" type="search" placeholder="Suchen: ID, Stichwort, Beispiel, Zeichen" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
+      <kbd class="taste" title="Taste / springt ins Suchfeld">/</kbd>
+    </span>
     <output id="treffer" for="suche" aria-live="polite">%%zahl%% Regeln</output>
   </div>
+  <ol class="beste huelle" id="beste" aria-label="Beste Treffer" hidden></ol>
 </div>
 
 <div class="huelle mit-rand">
@@ -202,22 +219,68 @@ feinsatz check</code></li>
 <script>
 (() => {
   const feld = document.getElementById("suche"), aus = document.getElementById("treffer");
+  const beste = document.getElementById("beste");
   const regeln = [...document.querySelectorAll(".regel")], familien = [...document.querySelectorAll(".familie")];
   const alle = regeln.length;
+  const NAMEN = %%namen%%;
+  const SYNONYME = %%synonyme%%;
+  const hex = c => c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0");
+  // Suchwörter: die Eingabe, ihre Synonyme, ein Zeichen zu ‹U+202F› oder zu seinem Namen
+  const woerter = (q) => {
+    const w = new Set([q]);
+    const u = q.match(/^u\+?([0-9a-f]{4,5})$/);
+    if (u) w.add(String.fromCodePoint(parseInt(u[1], 16)));
+    if (q.length > 3) {
+      for (const [k, n] of Object.entries(NAMEN)) if (n.toLowerCase() === q) w.add(String.fromCodePoint(parseInt(k, 16)));
+    }
+    for (const g of SYNONYME) if (g.includes(q)) g.forEach(x => w.add(x));
+    return [...w];
+  };
   const zeigen = () => {
-    const q = feld.value.trim().toLowerCase();
-    let n = 0;
+    const roh = feld.value;
+    const q = (roh.trim() || roh).toLowerCase();
+    const w = q ? woerter(q) : [];
+    const treffer = [];
     for (const r of regeln) {
-      const ja = !q || r.id.toLowerCase().startsWith(q) || r.dataset.such.includes(q);
-      r.classList.toggle("verborgen", !ja);
-      if (ja) n++;
+      const id = r.id.toLowerCase();
+      const rang = !q ? 3 : id.startsWith(q) ? 0 : w.some(x => r.dataset.titel.includes(x)) ? 1
+        : w.some(x => r.dataset.such.includes(x)) ? 2 : -1;
+      r.classList.toggle("verborgen", rang < 0);
+      if (rang >= 0) treffer.push([rang, r]);
     }
     for (const f of familien) f.classList.toggle("verborgen", !f.querySelector(".regel:not(.verborgen)"));
+    const n = treffer.length;
+    // ein eingefügtes Zeichen (oder U+…) mit Codepunkt und Namen
+    const z = roh.trim() || roh;
+    const code = [...z].length === 1 && !/[\p{L}\p{N}]/u.test(z) ? hex(z)
+      : (q.match(/^u\+?([0-9a-f]{4,5})$/) || [])[1]?.toUpperCase();
+    const info = code ? `U+${code} ${NAMEN[code] || ""}`.trim() : "";
     aus.textContent = q ? `${n} von ${alle}` : `${alle} Regeln`;
+    beste.replaceChildren();
+    beste.hidden = !q || (!n && !info);
+    if (info) {
+      const li = document.createElement("li");
+      li.className = "zeichen-info";
+      li.textContent = info;
+      beste.append(li);
+    }
+    for (const [, r] of treffer.sort((a, b) => a[0] - b[0]).slice(0, 5)) {
+      const li = document.createElement("li"), a = document.createElement("a");
+      a.href = "#" + r.id;
+      const id = document.createElement("span");
+      id.className = "id";
+      id.textContent = r.id;
+      a.append(id, r.querySelector(".titel").textContent);
+      li.append(a);
+      beste.append(li);
+    }
   };
   feld.addEventListener("input", zeigen);
   document.addEventListener("keydown", (ev) => {
-    if (ev.key === "/" && document.activeElement !== feld) { ev.preventDefault(); feld.focus(); }
+    if (ev.key === "/" && document.activeElement !== feld && !ev.target.closest("input, textarea, [contenteditable]")) {
+      ev.preventDefault();
+      feld.focus();
+    }
   });
 })();
 </script>

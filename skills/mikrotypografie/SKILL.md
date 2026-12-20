@@ -22,7 +22,7 @@ Findet die Shell es nicht: `python3 "${CLAUDE_PLUGIN_ROOT}/bin/feinsatz"`.
 
 ```sh
 feinsatz check [pfad …]            # Tor: Exit 1 bei Fund
-feinsatz check --hinweise --json   # auch Heuristik, maschinenlesbar
+feinsatz check --alle --json       # auch Hinweise (H) und Meldungen (M), mit Ort und Ersatz
 feinsatz fix [pfad …]              # sichere Korrekturen (Stufe A) schreiben
 feinsatz fix --heuristisch …       # auch H, nur auf ausdrücklichen Auftrag
 printf '%s' "z.B. 10kg" | feinsatz fix -          # Text über stdin
