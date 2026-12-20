@@ -2,7 +2,7 @@
 
 <!-- Erzeugt aus feinsatz/regeln/regeln.json mit `feinsatz lexikon`. Nicht von Hand ändern. -->
 
-Regeldatei 1.3.0, Stand 2026-12-19. Lexikon CC-BY-4.0, Prüfer MIT.
+Regeldatei 1.4.0, Stand 2026-12-20. Lexikon CC-BY-4.0, Prüfer MIT.
 
 Legende
 - **Stufe**: `F` Fehler · `W` Warnung · `H` Hinweis

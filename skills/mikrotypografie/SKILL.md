@@ -32,7 +32,8 @@ feinsatz init [--claude]           # feinsatz.json, CI, Plugin fürs Repo
 ```
 
 Sprachen: `de`, `de-CH`, `de-AT`, `en`, `en-GB`, `fr`, `fr-CH` (`--sprache`,
-sonst `feinsatz.json`, in HTML `<html lang>`). Formate: Markdown, HTML,
+sonst `feinsatz.json`, in HTML `<html lang>`; je Element `lang`, unbekannte
+Region wie die Hauptsprache, unbekannte Sprache nur sprachneutral). Formate: Markdown, HTML,
 LaTeX, Text (`--format`). Code, Adressen, Pfade und Versionsnummern bleiben
 frei; `feinsatz: aus` auf einer Zeile oder `data-feinsatz="aus"` im HTML
 nimmt Stellen aus. Ein **Profil** hält die Entscheide eines Hauses fest

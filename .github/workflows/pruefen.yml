@@ -16,6 +16,7 @@ jobs:
       - run: python3 tests/test_regeln.py
       - run: python3 tests/test_check.py
       - run: python3 tests/test_tor.py
+      - run: python3 tests/test_schaden.py
       - run: python3 tests/test_plugin.py
       - run: python3 -m feinsatz lexikon --pruefen
       - run: python3 werkzeuge/seite.py --pruefen
