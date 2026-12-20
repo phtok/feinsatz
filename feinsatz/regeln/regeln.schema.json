@@ -151,6 +151,20 @@
         "beleg": {"type": "array", "items": {"$ref": "#/$defs/beleg"}},
         "beispiele": {"type": "array", "items": {"$ref": "#/$defs/beispiel"}},
         "hinweis": {"type": "string"},
+        "heute": {
+          "description": "Was der Prüfer heute automatisch tut, wo es von ‹reparierbar› (empfohlen) abweicht; bei mehreren Stufen mit Bedingung",
+          "type": "object",
+          "required": ["auto"],
+          "properties": {
+            "auto": {"type": "array", "items": {"enum": ["A", "H", "M"]}, "minItems": 1, "uniqueItems": true},
+            "bedingung": {"type": "string"}
+          },
+          "additionalProperties": false
+        },
+        "nur_mit": {
+          "description": "Abwählbar nur gemeinsam mit diesen Regeln: ihre Prüfung trägt diese Regel mit",
+          "type": "array", "items": {"$ref": "#/$defs/id"}, "minItems": 1, "uniqueItems": true
+        },
         "pruefer": {
           "description": "Wo die Regel geprüft wird: kern (Text, Standard) oder satzbild (im Browser gemessen, browser/satzbild.mjs)",
           "enum": ["kern", "satzbild"]
@@ -197,7 +211,11 @@
         "gegenstueck": {"type": "string"},
         "anschluss": {"type": "string"},
         "ausnahmen": {"type": "string"},
-        "mindestlaenge": {"type": "integer"}
+        "mindestlaenge": {"type": "integer"},
+        "regel_je_meldung": {
+          "description": "Regel-ID je Meldung, wo eine Prüfung zwei Regeln trägt (ZE01: fehlender Abstand, ZE02: vorhandener Abstand ungeschützt). Jede ID ist allein abwählbar",
+          "type": "object", "additionalProperties": {"$ref": "#/$defs/id"}
+        }
       },
       "anyOf": [{"required": ["muster"]}, {"required": ["verfahren", "je"]}],
       "additionalProperties": false

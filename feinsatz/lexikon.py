@@ -60,7 +60,18 @@ def pruefer(r):
     s = "✓" if eigen else "über " + ", ".join(fremd)
     if eigen and fremd:
         s += " (+ " + ", ".join(fremd) + ")"
-    return s + (" teilweise" if r["pruefbar"] == "teilweise" else "")
+    s += " teilweise" if r["pruefbar"] == "teilweise" else ""
+    if r.get("nur_mit"):
+        s += "; abwählbar nur mit " + ", ".join(r["nur_mit"])
+    return s
+
+
+def heute(r):
+    """Was der Prüfer heute automatisch tut, wo es von der Empfehlung abweicht."""
+    h = r.get("heute")
+    if not h or h["auto"] == [r["reparierbar"]]:
+        return "wie empfohlen" if r["geprueft_von"] and r.get("pruefer") != "satzbild" else "–"
+    return "/".join(h["auto"]) + (f": {zelle(h['bedingung'])}" if h.get("bedingung") else "")
 
 
 def erzeugen(d):
@@ -73,7 +84,8 @@ def erzeugen(d):
         "",
         "Legende",
         "- **Stufe**: `F` Fehler · `W` Warnung · `H` Hinweis",
-        "- **Auto**: `A` sicher automatisch korrigierbar · `H` heuristisch · `M` nur melden",
+        "- **Empfohlen**: was die Regel erlaubt: `A` sicher automatisch korrigierbar · `H` heuristisch · `M` nur melden",
+        "- **Heute**: was der Prüfer heute automatisch tut, wo es von der Empfehlung abweicht",
         "- **Ring**: 1 Tor · 2 Schriftprüfung · 3 Urteil",
         "- **Prüfer**: ✓ eigene Prüfung im Kern (`feinsatz/kern.py`), sonst über welche;"
         " Satzbild: im Browser gemessen (`browser/satzbild.mjs`)",
@@ -87,14 +99,14 @@ def erzeugen(d):
         z += ["", f"## {fam['titel']} ({fam['id']})", ""]
         if fam.get("text"):
             z += [fam["text"], ""]
-        z += ["| ID | Regel | Falsch → Richtig | Stufe | Auto | Ring | Prüfer | Beleg |",
-              "|---|---|---|---|---|---|---|---|"]
+        z += ["| ID | Regel | Falsch → Richtig | Stufe | Empfohlen | Heute | Ring | Prüfer | Beleg |",
+              "|---|---|---|---|---|---|---|---|---|"]
         for r in regels_sortiert(regeln):
             text = zelle(r["regel"]) + (f" *{zelle(r['hinweis'])}*" if r.get("hinweis") else "")
             if r.get("messung"):
                 text += f" Satzbild misst: {zelle(r['messung'])}"
             z.append(f"| {r['id']} | {text} | {beispiele(r)} | {r['schwere'] or '–'} | {r['reparierbar'] or '–'} "
-                     f"| {r['ring']} | {pruefer(r)} | {belege(r, d['quellen'])} |")
+                     f"| {heute(r)} | {r['ring']} | {pruefer(r)} | {belege(r, d['quellen'])} |")
         if fam["id"] == "AB":
             z += ["", "Liste mehrteiliger Abkürzungen (im Prüfer): " + ", ".join(d["listen"]["abkuerzungen"]) + "."]
         if fam["id"] == "ZE":

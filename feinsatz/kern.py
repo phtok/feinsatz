@@ -65,8 +65,12 @@ class Finding:
     line: int
     message: str
     found: str
-    suggestion: Optional[str]
+    suggestion: Optional[str]          # Anzeige: Stellvertreter für unsichtbare Zeichen
     fixed: bool = False
+    ersatz: Optional[str] = None       # derselbe Vorschlag in echten Zeichen
+    anfang: int = 0                    # Zeichenposition der Fundstelle im Text
+    ende: int = 0
+    spalte: int = 1
 
 
 Repl = Union[str, Callable[[re.Match], object], None]
@@ -83,6 +87,13 @@ class Rule:
     langs: Optional[set] = None      # None = alle
     formats: Optional[set] = None    # None = alle Eingabeformate
     flags: dict = field(default_factory=dict)
+    ids: frozenset = frozenset()     # alle Regel-IDs, die diese Prüfung melden kann
+
+
+def regel_ids(pr: dict) -> set:
+    """Die Regel-IDs einer Prüfung: ihre eigene und die je Meldung (ZE01 meldet
+    den fehlenden Abstand, ZE02 den vorhandenen, der geschützt werden muss)."""
+    return {pr["regel"], *pr.get("regel_je_meldung", {}).values()}
 
 
 # ---------------------------------------------------------------- Sprachen
@@ -218,6 +229,7 @@ class Masker:
 # bekommt die Prüfung (Meldungen, Parameter) und das Zeichen für ‹schmal›.
 def _v_abkuerzung(pr, NS):
     mel = pr["meldungen"]
+    je = pr.get("regel_je_meldung", {})
 
     def f(m):
         gaps = m.groups()
@@ -230,8 +242,8 @@ def _v_abkuerzung(pr, NS):
         if new == out:
             return None
         if any(g == "" for g in gaps):
-            return (new, "F", mel["fehlt"], "A")
-        return (new, "W", mel["schmal"], "A")
+            return (new, "F", mel["fehlt"], "A", je.get("fehlt"))
+        return (new, "W", mel["schmal"], "A", je.get("schmal"))
     return f
 
 
@@ -252,6 +264,7 @@ def _v_einheit(pr, NS):
     risky = pr["auto"] == "H"
     ok = set(REGELN["listen"]["ohne_abstand_ok"])
     mel = pr["meldungen"]
+    je = pr.get("regel_je_meldung", {})
 
     def f(m):
         n, gap, u = m.group(1), m.group(2), m.group(3)
@@ -261,8 +274,8 @@ def _v_einheit(pr, NS):
             return None
         new = n + NS + u
         if gap == "":
-            return (new, "F", mel["fehlt"].format(u=u), "H" if risky else "A")
-        return (new, "W", mel["schuetzen"].format(u=u), "H" if risky else "A")
+            return (new, "F", mel["fehlt"].format(u=u), "H" if risky else "A", je.get("fehlt"))
+        return (new, "W", mel["schuetzen"].format(u=u), "H" if risky else "A", je.get("schuetzen"))
     return f
 
 
@@ -362,7 +375,7 @@ def make_rules(lang: str, narrow: str, quotes: str) -> list[Rule]:
             for ab in sorted(REGELN["listen"][pr["je"]], key=len, reverse=True):   # längste zuerst (u. a. m. vor u. a.)
                 rx = _abkuerzung_muster(ab)
                 R.append(Rule(pr["regel"], pr["schwere"], pr["auto"], pr["meldung"], re.compile(rx),
-                              _v_abkuerzung(pr, NS), None, formats))
+                              _v_abkuerzung(pr, NS), None, formats, ids=frozenset(regel_ids(pr))))
             continue
         pattern = re.compile(aufloesen(pr["muster"], ctx), _flags(pr.get("flags")))
         flags = {}
@@ -387,7 +400,8 @@ def make_rules(lang: str, narrow: str, quotes: str) -> list[Rule]:
             repl = aufloesen(pr["ersatz"], ctx)
         else:
             repl = None
-        R.append(Rule(pr["regel"], pr["schwere"], pr["auto"], pr["meldung"], pattern, repl, None, formats, flags))
+        R.append(Rule(pr["regel"], pr["schwere"], pr["auto"], pr["meldung"], pattern, repl, None, formats, flags,
+                      frozenset(regel_ids(pr))))
     return R
 
 
@@ -397,10 +411,13 @@ class Checker:
                  only=None, skip=None):
         self.lang, self.fmt = lang, fmt
         self.rules = make_rules(lang, narrow, quotes)
+        # Jede Regel-ID wirkt allein: eine Prüfung läuft, solange eine ihrer
+        # IDs gilt; Funde einer abgewählten ID fallen weg und ändern nichts.
+        self.only, self.skip = set(only or ()), set(skip or ())
         if only:
-            self.rules = [r for r in self.rules if r.id in only]
+            self.rules = [r for r in self.rules if r.ids & self.only]
         if skip:
-            self.rules = [r for r in self.rules if r.id not in skip]
+            self.rules = [r for r in self.rules if r.ids - self.skip]
         self.masker = Masker(fmt)
         self.fix_levels = set(fix_levels)
         self.findings: list[Finding] = []
@@ -430,12 +447,18 @@ class Checker:
             text = self._apply(text, rule)
         return text
 
-    def _record(self, rule, text, a, b, new, sev=None, msg=None, auto=None, nl=None):
+    def _record(self, rule, text, a, b, new, sev=None, msg=None, auto=None, nl=None, rid=None):
+        rid = rid or rule.id
+        if rid in self.skip or (self.only and rid not in self.only):
+            return False
         auto = auto or rule.auto
         fixed = auto in self.fix_levels and new is not None
-        self.findings.append(Finding(rule.id, sev or rule.severity, auto, self._line_of(text, a, nl),
+        zeile = self._line_of(text, a, nl)
+        anfang_zeile = nl[zeile - 2] + 1 if nl and zeile > 1 else 0
+        self.findings.append(Finding(rid, sev or rule.severity, auto, zeile,
                                      msg or rule.message, self._excerpt(text, a, b),
-                                     vis(new) if new is not None else None, fixed))
+                                     vis(new) if new is not None else None, fixed,
+                                     new, a, b, a - anfang_zeile + 1))
         return fixed
 
     def _spans_nl(self, text):
@@ -456,7 +479,7 @@ class Checker:
             a, b = m.start(), m.end()
             if Masker.overlaps(spans, a, max(b, a + 1)):
                 continue
-            sev = msg = auto = None
+            sev = msg = auto = rid = None
             if sp == "dash":
                 self._regel = rule
                 res = self._dash(m)
@@ -483,7 +506,8 @@ class Checker:
                 if res is None:
                     continue
                 if isinstance(res, tuple):
-                    new, sev, msg, auto = res
+                    new, sev, msg, auto, *rest = res
+                    rid = rest[0] if rest else None
                 else:
                     new = res
             else:
@@ -496,7 +520,7 @@ class Checker:
                 new_for_fix = None
             else:
                 new_for_fix = new
-            fixed = self._record(rule, text, a, b, new, sev, msg, auto, nl) and new_for_fix is not None
+            fixed = self._record(rule, text, a, b, new, sev, msg, auto, nl, rid) and new_for_fix is not None
             if fixed:
                 out.append(text[last:a])
                 out.append(new_for_fix)

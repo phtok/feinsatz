@@ -1,6 +1,6 @@
 """feinsatz – Typografie als Code.
 
-  feinsatz check [pfad …]      Tor: Ring 1 prüfen, Exit 1 bei Fund
+  feinsatz check [pfad …]      Tor: Ring 1 prüfen, Exit 1 bei Fund (--hinweise, --alle: mehr zeigen)
   feinsatz fix [pfad …]        sichere Korrekturen schreiben
   feinsatz init [--claude]     feinsatz.json und CI-Vorlage anlegen; --claude: Plugin fürs Repo
   feinsatz regel <ID>          eine Regel erklären
@@ -55,28 +55,38 @@ def _sprachhinweis(satz, datei=sys.stdout) -> None:
 
 
 # ------------------------------------------------------------------ check
+def fund_json(f, datei) -> dict:
+    """Ein Fund für Maschinen: Ort im Rohtext (Zeile und Spalte ab 1, Anfang
+    und Ende als Zeichenposition ab 0), wirksame Sprache, der Vorschlag in
+    echten Zeichen (‹ersatz›) und getrennt davon mit Stellvertretern
+    (‹anzeige›: ⸱ schmal geschützt, ⍽ geschützt)."""
+    return {"datei": datei, "zeile": f.line, "spalte": f.spalte, "anfang": f.anfang, "ende": f.ende,
+            "regel": f.rule, "sprache": f.sprache, "stufe": f.stufe, "auto": f.auto,
+            "schwere": f.severity, "meldung": f.message, "stelle": f.found,
+            "ersatz": f.ersatz, "anzeige": f.suggestion}
+
+
 def check(a) -> int:
     k = _konfig(a)
     satz = Satz(k.profil, a.sprache or k.sprache)
     github = os.environ.get("GITHUB_ACTIONS") == "true"
-    tor = bericht = dateien = 0
+    tor = bericht = meldung = dateien = verborgen = 0
     ausgabe = []
     for name, roh, fmt, _ in _texte(a, k):
         dateien += 1
-        for f in sorted(satz.pruefen(roh, fmt), key=lambda f: (f.line, f.rule)):
-            if f.stufe == "bericht" and not a.hinweise:
+        for f in sorted(satz.pruefen(roh, fmt), key=lambda f: (f.line, f.spalte, f.rule)):
+            if (f.stufe == "bericht" and not (a.hinweise or a.alle)) or (f.stufe == "meldung" and not a.alle):
+                verborgen += 1
                 continue
             tor += f.stufe == "tor"
             bericht += f.stufe == "bericht"
-            e = {"datei": name, "zeile": f.line, "regel": f.rule, "stufe": f.stufe,
-                 "schwere": f.severity, "meldung": f.message, "stelle": f.found,
-                 "vorschlag": f.suggestion}
-            ausgabe.append(e)
+            meldung += f.stufe == "meldung"
+            ausgabe.append(fund_json(f, name))
             if a.json:
                 continue
-            marke = _farbe("✗", ROT) if f.stufe == "tor" else _farbe("·", GRAU)
+            marke = {"tor": _farbe("✗", ROT), "bericht": _farbe("·", GRAU)}.get(f.stufe, _farbe("○", GRAU))
             vor = f" → {f.suggestion}" if f.suggestion is not None else ""
-            print(f"{marke} {name}:{f.line}  {f.rule}  {f.message}: {f.found}{vor}")
+            print(f"{marke} {name}:{f.line}:{f.spalte}  {f.rule}/{f.auto}  {f.message}: {f.found}{vor}")
             if github and f.stufe == "tor":
                 print(f"::error file={name},line={f.line},title=feinsatz {f.rule}::{f.message}: {f.found}{vor}")
     if a.json:
@@ -86,9 +96,13 @@ def check(a) -> int:
     _sprachhinweis(satz)
     if tor:
         print(_farbe(f"\n{tor} Fund{'e' if tor != 1 else ''} im Tor", ROT)
-              + f" ({dateien} Datei{'en' if dateien != 1 else ''}). Reparieren: feinsatz fix")
+              + f" ({dateien} Datei{'en' if dateien != 1 else ''}). Reparieren: feinsatz fix"
+              + (f"; {verborgen} weitere mit --alle" if verborgen else ""))
         return 1
     zusatz = f", {bericht} Hinweis{'e' if bericht != 1 else ''}" if bericht else ""
+    zusatz += f", {meldung} Meldung{'en' if meldung != 1 else ''}" if meldung else ""
+    if verborgen:
+        zusatz += f"; {verborgen} weitere mit --alle"
     print(_farbe("✓", GRUEN) + f" feinsatz: {dateien} Datei{'en' if dateien != 1 else ''} geprüft{zusatz}")
     return 0
 
@@ -209,7 +223,9 @@ def main(argv=None) -> int:
 
     p = sub.add_parser("check", help="Ring 1 prüfen (Tor)")
     gemeinsam(p)
-    p.add_argument("--hinweise", action="store_true", help="auch Hinweise (heuristisch) zeigen")
+    p.add_argument("--hinweise", action="store_true", help="auch Hinweise (heuristisch, Auto H) zeigen")
+    p.add_argument("--alle", action="store_true",
+                   help="alles zeigen: Tor (A), Hinweise (H) und Meldungen (M); keine Meldung hält das Tor auf")
     p.add_argument("--json", action="store_true")
     p.set_defaults(f=check)
 

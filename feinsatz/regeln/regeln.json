@@ -1223,6 +1223,13 @@
       "geprueft_von": [
         "LZ09"
       ],
+      "heute": {
+        "auto": [
+          "A",
+          "H"
+        ],
+        "bedingung": "H für U+200B, A für das Byte-Order-Mark"
+      },
       "beleg": [],
       "beispiele": [
         {
@@ -1358,7 +1365,7 @@
       "reparierbar": "A",
       "pruefbar": "ja",
       "geprueft_von": [
-        "AB01"
+        "AB02"
       ],
       "beleg": [
         {
@@ -1405,6 +1412,13 @@
       "geprueft_von": [
         "AB03"
       ],
+      "heute": {
+        "auto": [
+          "A",
+          "H"
+        ],
+        "bedingung": "H für Titel oder Anrede vor Namen"
+      },
       "beleg": [],
       "beispiele": [
         {
@@ -1479,7 +1493,10 @@
       "reparierbar": "A",
       "pruefbar": "ja",
       "geprueft_von": [
-        "AB01"
+        "AB02"
+      ],
+      "nur_mit": [
+        "AB02"
       ],
       "beleg": [],
       "beispiele": [
@@ -1536,6 +1553,13 @@
       "geprueft_von": [
         "ZE01"
       ],
+      "heute": {
+        "auto": [
+          "A",
+          "H"
+        ],
+        "bedingung": "H für mehrdeutige Einheiten (s, t, d, A, V …)"
+      },
       "beleg": [
         {
           "quelle": "SI",
@@ -1575,8 +1599,15 @@
       "reparierbar": "A",
       "pruefbar": "ja",
       "geprueft_von": [
-        "ZE01"
+        "ZE02"
       ],
+      "heute": {
+        "auto": [
+          "A",
+          "H"
+        ],
+        "bedingung": "H für mehrdeutige Einheiten (s, t, d, A, V …)"
+      },
       "beleg": [
         {
           "quelle": "UAX14",
@@ -1611,8 +1642,18 @@
       "reparierbar": "A",
       "pruefbar": "ja",
       "geprueft_von": [
-        "ZE01"
+        "ZE01",
+        "ZE02"
       ],
+      "nur_mit": [
+        "ZE01",
+        "ZE02"
+      ],
+      "heute": {
+        "auto": [
+          "A"
+        ]
+      },
       "beleg": [
         {
           "quelle": "SW",
@@ -1670,8 +1711,18 @@
       "pruefbar": "ja",
       "geprueft_von": [
         "ZE04",
-        "ZE01"
+        "ZE01",
+        "ZE02"
       ],
+      "nur_mit": [
+        "ZE01",
+        "ZE02"
+      ],
+      "heute": {
+        "auto": [
+          "A"
+        ]
+      },
       "beleg": [],
       "beispiele": [
         {
@@ -1726,8 +1777,18 @@
       "pruefbar": "ja",
       "geprueft_von": [
         "ZE06",
-        "ZE01"
+        "ZE01",
+        "ZE02"
       ],
+      "nur_mit": [
+        "ZE01",
+        "ZE02"
+      ],
+      "heute": {
+        "auto": [
+          "A"
+        ]
+      },
       "beleg": [],
       "beispiele": [
         {
@@ -1758,6 +1819,13 @@
       "geprueft_von": [
         "ZE07"
       ],
+      "heute": {
+        "auto": [
+          "A",
+          "H"
+        ],
+        "bedingung": "H für die Schweizer Form (Fr. 10.–)"
+      },
       "beleg": [
         {
           "quelle": "SW",
@@ -1798,8 +1866,18 @@
       "pruefbar": "ja",
       "geprueft_von": [
         "ZE08",
-        "ZE01"
+        "ZE01",
+        "ZE02"
       ],
+      "nur_mit": [
+        "ZE01",
+        "ZE02"
+      ],
+      "heute": {
+        "auto": [
+          "A"
+        ]
+      },
       "beleg": [
         {
           "quelle": "SW",
@@ -1970,6 +2048,11 @@
       "geprueft_von": [
         "ZE14"
       ],
+      "heute": {
+        "auto": [
+          "M"
+        ]
+      },
       "beleg": [],
       "beispiele": [
         {
@@ -1977,8 +2060,7 @@
           "falsch": "ein 27\" Bildschirm",
           "richtig": "ein 27″ Bildschirm"
         }
-      ],
-      "hinweis": "Der Prüfer meldet nur (Stufe M)."
+      ]
     },
     {
       "id": "ZA01",
@@ -2038,6 +2120,11 @@
       "geprueft_von": [
         "ZA02"
       ],
+      "heute": {
+        "auto": [
+          "H"
+        ]
+      },
       "beleg": [],
       "beispiele": [
         {
@@ -2064,6 +2151,13 @@
       "geprueft_von": [
         "ZA03"
       ],
+      "heute": {
+        "auto": [
+          "H",
+          "M"
+        ],
+        "bedingung": "M für die Mischung, H für den Tausender-Apostroph (de-CH)"
+      },
       "beleg": [
         {
           "quelle": "SW",
@@ -2099,6 +2193,11 @@
       "geprueft_von": [
         "ZA01"
       ],
+      "heute": {
+        "auto": [
+          "H"
+        ]
+      },
       "beleg": [],
       "beispiele": [
         {
@@ -2134,6 +2233,11 @@
       "geprueft_von": [
         "ZA05"
       ],
+      "heute": {
+        "auto": [
+          "H"
+        ]
+      },
       "beleg": [],
       "beispiele": [
         {
@@ -2373,6 +2477,13 @@
         "ST02",
         "ST01"
       ],
+      "heute": {
+        "auto": [
+          "A",
+          "H"
+        ],
+        "bedingung": "A mit Abständen (über ST01), H ohne Abstände"
+      },
       "beleg": [],
       "beispiele": [
         {
@@ -2397,6 +2508,13 @@
       "geprueft_von": [
         "ST03"
       ],
+      "heute": {
+        "auto": [
+          "A",
+          "H"
+        ],
+        "bedingung": "A bei Wochentagen (Mo–Fr), sonst H"
+      },
       "beleg": [
         {
           "quelle": "SW",
@@ -2497,6 +2615,14 @@
       "geprueft_von": [
         "ST01"
       ],
+      "nur_mit": [
+        "ST01"
+      ],
+      "heute": {
+        "auto": [
+          "A"
+        ]
+      },
       "beleg": [],
       "beispiele": [
         {
@@ -2589,6 +2715,16 @@
       "geprueft_von": [
         "ZE07"
       ],
+      "nur_mit": [
+        "ZE07"
+      ],
+      "heute": {
+        "auto": [
+          "A",
+          "H"
+        ],
+        "bedingung": "H für die Schweizer Form (Fr. 10.–)"
+      },
       "beleg": [],
       "beispiele": [
         {
@@ -2611,6 +2747,9 @@
       "reparierbar": "A",
       "pruefbar": "ja",
       "geprueft_von": [
+        "ST01"
+      ],
+      "nur_mit": [
         "ST01"
       ],
       "beleg": [
@@ -2673,6 +2812,13 @@
       "geprueft_von": [
         "AZ01"
       ],
+      "heute": {
+        "auto": [
+          "A",
+          "H"
+        ],
+        "bedingung": "H, wo die Richtung unklar ist, und für die gerade einfache Anführung"
+      },
       "beleg": [
         {
           "quelle": "CLDR",
@@ -2743,6 +2889,14 @@
       "geprueft_von": [
         "AZ01"
       ],
+      "nur_mit": [
+        "AZ01"
+      ],
+      "heute": {
+        "auto": [
+          "H"
+        ]
+      },
       "beleg": [
         {
           "quelle": "CLDR",
@@ -2775,6 +2929,13 @@
       "geprueft_von": [
         "AZ04"
       ],
+      "heute": {
+        "auto": [
+          "H",
+          "M"
+        ],
+        "bedingung": "H für die Schweiz («…» statt „…“), M für die Richtung in de-DE und de-AT"
+      },
       "beleg": [
         {
           "quelle": "SW",
@@ -2812,6 +2973,9 @@
       "reparierbar": "A",
       "pruefbar": "ja",
       "geprueft_von": [
+        "LZ04"
+      ],
+      "nur_mit": [
         "LZ04"
       ],
       "beleg": [],
@@ -2986,6 +3150,13 @@
       "geprueft_von": [
         "AU03"
       ],
+      "heute": {
+        "auto": [
+          "A",
+          "M"
+        ],
+        "bedingung": "A für den Abstand vor …, M für die Auslassung direkt am Wort"
+      },
       "beleg": [],
       "beispiele": [
         {
@@ -3008,6 +3179,9 @@
       "reparierbar": "A",
       "pruefbar": "ja",
       "geprueft_von": [
+        "LZ04"
+      ],
+      "nur_mit": [
         "LZ04"
       ],
       "beleg": [
@@ -3040,6 +3214,11 @@
       "geprueft_von": [
         "SZ01"
       ],
+      "heute": {
+        "auto": [
+          "M"
+        ]
+      },
       "beleg": [
         {
           "quelle": "DUDEN",
@@ -3068,8 +3247,7 @@
           "falsch": "Sie kommen und / oder gehen.",
           "richtig": "Sie kommen und/oder gehen."
         }
-      ],
-      "hinweis": "Der Prüfer meldet nur (Stufe M)."
+      ]
     },
     {
       "id": "SZ02",
@@ -3181,6 +3359,9 @@
       "geprueft_von": [
         "LZ04"
       ],
+      "nur_mit": [
+        "LZ04"
+      ],
       "beleg": [],
       "beispiele": [
         {
@@ -3245,6 +3426,11 @@
       "geprueft_von": [
         "SZ09"
       ],
+      "heute": {
+        "auto": [
+          "H"
+        ]
+      },
       "beleg": [
         {
           "quelle": "BRINGHURST",
@@ -3259,7 +3445,7 @@
           "richtig": "J.\u202fR.\u202fR. Tolkien"
         }
       ],
-      "hinweis": "Der Prüfer repariert heuristisch (Stufe H). Per Profil abwählbar, wo Namen nie gebunden werden."
+      "hinweis": "Per Profil abwählbar, wo Namen nie gebunden werden."
     },
     {
       "id": "SZ10",
@@ -3386,6 +3572,11 @@
       "geprueft_von": [
         "LW04"
       ],
+      "heute": {
+        "auto": [
+          "M"
+        ]
+      },
       "beleg": [],
       "beispiele": [
         {
@@ -3393,8 +3584,7 @@
           "falsch": "Titel S P E R R U N G hier",
           "richtig": "Titel SPERRUNG hier"
         }
-      ],
-      "hinweis": "Der Prüfer meldet nur (Stufe M)."
+      ]
     },
     {
       "id": "LI01",
@@ -4167,6 +4357,9 @@
         "fehlt": "Mehrteilige Abkürzung braucht Abstand zwischen den Teilen",
         "schmal": "Abstand in Abkürzung schmal und geschützt (nicht umbrechbar)"
       },
+      "regel_je_meldung": {
+        "schmal": "AB02"
+      },
       "nr": 17
     },
     {
@@ -4293,6 +4486,9 @@
         "fehlt": "Zahl und Einheit „{u}“ brauchen Abstand",
         "schuetzen": "Abstand vor „{u}“ schützen (schmal)"
       },
+      "regel_je_meldung": {
+        "schuetzen": "ZE02"
+      },
       "nr": 29
     },
     {
@@ -4308,6 +4504,9 @@
       "meldungen": {
         "fehlt": "Zahl und Einheit „{u}“ brauchen Abstand",
         "schuetzen": "Abstand vor „{u}“ schützen (schmal)"
+      },
+      "regel_je_meldung": {
+        "schuetzen": "ZE02"
       },
       "nr": 30
     },
