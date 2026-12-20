@@ -25,7 +25,9 @@ Regeln: `feinsatz regel <ID>`; alle im `LEXIKON.md` daneben.
    Stelle lesen und entscheiden:
    *trifft zu* (mit richtiger Fassung), *trifft nicht zu* (warum),
    *offen* (was der Mensch entscheiden muss, zum Beispiel Name oder Strecke,
-   ganzes Wort oder Wortteil).
+   ganzes Wort oder Wortteil). Trifft ein Fund im Tor nicht zu, ist das ein
+   Fehlalarm: vorschlagen `feinsatz ausnahme <datei>:<zeile> --grund "…"`
+   fürs Projekt und `feinsatz melden <datei>:<zeile>` für /feinsatz.
 5. Liegt eine Schrift bei oder ist eine im CSS eingebunden und lokal
    vorhanden: `feinsatz schrift <datei>` (braucht `pip install fonttools
    uharfbuzz`; fehlt es, sag das und überspring Ring 2). Besonders: fehlt

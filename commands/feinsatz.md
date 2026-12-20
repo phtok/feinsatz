@@ -32,6 +32,7 @@ Lies das erste Wort von `$ARGUMENTS`:
 | `reparieren`, `fix` | **Reparieren** |
 | `erklären`, `regel`, eine Regel-ID wie `AB01`, ein Stück Text | **Erklären** |
 | `einrichten`, `init` | **Einrichten** |
+| `melden`, `fehlalarm`, `ausnahme` | **Fehlalarm** |
 
 Alles nach dem ersten Wort sind Pfade, IDs oder Text. Ohne Pfad gilt das
 ganze Projekt nach `feinsatz.json`; gibt es keine, gelten Markdown und HTML
@@ -84,6 +85,20 @@ im Repo (ohne `.gitignore`, `node_modules`, `dist`, `build`, `vendor`).
    `.claude/settings.json` ein; wer das Repo öffnet, bekommt es angeboten.
 3. Danach einmal **Prüfen**. Mit `feinsatz.json` repariert der Hook des
    Plugins jede Datei, die Claude schreibt, still nach Ring 1.
+
+### Fehlalarm
+
+Ein Fund trifft nicht zu: Die Stelle ist richtig, die Regel greift zu weit.
+
+1. Fund bestimmen: `feinsatz melden <datei>:<zeile>` zeigt ihn; stehen
+   mehrere auf der Zeile, mit `:<spalte>` oder `--regel <ID>` wählen.
+2. Fürs Projekt: `feinsatz ausnahme <datei>:<zeile> --grund "…"` schreibt
+   einen Eintrag in `nie_melden` (Regel, Stelle, Grund). Nach dem Grund
+   fragen, wenn er nicht im Auftrag steht.
+3. Für alle: den Link aus `feinsatz melden` zeigen. Er sendet nichts; die
+   Stelle kommt nur mit `--stelle` hinein, und nur, wenn der Nutzer das will
+   (Kundentexte). Steht das Issue, kann `--meldung <link>` es an der
+   Ausnahme vermerken.
 
 ## Grenzen
 

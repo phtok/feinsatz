@@ -27,6 +27,8 @@ feinsatz fix [pfad …]              # sichere Korrekturen (Stufe A) schreiben
 feinsatz fix --heuristisch …       # auch H, nur auf ausdrücklichen Auftrag
 printf '%s' "z.B. 10kg" | feinsatz fix -          # Text über stdin
 feinsatz regel AB01                # eine Regel erklären
+feinsatz melden text.md:12         # Fehlalarm melden: Issue-Link, sendet nichts
+feinsatz ausnahme text.md:12 --grund "Produktname"   # Stelle ausnehmen (nie_melden)
 feinsatz schrift Schrift.otf       # Ring 2 (pip install fonttools uharfbuzz)
 feinsatz init [--claude]           # feinsatz.json, CI, Plugin fürs Repo
 ```
@@ -38,6 +40,12 @@ LaTeX, Text (`--format`). Code, Adressen, Pfade und Versionsnummern bleiben
 frei; `feinsatz: aus` auf einer Zeile oder `data-feinsatz="aus"` im HTML
 nimmt Stellen aus. Ein **Profil** hält die Entscheide eines Hauses fest
 (schmal als `nbsp`, Regeln aus, Stellen nie melden); es ändert keine Regel.
+
+**Fehlalarm**: Trifft ein Fund nicht zu, nicht still um ihn herum arbeiten.
+Fürs Projekt `feinsatz ausnahme <datei>:<zeile> --grund "…"` vorschlagen,
+für alle `feinsatz melden <datei>:<zeile>` (vorausgefüllter Link; der Text
+bleibt beim Nutzer, die Stelle kommt nur mit `--stelle` in den Link).
+Absenden und Ausnahmen schreiben nur auf Auftrag.
 
 ## Arbeitsablauf
 

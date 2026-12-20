@@ -118,6 +118,8 @@ Ein Profil hält die Entscheide eines Hauses oder Projekts fest; es ändert kein
 }
 ```
 
+Jede Ausnahme in `nie_melden` nennt ihren `grund`; `meldung` hält den Link zum Issue, wenn sie als Fehlalarm gemeldet ist. `stelle` ist ein Muster auf die Fundstelle, `umfeld` eines auf die Stelle samt einem Zeichen davor und drei danach.
+
 ## Ausnahmen
 
 | Wo | Wie |
@@ -125,6 +127,21 @@ Ein Profil hält die Entscheide eines Hauses oder Projekts fest; es ändert kein
 | Zeile | Vermerk `feinsatz: aus` irgendwo auf der Zeile, auch im Kommentar |
 | HTML-Element | `data-feinsatz="aus"`, samt Inhalt |
 | immer frei | Code (`pre`, `code`, `kbd`, `samp`, `script`, `style`, Codeblöcke), Adressen, Pfade, Versionsnummern |
+| eine Stelle | `feinsatz ausnahme text.md:12 --grund "Produktname"`: Eintrag in `nie_melden` |
+
+## Fehlalarm melden
+
+```sh
+feinsatz ausnahme text.md:12 --grund "Produktname"   # fürs Projekt: Regel, Stelle, Grund in nie_melden
+feinsatz melden text.md:12                           # für alle: vorausgefüllter Issue-Link
+```
+
+- **Mehrere Funde auf der Zeile**: Spalte dazu (`text.md:12:7`) oder `--regel AZ01`.
+- **Gesendet wird nichts.** Der Link trägt Regel, Sprache, Format und Version; die Stelle nur mit `--stelle`.
+- **Schon gemeldet**: `--meldung <issue-link>` vermerkt das Issue an der Ausnahme.
+- **Formulare** ohne Befehl: [Fehlalarm, Fund fehlt, falscher Eingriff, Regelwunsch, Beleg](https://github.com/phtok/feinsatz/issues/new/choose); im Lexikon je Regel unter ‹Melden›.
+
+Was aus einer Meldung wird: [RUECKMELDUNG.md](RUECKMELDUNG.md).
 
 ## Regeln
 
@@ -151,6 +168,7 @@ python3 tests/test_check.py    # Regressionen
 python3 tests/test_tor.py      # leeres Projekt, Verstoss, Korrektur, Bericht
 python3 tests/test_schaden.py  # Schadensprobe: kein Eingriff erzeugt einen Fehler
 python3 tests/test_plugin.py   # Plugin: Manifest, Starter, Hook, init --claude
+python3 tests/test_rueckmeldung.py  # melden und ausnahme, JSON, Fehlerfälle
 claude plugin validate .
 feinsatz lexikon --pruefen
 python3 werkzeuge/seite.py --pruefen

@@ -1,0 +1,48 @@
+name: Fehlalarm
+description: /feinsatz meldet etwas, das richtig ist.
+title: "Fehlalarm: "
+labels: [fehlalarm]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ein Fehlalarm, der angenommen wird, kommt als Beispiel ‹richtig› in die Regeldatei. Ablauf: [RUECKMELDUNG.md](https://github.com/phtok/feinsatz/blob/main/RUECKMELDUNG.md).
+        Kundentext gehört nicht hierher: ein kurzes, eigenes Beispiel genügt. `feinsatz melden <datei>:<zeile>` füllt das Formular vor.
+  - type: input
+    id: regel
+    attributes:
+      label: Regel-ID
+      description: steht in der Meldung, z. B. ZE01
+      placeholder: ZE01
+    validations:
+      required: true
+  - type: input
+    id: sprache
+    attributes:
+      label: Sprache
+      description: BCP 47, z. B. de, de-CH, en, fr
+      placeholder: de
+  - type: textarea
+    id: richtig
+    attributes:
+      label: Richtig
+      description: Die gemeldete Stelle, die so stehen bleiben soll
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: falsch
+    attributes:
+      label: Falsch
+      description: Was /feinsatz daraus machen würde (Vorschlag aus der Meldung)
+      render: text
+  - type: textarea
+    id: kontext
+    attributes:
+      label: Warum richtig
+      description: Konvention, Beleg, Hausentscheid oder Sonderfall
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: feinsatz --version

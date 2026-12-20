@@ -95,6 +95,13 @@ h1 { font-size: clamp(2.6rem, 8vw, 4.2rem); line-height: 1; font-weight: 640; le
 .regel h3 { font-size: 1.2rem; line-height: 1.3; font-weight: 600; margin: 0 0 .35rem; display: flex; align-items: baseline; gap: .6rem; }
 .regel .id { font-family: var(--mono); font-size: .78rem; font-weight: 400; text-decoration: none; color: var(--petrol); border: 1px solid currentColor; border-radius: .3rem; padding: .05rem .35rem; flex: none; }
 .regel .text { margin: 0 0 .4rem; }
+.melden { margin-left: auto; position: relative; flex: none; font-size: .8rem; font-weight: 400; }
+.melden summary { list-style: none; cursor: pointer; color: var(--grau); padding: .1rem .2rem; border-radius: .25rem; }
+.melden summary::-webkit-details-marker { display: none; }
+.melden summary:hover, .melden summary:focus-visible, .melden[open] summary { color: var(--petrol); text-decoration: underline; }
+.melden ul { position: absolute; right: 0; top: 100%; z-index: 2; margin: .25rem 0 0; padding: .35rem 0; list-style: none; background: var(--papier); border: 1px solid var(--linie); border-radius: .5rem; box-shadow: 0 .4rem 1.2rem rgb(0 0 0 / .12); min-width: 11rem; }
+.melden li a { display: block; padding: .3rem .8rem; color: var(--tinte); text-decoration: none; white-space: nowrap; }
+.melden li a:hover, .melden li a:focus-visible { background: var(--flaeche); }
 .regel .hinweis { margin: 0 0 .4rem; font-style: italic; color: var(--grau); }
 .leer { color: var(--grau); font-style: italic; }
 p.leer { margin: .4rem 0; }
@@ -282,6 +289,10 @@ feinsatz check</code></li>
       feld.focus();
     }
   });
+  // ‹Melden›: nur ein Menü offen; Klick daneben oder Esc schliesst
+  const zu = (ausser) => document.querySelectorAll("details.melden[open]").forEach((d) => { if (d !== ausser) d.open = false; });
+  document.addEventListener("click", (ev) => zu(ev.target.closest("details.melden")));
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") zu(null); });
 })();
 </script>
 </body>

@@ -95,6 +95,13 @@ h1 { font-size: clamp(2.6rem, 8vw, 4.2rem); line-height: 1; font-weight: 640; le
 .regel h3 { font-size: 1.2rem; line-height: 1.3; font-weight: 600; margin: 0 0 .35rem; display: flex; align-items: baseline; gap: .6rem; }
 .regel .id { font-family: var(--mono); font-size: .78rem; font-weight: 400; text-decoration: none; color: var(--petrol); border: 1px solid currentColor; border-radius: .3rem; padding: .05rem .35rem; flex: none; }
 .regel .text { margin: 0 0 .4rem; }
+.melden { margin-left: auto; position: relative; flex: none; font-size: .8rem; font-weight: 400; }
+.melden summary { list-style: none; cursor: pointer; color: var(--grau); padding: .1rem .2rem; border-radius: .25rem; }
+.melden summary::-webkit-details-marker { display: none; }
+.melden summary:hover, .melden summary:focus-visible, .melden[open] summary { color: var(--petrol); text-decoration: underline; }
+.melden ul { position: absolute; right: 0; top: 100%; z-index: 2; margin: .25rem 0 0; padding: .35rem 0; list-style: none; background: var(--papier); border: 1px solid var(--linie); border-radius: .5rem; box-shadow: 0 .4rem 1.2rem rgb(0 0 0 / .12); min-width: 11rem; }
+.melden li a { display: block; padding: .3rem .8rem; color: var(--tinte); text-decoration: none; white-space: nowrap; }
+.melden li a:hover, .melden li a:focus-visible { background: var(--flaeche); }
 .regel .hinweis { margin: 0 0 .4rem; font-style: italic; color: var(--grau); }
 .leer { color: var(--grau); font-style: italic; }
 p.leer { margin: .4rem 0; }
@@ -162,7 +169,7 @@ p.leer { margin: .4rem 0; }
     <div class="breit"><dt>Prüfung</dt><dd>70 prüft der Kern im Text, 10 das Satzbild im Browser, 23 bleiben Urteil</dd></div>
     <div class="breit"><dt>Belege</dt><dd>33 gelesen, 1 aus Sekundärquelle, 13 nur zitiert, 56 ohne Beleg</dd></div>
     <div><dt>Regeldatei</dt><dd><a href="regeln.json">1.5.0</a>, Stand 20. Dezember 2026</dd></div>
-    <div><dt>Prüfer</dt><dd>/feinsatz 0.5.0</dd></div>
+    <div><dt>Prüfer</dt><dd>/feinsatz 0.6.0</dd></div>
     <div><dt>Lizenz</dt><dd>Lexikon CC&nbsp;BY&nbsp;4.0, Code MIT</dd></div>
     <div><dt>Quelle</dt><dd><a href="https://github.com/phtok/feinsatz">github.com/phtok/feinsatz</a></dd></div>
   </dl>
@@ -213,7 +220,7 @@ kein doppeltes leerzeichen, auch nicht nach dem satzende.
 
 ende.  neu
 ende. neu">
-  <h3><a class="id" href="#LZ01">LZ01</a> <span class="titel">Kein doppeltes Leerzeichen</span></h3>
+  <h3><a class="id" href="#LZ01">LZ01</a> <span class="titel">Kein doppeltes Leerzeichen</span><details class="melden"><summary aria-label="LZ01 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=LZ01">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=LZ01">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=LZ01">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=LZ01">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=LZ01">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Kein doppeltes Leerzeichen, auch nicht nach dem Satzende.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Ende.  Neu</del><span class="pfeil" aria-hidden="true">→</span><ins>Ende. Neu</ins></div><div class="bsp-zeichen"><code class="falsch">Ende.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span><span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Neu</code><code class="richtig">Ende.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Neu</code></div></li></ul>
@@ -236,7 +243,7 @@ wort!
 ende .
 ende.
 ein emoticon :)">
-  <h3><a class="id" href="#LZ02">LZ02</a> <span class="titel">Kein Abstand vor Satzzeichen</span></h3>
+  <h3><a class="id" href="#LZ02">LZ02</a> <span class="titel">Kein Abstand vor Satzzeichen</span><details class="melden"><summary aria-label="LZ02 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=LZ02">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=LZ02">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=LZ02">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=LZ02">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=LZ02">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Kein Leerzeichen vor <code>,</code> <code>.</code> <code>;</code> <code>:</code> <code>!</code> <code>?</code> <code>)</code> <code>]</code> <code>}</code> und vor schließenden Anführungen.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Wort !</del><span class="pfeil" aria-hidden="true">→</span><ins>Wort!</ins></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="en">Ende .</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="en">Ende.</ins><span class="land">Englisch</span></div></li><li class="bsp"><div class="bsp-satz"><ins>Ein Emoticon :)</ins></div></li></ul>
@@ -257,7 +264,7 @@ nach , ; : . ! ? folgt ein leerzeichen, außer vor ziffern (dezimalzahl, uhrzeit
 rot,grün
 rot, grün
 3,14 und 14:30">
-  <h3><a class="id" href="#LZ03">LZ03</a> <span class="titel">Abstand nach Satzzeichen</span></h3>
+  <h3><a class="id" href="#LZ03">LZ03</a> <span class="titel">Abstand nach Satzzeichen</span><details class="melden"><summary aria-label="LZ03 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=LZ03">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=LZ03">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=LZ03">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=LZ03">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=LZ03">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Nach <code>,</code> <code>;</code> <code>:</code> <code>.</code> <code>!</code> <code>?</code> folgt ein Leerzeichen, außer vor Ziffern (Dezimalzahl, Uhrzeit), in Abkürzungen, URLs, Dateinamen.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">rot,grün</del><span class="pfeil" aria-hidden="true">→</span><ins>rot, grün</ins></div></li><li class="bsp"><div class="bsp-satz"><ins>3,14 und 14:30</ins></div></li></ul>
@@ -278,7 +285,7 @@ kein leerzeichen nach öffnender und vor schließender klammer oder anführung.
 ( text )
 (text)
 - [ ] offen">
-  <h3><a class="id" href="#LZ04">LZ04</a> <span class="titel">Kein Abstand innen an Klammern</span></h3>
+  <h3><a class="id" href="#LZ04">LZ04</a> <span class="titel">Kein Abstand innen an Klammern</span><details class="melden"><summary aria-label="LZ04 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=LZ04">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=LZ04">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=LZ04">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=LZ04">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=LZ04">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Kein Leerzeichen nach öffnender und vor schließender Klammer oder Anführung.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">( Text )</del><span class="pfeil" aria-hidden="true">→</span><ins>(Text)</ins></div></li><li class="bsp"><div class="bsp-satz"><ins>- [ ] offen</ins></div></li></ul>
@@ -300,7 +307,7 @@ ende.
 neu
 ende.
 neu">
-  <h3><a class="id" href="#LZ05">LZ05</a> <span class="titel">Kein Abstand am Zeilenende</span></h3>
+  <h3><a class="id" href="#LZ05">LZ05</a> <span class="titel">Kein Abstand am Zeilenende</span><details class="melden"><summary aria-label="LZ05 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=LZ05">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=LZ05">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=LZ05">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=LZ05">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=LZ05">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Kein Leerzeichen am Zeilen- oder Absatzende.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Ende. <br>Neu</del><span class="pfeil" aria-hidden="true">→</span><ins>Ende.<br>Neu</ins></div><div class="bsp-zeichen"><code class="falsch">Ende.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span><span class="z z-nl" title="Zeilenende">⏎</span>Neu</code><code class="richtig">Ende.<span class="z z-nl" title="Zeilenende">⏎</span>Neu</code></div></li></ul>
@@ -320,7 +327,7 @@ keine leerzeichen als einzug oder zum ausrichten (tabulator bzw. absatzformat ve
 
 satz.
     absatz">
-  <h3><a class="id" href="#LZ06">LZ06</a> <span class="titel">Kein Leerzeichen als Einzug</span></h3>
+  <h3><a class="id" href="#LZ06">LZ06</a> <span class="titel">Kein Leerzeichen als Einzug</span><details class="melden"><summary aria-label="LZ06 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=LZ06">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=LZ06">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=LZ06">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=LZ06">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=LZ06">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Keine Leerzeichen als Einzug oder zum Ausrichten (Tabulator bzw. Absatzformat verwenden). Geprüft nur in Text, nicht in Code und Markdown-Listen.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Satz.<br>    Absatz</del></div><div class="bsp-zeichen"><code class="falsch">Satz.<span class="z z-nl" title="Zeilenende">⏎</span><span class="z z-sp" title="Wortzwischenraum U+0020"> </span><span class="z z-sp" title="Wortzwischenraum U+0020"> </span><span class="z z-sp" title="Wortzwischenraum U+0020"> </span><span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Absatz</code></div></li></ul>
@@ -339,7 +346,7 @@ kein tabulator im fließtext.
 
 
 wort	wort">
-  <h3><a class="id" href="#LZ07">LZ07</a> <span class="titel">Kein Tabulator im Fließtext</span></h3>
+  <h3><a class="id" href="#LZ07">LZ07</a> <span class="titel">Kein Tabulator im Fließtext</span><details class="melden"><summary aria-label="LZ07 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=LZ07">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=LZ07">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=LZ07">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=LZ07">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=LZ07">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Kein Tabulator im Fließtext.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Wort	Wort</del></div><div class="bsp-zeichen"><code class="falsch">Wort<span class="z z-tb" title="Tabulator"> </span>Wort</code></div></li></ul>
@@ -359,7 +366,7 @@ kein leerzeichen zwischen wort und fußnotenzeichen. das fußnotenzeichen steht 
 
 wort ¹
 wort¹">
-  <h3><a class="id" href="#LZ08">LZ08</a> <span class="titel">Fußnotenzeichen ohne Abstand</span></h3>
+  <h3><a class="id" href="#LZ08">LZ08</a> <span class="titel">Fußnotenzeichen ohne Abstand</span><details class="melden"><summary aria-label="LZ08 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=LZ08">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=LZ08">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=LZ08">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=LZ08">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=LZ08">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Kein Leerzeichen zwischen Wort und Fußnotenzeichen. Das Fußnotenzeichen steht nach dem Satzzeichen, wenn es sich auf den Satz bezieht, sonst direkt am Wort.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Wort ¹</del><span class="pfeil" aria-hidden="true">→</span><ins>Wort¹</ins></div></li></ul>
@@ -379,7 +386,7 @@ gemischte leerzeichenarten prüft der prüfer nicht; u+200b repariert er nur heu
 
 text​mehr
 textmehr">
-  <h3><a class="id" href="#LZ09">LZ09</a> <span class="titel">Keine unsichtbaren Störzeichen</span></h3>
+  <h3><a class="id" href="#LZ09">LZ09</a> <span class="titel">Keine unsichtbaren Störzeichen</span><details class="melden"><summary aria-label="LZ09 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=LZ09">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=LZ09">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=LZ09">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=LZ09">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=LZ09">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Unsichtbare Störzeichen: U+200B (Nullbreite) im Fließtext, U+FEFF mitten im Text, gemischte Leerzeichenarten in derselben Konstruktion.</p>
   <p class="hinweis">Gemischte Leerzeichenarten prüft der Prüfer nicht; U+200B repariert er nur heuristisch.</p>
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Text​mehr</del><span class="pfeil" aria-hidden="true">→</span><ins>Textmehr</ins></div><div class="bsp-zeichen"><code class="falsch">Text<span class="z z-z0" title="Nullbreite U+200B">​</span>mehr</code><code class="richtig">Textmehr</code></div></li></ul>
@@ -400,7 +407,7 @@ kein leerzeichen vor dem apostroph bei auslassung im wortinneren; vor auslassung
 geht ’s
 geht’s
 ’s wetter">
-  <h3><a class="id" href="#LZ10">LZ10</a> <span class="titel">Apostroph der Auslassung ohne Abstand</span></h3>
+  <h3><a class="id" href="#LZ10">LZ10</a> <span class="titel">Apostroph der Auslassung ohne Abstand</span><details class="melden"><summary aria-label="LZ10 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=LZ10">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=LZ10">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=LZ10">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=LZ10">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=LZ10">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Kein Leerzeichen vor dem Apostroph bei Auslassung im Wortinneren; vor Auslassung am Wortanfang schon.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">geht ’s</del><span class="pfeil" aria-hidden="true">→</span><ins>geht’s</ins></div></li><li class="bsp"><div class="bsp-satz"><ins>’s Wetter</ins></div></li></ul>
@@ -425,7 +432,7 @@ der satz
 in the box
 in the box
 je folge">
-  <h3><a class="id" href="#LZ11">LZ11</a> <span class="titel">Artikel und Präpositionen nicht binden</span></h3>
+  <h3><a class="id" href="#LZ11">LZ11</a> <span class="titel">Artikel und Präpositionen nicht binden</span><details class="melden"><summary aria-label="LZ11 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=LZ11">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=LZ11">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=LZ11">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=LZ11">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=LZ11">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Nach Artikel, Präposition oder Konjunktion steht ein gewöhnliches Leerzeichen, kein geschütztes. Gebunden reisst der Block auf schmalen Bildschirmen Löcher in den Flattersatz.</p>
   <p class="hinweis">Wortliste <code>kleine_woerter_&lt;sprache&gt;</code>. ‹je› fehlt darin mit Absicht: ‹je Folge› zu binden bleibt Wahl des Profils, ebenso Vor- und Nachname im Fliesstext. Gegen Cliffhanger (MA09) hilft neu rechnen, nicht binden.</p>
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">mit dem Rad</del><span class="pfeil" aria-hidden="true">→</span><ins>mit dem Rad</ins></div><div class="bsp-zeichen"><code class="falsch">mit<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>dem<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Rad</code><code class="richtig">mit<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>dem<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Rad</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Der Satz</del><span class="pfeil" aria-hidden="true">→</span><ins>Der Satz</ins></div><div class="bsp-zeichen"><code class="falsch">Der<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>Satz</code><code class="richtig">Der<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Satz</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="en">in the box</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="en">in the box</ins><span class="land">Englisch</span></div><div class="bsp-zeichen"><code class="falsch">in<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>the<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>box</code><code class="richtig">in<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>the<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>box</code></div></li><li class="bsp"><div class="bsp-satz"><ins>je Folge</ins></div><div class="bsp-zeichen"><code class="richtig">je<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>Folge</code></div></li></ul>
@@ -453,7 +460,7 @@ z.b. heute
 z. b. heute
 d.h. morgen
 d. h. morgen">
-  <h3><a class="id" href="#AB01">AB01</a> <span class="titel">Mehrteilige Abkürzung mit Abstand</span></h3>
+  <h3><a class="id" href="#AB01">AB01</a> <span class="titel">Mehrteilige Abkürzung mit Abstand</span><details class="melden"><summary aria-label="AB01 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=AB01">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=AB01">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=AB01">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=AB01">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=AB01">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Mehrteilige Abkürzungen mit Abstand zwischen den Teilen.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">z.B. heute</del><span class="pfeil" aria-hidden="true">→</span><ins>z. B. heute</ins></div><div class="bsp-zeichen"><code class="falsch">z.B.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>heute</code><code class="richtig">z.<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>B.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>heute</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">d.h. morgen</del><span class="pfeil" aria-hidden="true">→</span><ins>d. h. morgen</ins></div><div class="bsp-zeichen"><code class="falsch">d.h.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>morgen</code><code class="richtig">d.<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>h.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>morgen</code></div></li></ul>
@@ -473,7 +480,7 @@ der abstand in mehrteiligen abkürzungen ist schmal und geschützt, damit er nic
 
 z. b. heute
 z. b. heute">
-  <h3><a class="id" href="#AB02">AB02</a> <span class="titel">Abstand in Abkürzung schmal und geschützt</span></h3>
+  <h3><a class="id" href="#AB02">AB02</a> <span class="titel">Abstand in Abkürzung schmal und geschützt</span><details class="melden"><summary aria-label="AB02 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=AB02">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=AB02">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=AB02">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=AB02">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=AB02">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Der Abstand in mehrteiligen Abkürzungen ist schmal und geschützt, damit er nicht umbricht. In DIN 5008 genügt ein geschütztes Wortleerzeichen.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">z. B. heute</del><span class="pfeil" aria-hidden="true">→</span><ins>z. B. heute</ins></div><div class="bsp-zeichen"><code class="falsch">z.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>B.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>heute</code><code class="richtig">z.<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>B.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>heute</code></div></li></ul>
@@ -495,7 +502,7 @@ siehe nr. 5
 siehe nr. 5
 s. 12 lesen
 s. 12 lesen">
-  <h3><a class="id" href="#AB03">AB03</a> <span class="titel">Abkürzung vor Zahl oder Name geschützt</span></h3>
+  <h3><a class="id" href="#AB03">AB03</a> <span class="titel">Abkürzung vor Zahl oder Name geschützt</span><details class="melden"><summary aria-label="AB03 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=AB03">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=AB03">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=AB03">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=AB03">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=AB03">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Abkürzung vor Zahl oder Namen: geschützt (Nr., S., Abs., Art., Kap., Abb., Tab., Bd., ca.; Hr., Fr., Dr., St.).</p>
   <p class="hinweis">Titel vor Namen nur heuristisch (Stufe H); per Profil abwählbar, wo Namen nie gebunden werden.</p>
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Siehe Nr. 5</del><span class="pfeil" aria-hidden="true">→</span><ins>Siehe Nr. 5</ins></div><div class="bsp-zeichen"><code class="falsch">Siehe<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Nr.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>5</code><code class="richtig">Siehe<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Nr.<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>5</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">S. 12 lesen</del><span class="pfeil" aria-hidden="true">→</span><ins>S. 12 lesen</ins></div><div class="bsp-zeichen"><code class="falsch">S.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>12<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>lesen</code><code class="richtig">S.<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>12<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>lesen</code></div></li></ul>
@@ -515,7 +522,7 @@ abkürzungen ohne punkt (akronyme) bekommen keinen inneren abstand.
 
 g m b h
 gmbh">
-  <h3><a class="id" href="#AB04">AB04</a> <span class="titel">Akronyme ohne inneren Abstand</span></h3>
+  <h3><a class="id" href="#AB04">AB04</a> <span class="titel">Akronyme ohne inneren Abstand</span><details class="melden"><summary aria-label="AB04 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=AB04">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=AB04">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=AB04">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=AB04">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=AB04">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Abkürzungen ohne Punkt (Akronyme) bekommen keinen inneren Abstand.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">G m b H</del><span class="pfeil" aria-hidden="true">→</span><ins>GmbH</ins></div></li></ul>
@@ -535,7 +542,7 @@ endet ein satz mit einer abkürzung, entfällt der schlusspunkt (kein doppelter 
 
 äpfel, birnen usw..
 äpfel, birnen usw.">
-  <h3><a class="id" href="#AB05">AB05</a> <span class="titel">Kein doppelter Punkt nach Abkürzung</span></h3>
+  <h3><a class="id" href="#AB05">AB05</a> <span class="titel">Kein doppelter Punkt nach Abkürzung</span><details class="melden"><summary aria-label="AB05 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=AB05">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=AB05">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=AB05">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=AB05">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=AB05">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Endet ein Satz mit einer Abkürzung, entfällt der Schlusspunkt (kein doppelter Punkt).</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Äpfel, Birnen usw..</del><span class="pfeil" aria-hidden="true">→</span><ins>Äpfel, Birnen usw.</ins></div></li></ul>
@@ -555,7 +562,7 @@ am zeilenende darf kein abkürzungsteil allein stehen. folgt aus ab02.
 
 u. a. auch
 u. a. auch">
-  <h3><a class="id" href="#AB06">AB06</a> <span class="titel">Abkürzungsteil nie allein am Zeilenende</span></h3>
+  <h3><a class="id" href="#AB06">AB06</a> <span class="titel">Abkürzungsteil nie allein am Zeilenende</span><details class="melden"><summary aria-label="AB06 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=AB06">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=AB06">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=AB06">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=AB06">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=AB06">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Am Zeilenende darf kein Abkürzungsteil allein stehen. Folgt aus AB02.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">u. a. auch</del><span class="pfeil" aria-hidden="true">→</span><ins>u. a. auch</ins></div><div class="bsp-zeichen"><code class="falsch">u.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>a.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>auch</code><code class="richtig">u.<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>a.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>auch</code></div></li></ul>
@@ -575,7 +582,7 @@ mehrteilige abkürzung am satzanfang ausschreiben.
 
 z. b. gilt das.
 zum beispiel gilt das.">
-  <h3><a class="id" href="#AB07">AB07</a> <span class="titel">Abkürzung am Satzanfang ausschreiben</span></h3>
+  <h3><a class="id" href="#AB07">AB07</a> <span class="titel">Abkürzung am Satzanfang ausschreiben</span><details class="melden"><summary aria-label="AB07 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=AB07">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=AB07">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=AB07">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=AB07">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=AB07">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Mehrteilige Abkürzung am Satzanfang ausschreiben.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Z. B. gilt das.</del><span class="pfeil" aria-hidden="true">→</span><ins>Zum Beispiel gilt das.</ins></div></li></ul>
@@ -601,7 +608,7 @@ zwischen zahl und einheit steht ein abstand.
 
 er wiegt 10kg.
 er wiegt 10 kg.">
-  <h3><a class="id" href="#ZE01">ZE01</a> <span class="titel">Zahl und Einheit mit Abstand</span></h3>
+  <h3><a class="id" href="#ZE01">ZE01</a> <span class="titel">Zahl und Einheit mit Abstand</span><details class="melden"><summary aria-label="ZE01 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZE01">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZE01">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZE01">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZE01">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZE01">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Zwischen Zahl und Einheit steht ein Abstand.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Er wiegt 10kg.</del><span class="pfeil" aria-hidden="true">→</span><ins>Er wiegt 10 kg.</ins></div><div class="bsp-zeichen"><code class="falsch">Er<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>wiegt<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>10kg.</code><code class="richtig">Er<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>wiegt<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>10<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>kg.</code></div></li></ul>
@@ -621,7 +628,7 @@ der abstand zwischen zahl und einheit ist geschützt, typografisch schmal.
 
 er wiegt 10 kg.
 er wiegt 10 kg.">
-  <h3><a class="id" href="#ZE02">ZE02</a> <span class="titel">Abstand vor Einheit geschützt und schmal</span></h3>
+  <h3><a class="id" href="#ZE02">ZE02</a> <span class="titel">Abstand vor Einheit geschützt und schmal</span><details class="melden"><summary aria-label="ZE02 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZE02">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZE02">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZE02">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZE02">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZE02">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Der Abstand zwischen Zahl und Einheit ist geschützt, typografisch schmal.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Er wiegt 10 kg.</del><span class="pfeil" aria-hidden="true">→</span><ins>Er wiegt 10 kg.</ins></div><div class="bsp-zeichen"><code class="falsch">Er<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>wiegt<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>10<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>kg.</code><code class="richtig">Er<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>wiegt<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>10<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>kg.</code></div></li></ul>
@@ -643,7 +650,7 @@ plus 5% mehr
 plus 5 % mehr
 die 0,5‰-grenze
 5%ige lösung">
-  <h3><a class="id" href="#ZE03">ZE03</a> <span class="titel">Prozent mit Abstand</span></h3>
+  <h3><a class="id" href="#ZE03">ZE03</a> <span class="titel">Prozent mit Abstand</span><details class="melden"><summary aria-label="ZE03 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZE03">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZE03">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZE03">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZE03">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZE03">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Prozent und Promille mit Abstand. In Zusammensetzungen kein Abstand (0,5‰-Grenze); Ableitung ausschreiben (4,5-prozentig).</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Plus 5% mehr</del><span class="pfeil" aria-hidden="true">→</span><ins>Plus 5 % mehr</ins></div><div class="bsp-zeichen"><code class="falsch">Plus<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>5%<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>mehr</code><code class="richtig">Plus<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>5<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>%<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>mehr</code></div></li><li class="bsp"><div class="bsp-satz"><ins>die 0,5‰-Grenze</ins></div></li><li class="bsp"><div class="bsp-satz"><ins>5%ige Lösung</ins></div></li></ul>
@@ -665,7 +672,7 @@ es hat 20°c
 es hat 20 °c
 es hat 20° c
 es hat 20 °c">
-  <h3><a class="id" href="#ZE04">ZE04</a> <span class="titel">Grad Celsius zusammenhalten</span></h3>
+  <h3><a class="id" href="#ZE04">ZE04</a> <span class="titel">Grad Celsius zusammenhalten</span><details class="melden"><summary aria-label="ZE04 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZE04">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZE04">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZE04">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZE04">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZE04">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Grad Celsius/Fahrenheit: Abstand vor °C; ° und C sind untrennbar.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Es hat 20°C</del><span class="pfeil" aria-hidden="true">→</span><ins>Es hat 20 °C</ins></div><div class="bsp-zeichen"><code class="falsch">Es<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>hat<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>20°C</code><code class="richtig">Es<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>hat<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>20<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>°C</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Es hat 20° C</del><span class="pfeil" aria-hidden="true">→</span><ins>Es hat 20 °C</ins></div><div class="bsp-zeichen"><code class="falsch">Es<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>hat<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>20°<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>C</code><code class="richtig">Es<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>hat<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>20<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>°C</code></div></li></ul>
@@ -685,7 +692,7 @@ geprüft wird nur der grad, nicht minute und sekunde.
 
 winkel 90 °
 winkel 90°">
-  <h3><a class="id" href="#ZE05">ZE05</a> <span class="titel">Winkelgrad ohne Abstand</span></h3>
+  <h3><a class="id" href="#ZE05">ZE05</a> <span class="titel">Winkelgrad ohne Abstand</span><details class="melden"><summary aria-label="ZE05 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZE05">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZE05">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZE05">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZE05">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZE05">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Winkelgrad, Bogenminute, Bogensekunde: ohne Abstand. Strich (′ U+2032) und Doppelstrich (″ U+2033) statt Apostroph und Anführung.</p>
   <p class="hinweis">Geprüft wird nur der Grad, nicht Minute und Sekunde.</p>
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Winkel 90 °</del><span class="pfeil" aria-hidden="true">→</span><ins>Winkel 90°</ins></div></li></ul>
@@ -707,7 +714,7 @@ kostet 10€
 kostet 10 €
 kostet chf 10
 kostet chf 10">
-  <h3><a class="id" href="#ZE06">ZE06</a> <span class="titel">Währung mit geschütztem Abstand</span></h3>
+  <h3><a class="id" href="#ZE06">ZE06</a> <span class="titel">Währung mit geschütztem Abstand</span><details class="melden"><summary aria-label="ZE06 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZE06">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZE06">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZE06">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZE06">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZE06">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Währung nach dem Betrag mit geschütztem Abstand; Währungscode vor dem Betrag ebenso.</p>
   <p class="hinweis">Ohne Abstand Fehler, mit ungeschütztem Abstand Warnung.</p>
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Kostet 10€</del><span class="pfeil" aria-hidden="true">→</span><ins>Kostet 10 €</ins></div><div class="bsp-zeichen"><code class="falsch">Kostet<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>10€</code><code class="richtig">Kostet<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>10<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>€</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Kostet CHF 10</del><span class="pfeil" aria-hidden="true">→</span><ins>Kostet CHF 10</ins></div><div class="bsp-zeichen"><code class="falsch">Kostet<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>CHF<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>10</code><code class="richtig">Kostet<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>CHF<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>10</code></div></li></ul>
@@ -729,7 +736,7 @@ kosten 49,- €
 kosten 49,– €
 preis fr. 10.-
 preis fr. 10.–">
-  <h3><a class="id" href="#ZE07">ZE07</a> <span class="titel">Glatter Betrag mit Halbgeviertstrich</span></h3>
+  <h3><a class="id" href="#ZE07">ZE07</a> <span class="titel">Glatter Betrag mit Halbgeviertstrich</span><details class="melden"><summary aria-label="ZE07 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZE07">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZE07">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZE07">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZE07">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZE07">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Glatte Beträge: 10,– € bzw. in der Schweiz Fr. 10.– (Halbgeviertstrich, nicht Bindestrich).</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Kosten 49,- €</del><span class="pfeil" aria-hidden="true">→</span><ins>Kosten 49,– €</ins></div><div class="bsp-zeichen"><code class="falsch">Kosten<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>49,-<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>€</code><code class="richtig">Kosten<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>49,–<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>€</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="de-CH">Preis Fr. 10.-</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="de-CH">Preis Fr. 10.–</ins><span class="land">Deutsch (Schweiz)</span></div><div class="bsp-zeichen"><code class="falsch">Preis<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Fr.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>10.-</code><code class="richtig">Preis<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Fr.<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>10.–</code></div></li></ul>
@@ -751,7 +758,7 @@ um 14:30 uhr
 um 14.30 uhr
 um 14:30 uhr
 um 14:30 uhr">
-  <h3><a class="id" href="#ZE08">ZE08</a> <span class="titel">Uhrzeit</span></h3>
+  <h3><a class="id" href="#ZE08">ZE08</a> <span class="titel">Uhrzeit</span><details class="melden"><summary aria-label="ZE08 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZE08">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZE08">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZE08">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZE08">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZE08">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Uhrzeit: DIN 5008 14:30 Uhr; in der Schweiz 14.30 Uhr, der Doppelpunkt ist ausgeschlossen. Vor ‹Uhr› geschützt.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="de-CH">um 14:30 Uhr</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="de-CH">um 14.30 Uhr</ins><span class="land">Deutsch (Schweiz)</span></div><div class="bsp-zeichen"><code class="falsch">um<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>14:30<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Uhr</code><code class="richtig">um<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>14.30<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>Uhr</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">um 14:30 Uhr</del><span class="pfeil" aria-hidden="true">→</span><ins>um 14:30 Uhr</ins></div><div class="bsp-zeichen"><code class="falsch">um<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>14:30<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Uhr</code><code class="richtig">um<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>14:30<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>Uhr</code></div></li></ul>
@@ -773,7 +780,7 @@ format 3x4
 format 3 × 4
 5 x 4 x 3
 5 × 4 × 3">
-  <h3><a class="id" href="#ZE09">ZE09</a> <span class="titel">Malzeichen statt x</span></h3>
+  <h3><a class="id" href="#ZE09">ZE09</a> <span class="titel">Malzeichen statt x</span><details class="melden"><summary aria-label="ZE09 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZE09">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZE09">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZE09">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZE09">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZE09">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Mal-Zeichen × (U+00D7) statt x, mit Abstand. Bei Maßen jede Zahl mit Einheit oder Klammern.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Format 3x4</del><span class="pfeil" aria-hidden="true">→</span><ins>Format 3 × 4</ins></div><div class="bsp-zeichen"><code class="falsch">Format<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>3x4</code><code class="richtig">Format<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>3<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>×<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>4</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">5 x 4 x 3</del><span class="pfeil" aria-hidden="true">→</span><ins>5 × 4 × 3</ins></div><div class="bsp-zeichen"><code class="falsch">5<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>x<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>4<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>x<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>3</code><code class="richtig">5<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>×<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>4<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>×<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>3</code></div></li></ul>
@@ -793,7 +800,7 @@ geprüft wird nur das vorzeichen. die bundeskanzlei (sw 235) setzt den halbgevie
 
 bei -5 grad
 bei −5 grad">
-  <h3><a class="id" href="#ZE10">ZE10</a> <span class="titel">Minus statt Bindestrich</span></h3>
+  <h3><a class="id" href="#ZE10">ZE10</a> <span class="titel">Minus statt Bindestrich</span><details class="melden"><summary aria-label="ZE10 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZE10">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZE10">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZE10">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZE10">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZE10">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Minus − (U+2212) statt Bindestrich. Als Rechenzeichen mit Abstand, als Vorzeichen ohne.</p>
   <p class="hinweis">Geprüft wird nur das Vorzeichen. Die Bundeskanzlei (SW 235) setzt den Halbgeviertstrich als Minus; in de-CH-Amtstexten kein Fehler.</p>
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">bei -5 Grad</del><span class="pfeil" aria-hidden="true">→</span><ins>bei −5 Grad</ins></div></li></ul>
@@ -813,7 +820,7 @@ geprüft werden nur + und =.
 
 2+2=4
 2 + 2 = 4">
-  <h3><a class="id" href="#ZE11">ZE11</a> <span class="titel">Rechenzeichen mit Abstand</span></h3>
+  <h3><a class="id" href="#ZE11">ZE11</a> <span class="titel">Rechenzeichen mit Abstand</span><details class="melden"><summary aria-label="ZE11 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZE11">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZE11">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZE11">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZE11">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZE11">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Rechenzeichen + − × ÷ = ± &lt; &gt; mit (schmalem) Abstand. Als Vorzeichen ohne.</p>
   <p class="hinweis">Geprüft werden nur + und =.</p>
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">2+2=4</del><span class="pfeil" aria-hidden="true">→</span><ins>2 + 2 = 4</ins></div><div class="bsp-zeichen"><code class="falsch">2+2=4</code><code class="richtig">2<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>+<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>2<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>=<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>4</code></div></li></ul>
@@ -832,7 +839,7 @@ maßstab und verhältnis mit abstand: 1⸱:⸱1000. spielstand und uhrzeit ohne:
 
 
 maßstab 1 : 1000">
-  <h3><a class="id" href="#ZE12">ZE12</a> <span class="titel">Maßstab und Verhältnis</span></h3>
+  <h3><a class="id" href="#ZE12">ZE12</a> <span class="titel">Maßstab und Verhältnis</span><details class="melden"><summary aria-label="ZE12 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZE12">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZE12">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZE12">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZE12">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZE12">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Maßstab und Verhältnis mit Abstand: 1⸱:⸱1000. Spielstand und Uhrzeit ohne: 3:1, 14:30.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><ins>Maßstab 1 : 1000</ins></div><div class="bsp-zeichen"><code class="richtig">Maßstab<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>1<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>:<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>1000</code></div></li></ul>
@@ -852,7 +859,7 @@ bruchzahlen: echte brüche (½) oder bruchstrich ⁄ (u+2044) mit zähler- und n
 
 ein 1/2 liter
 ein ½ liter">
-  <h3><a class="id" href="#ZE13">ZE13</a> <span class="titel">Echte Brüche</span></h3>
+  <h3><a class="id" href="#ZE13">ZE13</a> <span class="titel">Echte Brüche</span><details class="melden"><summary aria-label="ZE13 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZE13">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZE13">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZE13">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZE13">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZE13">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Bruchzahlen: echte Brüche (½) oder Bruchstrich ⁄ (U+2044) mit Zähler- und Nennerziffern (frac), nicht 1/2 im Fließtext gesetzter Texte.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">ein 1/2 Liter</del><span class="pfeil" aria-hidden="true">→</span><ins>ein ½ Liter</ins></div></li></ul>
@@ -872,7 +879,7 @@ zoll und fuß: ″ und ′, nicht &quot; und &#x27;.
 
 ein 27&quot; bildschirm
 ein 27″ bildschirm">
-  <h3><a class="id" href="#ZE14">ZE14</a> <span class="titel">Zoll und Fuß</span></h3>
+  <h3><a class="id" href="#ZE14">ZE14</a> <span class="titel">Zoll und Fuß</span><details class="melden"><summary aria-label="ZE14 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZE14">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZE14">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZE14">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZE14">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZE14">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Zoll und Fuß: <code>″</code> und <code>′</code>, nicht <code>&quot;</code> und <code>&#x27;</code>.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">ein 27&quot; Bildschirm</del><span class="pfeil" aria-hidden="true">→</span><ins>ein 27″ Bildschirm</ins></div></li></ul>
@@ -898,7 +905,7 @@ zahlen ab 5 stellen in dreiergruppen gliedern, von der dezimalstelle aus. vierst
 
 1234567 einwohner
 1 234 567 einwohner">
-  <h3><a class="id" href="#ZA01">ZA01</a> <span class="titel">Große Zahlen gliedern</span></h3>
+  <h3><a class="id" href="#ZA01">ZA01</a> <span class="titel">Große Zahlen gliedern</span><details class="melden"><summary aria-label="ZA01 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZA01">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZA01">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZA01">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZA01">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZA01">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Zahlen ab 5 Stellen in Dreiergruppen gliedern, von der Dezimalstelle aus. Vierstellige nicht gliedern; Ausnahme: in Tabellen neben fünfstelligen auch vierstellige.</p>
   <p class="hinweis">‹Auch nach dem Komma› ist unbelegt.</p>
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">1234567 Einwohner</del><span class="pfeil" aria-hidden="true">→</span><ins>1 234 567 Einwohner</ins></div><div class="bsp-zeichen"><code class="falsch">1234567<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Einwohner</code><code class="richtig">1<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>234<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>567<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Einwohner</code></div></li></ul>
@@ -918,7 +925,7 @@ der prüfer erkennt die zahl nur vor einheit oder zählwort und repariert heuris
 
 10 000 einwohner
 10 000 einwohner">
-  <h3><a class="id" href="#ZA02">ZA02</a> <span class="titel">Gliederungsabstand schmal und geschützt</span></h3>
+  <h3><a class="id" href="#ZA02">ZA02</a> <span class="titel">Gliederungsabstand schmal und geschützt</span><details class="melden"><summary aria-label="ZA02 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZA02">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZA02">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZA02">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZA02">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZA02">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Gliederungsabstand schmal und geschützt (kein normales Leerzeichen, das umbricht).</p>
   <p class="hinweis">Der Prüfer erkennt die Zahl nur vor Einheit oder Zählwort und repariert heuristisch (Stufe H).</p>
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">10 000 Einwohner</del><span class="pfeil" aria-hidden="true">→</span><ins>10 000 Einwohner</ins></div><div class="bsp-zeichen"><code class="falsch">10<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>000<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Einwohner</code><code class="richtig">10<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>000<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Einwohner</code></div></li></ul>
@@ -939,7 +946,7 @@ geprüft: mischung (de), apostroph (de-ch, heuristisch).
 10.000 und 20 000
 1&#x27;000&#x27;000 franken
 1 000 000 franken">
-  <h3><a class="id" href="#ZA03">ZA03</a> <span class="titel">Kein Tausenderpunkt, kein Apostroph</span></h3>
+  <h3><a class="id" href="#ZA03">ZA03</a> <span class="titel">Kein Tausenderpunkt, kein Apostroph</span><details class="melden"><summary aria-label="ZA03 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZA03">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZA03">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZA03">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZA03">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZA03">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Tausenderpunkt (10.000) und Apostroph (10’000) als Gliederung vermeiden; gegliedert wird mit schmalem Abstand. Nie mischen. Eine DIN-/Duden-Erlaubnis für den Punkt ist unbelegt.</p>
   <p class="hinweis">Geprüft: Mischung (de), Apostroph (de-CH, heuristisch).</p>
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">10.000 und 20 000</del></div><div class="bsp-zeichen"><code class="falsch">10.000<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>und<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>20<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>000</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="de-CH">1&#x27;000&#x27;000 Franken</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="de-CH">1 000 000 Franken</ins><span class="land">Deutsch (Schweiz)</span></div><div class="bsp-zeichen"><code class="falsch">1&#x27;000&#x27;000<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Franken</code><code class="richtig">1<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>000<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>000<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>Franken</code></div></li></ul>
@@ -961,7 +968,7 @@ nicht gegliedert werden: jahreszahlen, postleitzahlen, seitenzahlen, hausnummern
 im jahr 2026
 80331 münchen
 windows 11 und 3d">
-  <h3><a class="id" href="#ZA04">ZA04</a> <span class="titel">Nicht gliedern</span></h3>
+  <h3><a class="id" href="#ZA04">ZA04</a> <span class="titel">Nicht gliedern</span><details class="melden"><summary aria-label="ZA04 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZA04">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZA04">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZA04">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZA04">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZA04">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Nicht gegliedert werden: Jahreszahlen, Postleitzahlen, Seitenzahlen, Hausnummern, Kontonummern, Zahlen in Code oder Modellbezeichnungen.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><ins>8001 Zürich</ins></div></li><li class="bsp"><div class="bsp-satz"><ins>im Jahr 2026</ins></div></li><li class="bsp"><div class="bsp-satz"><ins>80331 München</ins></div></li><li class="bsp"><div class="bsp-satz"><ins>Windows 11 und 3D</ins></div></li></ul>
@@ -981,7 +988,7 @@ der prüfer gliedert heuristisch (stufe h) mit gewöhnlichem leerzeichen; den sc
 
 iban ch9300762011623852957
 iban ch93 0076 2011 6238 5295 7">
-  <h3><a class="id" href="#ZA05">ZA05</a> <span class="titel">IBAN in Vierergruppen</span></h3>
+  <h3><a class="id" href="#ZA05">ZA05</a> <span class="titel">IBAN in Vierergruppen</span><details class="melden"><summary aria-label="ZA05 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZA05">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZA05">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZA05">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZA05">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZA05">Regelwunsch</a></li></ul></details></h3>
   <p class="text">IBAN in Vierergruppen (Gruppen geschützt verbinden oder per Satz-Einstellung zusammenhalten).</p>
   <p class="hinweis">Der Prüfer gliedert heuristisch (Stufe H) mit gewöhnlichem Leerzeichen; den Schutz übernimmt der Satz.</p>
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">IBAN CH9300762011623852957</del><span class="pfeil" aria-hidden="true">→</span><ins>IBAN CH93 0076 2011 6238 5295 7</ins></div></li></ul>
@@ -1000,7 +1007,7 @@ telefon nach din 5008: +49 30 12345678, durchwahl mit bindestrich. keine zweierg
 ‹geschützt› ist unbelegt.
 
 +41 26 324 11 13">
-  <h3><a class="id" href="#ZA06">ZA06</a> <span class="titel">Telefonnummer</span></h3>
+  <h3><a class="id" href="#ZA06">ZA06</a> <span class="titel">Telefonnummer</span><details class="melden"><summary aria-label="ZA06 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZA06">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZA06">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZA06">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZA06">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZA06">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Telefon nach DIN 5008: +49 30 12345678, Durchwahl mit Bindestrich. Keine Zweiergruppen und keine Klammern. Schweiz: 026 324 11 13, international +41 26 324 11 13.</p>
   <p class="hinweis">‹Geschützt› ist unbelegt.</p>
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><ins data-feinsatz="aus" lang="de-CH">+41 26 324 11 13</ins><span class="land">Deutsch (Schweiz)</span></div><div class="bsp-zeichen"><code class="richtig">+41<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>26<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>324<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>11<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>13</code></div></li></ul>
@@ -1021,7 +1028,7 @@ datum numerisch ohne leerzeichen: 07.12.2026 oder iso 2026-12-07. ausgeschrieben
 am 7. dezember
 am 7. dezember
 2026-12-07">
-  <h3><a class="id" href="#ZA07">ZA07</a> <span class="titel">Tag und Monat untrennbar</span></h3>
+  <h3><a class="id" href="#ZA07">ZA07</a> <span class="titel">Tag und Monat untrennbar</span><details class="melden"><summary aria-label="ZA07 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZA07">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZA07">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZA07">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZA07">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZA07">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Datum numerisch ohne Leerzeichen: 07.12.2026 oder ISO 2026-12-07. Ausgeschrieben: 7.⍽Dezember 2026 (Tag und Monat untrennbar).</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">am 7. Dezember</del><span class="pfeil" aria-hidden="true">→</span><ins>am 7. Dezember</ins></div><div class="bsp-zeichen"><code class="falsch">am<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>7.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Dezember</code><code class="richtig">am<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>7.<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>Dezember</code></div></li><li class="bsp"><div class="bsp-satz"><ins>2026-12-07</ins></div></li></ul>
@@ -1041,7 +1048,7 @@ geprüft vor einer liste von substantiven (auflage, jahrhundert, platz u. a.),
 
 im 20. jahrhundert
 im 20. jahrhundert">
-  <h3><a class="id" href="#ZA08">ZA08</a> <span class="titel">Ordnungszahl und Substantiv</span></h3>
+  <h3><a class="id" href="#ZA08">ZA08</a> <span class="titel">Ordnungszahl und Substantiv</span><details class="melden"><summary aria-label="ZA08 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZA08">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZA08">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZA08">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZA08">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZA08">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Ordnungszahl vor Substantiv nicht trennen: 3.⍽Auflage, Ludwig⍽XIV.</p>
   <p class="hinweis">Geprüft vor einer Liste von Substantiven (Auflage, Jahrhundert, Platz u. a.), nicht bei römischen Zahlen.</p>
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">im 20. Jahrhundert</del><span class="pfeil" aria-hidden="true">→</span><ins>im 20. Jahrhundert</ins></div><div class="bsp-zeichen"><code class="falsch">im<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>20.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Jahrhundert</code><code class="richtig">im<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>20.<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>Jahrhundert</code></div></li></ul>
@@ -1063,7 +1070,7 @@ nach §5 gilt
 nach § 5 gilt
 nach §§ 5–7
 nach §§ 5–7">
-  <h3><a class="id" href="#ZA09">ZA09</a> <span class="titel">Paragraf und Zahl</span></h3>
+  <h3><a class="id" href="#ZA09">ZA09</a> <span class="titel">Paragraf und Zahl</span><details class="melden"><summary aria-label="ZA09 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZA09">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZA09">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZA09">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZA09">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZA09">Regelwunsch</a></li></ul></details></h3>
   <p class="text">§ und §§ mit schmalem geschütztem Abstand vor der Zahl. Ohne Zahl wird das Wort ausgeschrieben.</p>
   <p class="hinweis">Stufe W: DIN-Regel unbelegt, Detailtypografie stützt nur die Empfehlung.</p>
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">nach §5 gilt</del><span class="pfeil" aria-hidden="true">→</span><ins>nach § 5 gilt</ins></div><div class="bsp-zeichen"><code class="falsch">nach<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>§5<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>gilt</code><code class="richtig">nach<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>§<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>5<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>gilt</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">nach §§ 5–7</del><span class="pfeil" aria-hidden="true">→</span><ins>nach §§ 5–7</ins></div><div class="bsp-zeichen"><code class="falsch">nach<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>§§<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>5–7</code><code class="richtig">nach<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>§§<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>5–7</code></div></li></ul>
@@ -1081,7 +1088,7 @@ tabellenziffern
 tabellen und listen: tabellenziffern (tnum), ausrichtung am komma, auffüllen mit ziffernleerzeichen u+2007.
 ebene 3 (satz), nicht im text prüfbar.
 ">
-  <h3><a class="id" href="#ZA10">ZA10</a> <span class="titel">Tabellenziffern</span></h3>
+  <h3><a class="id" href="#ZA10">ZA10</a> <span class="titel">Tabellenziffern</span><details class="melden"><summary aria-label="ZA10 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZA10">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZA10">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZA10">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZA10">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZA10">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Tabellen und Listen: Tabellenziffern (tnum), Ausrichtung am Komma, auffüllen mit Ziffernleerzeichen U+2007.</p>
   <p class="hinweis">Ebene 3 (Satz), nicht im Text prüfbar.</p>
   <p class="leer">Noch ohne Beispiel.</p>
@@ -1101,7 +1108,7 @@ vierstellige zahl nicht gliedern (ausser in tabellen).
 
 kosten 4 500
 kosten 4500">
-  <h3><a class="id" href="#ZA11">ZA11</a> <span class="titel">Vierstellige nicht gliedern</span></h3>
+  <h3><a class="id" href="#ZA11">ZA11</a> <span class="titel">Vierstellige nicht gliedern</span><details class="melden"><summary aria-label="ZA11 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ZA11">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ZA11">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ZA11">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ZA11">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ZA11">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Vierstellige Zahl nicht gliedern (ausser in Tabellen).</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Kosten 4 500</del><span class="pfeil" aria-hidden="true">→</span><ins>Kosten 4500</ins></div><div class="bsp-zeichen"><code class="falsch">Kosten<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>4<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>500</code><code class="richtig">Kosten<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>4500</code></div></li></ul>
@@ -1129,7 +1136,7 @@ text - text
 text – text
 word - word
 word—word">
-  <h3><a class="id" href="#ST01">ST01</a> <span class="titel">Gedankenstrich</span></h3>
+  <h3><a class="id" href="#ST01">ST01</a> <span class="titel">Gedankenstrich</span><details class="melden"><summary aria-label="ST01 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ST01">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ST01">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ST01">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ST01">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ST01">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Gedankenstrich ist der Halbgeviertstrich <code>–</code> (U+2013) mit Wortabstand davor und danach. Der Abstand vor dem Strich ist geschützt, damit der Strich nicht am Zeilenanfang steht.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Text - Text</del><span class="pfeil" aria-hidden="true">→</span><ins>Text – Text</ins></div><div class="bsp-zeichen"><code class="falsch">Text<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>-<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Text</code><code class="richtig">Text<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>–<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Text</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="en">word - word</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="en">word—word</ins><span class="land">Englisch</span></div></li></ul>
@@ -1149,7 +1156,7 @@ geviertstrich — (u+2014) ist im deutschen als gedankenstrich unüblich. erlaub
 
 wort—wort
 wort – wort">
-  <h3><a class="id" href="#ST02">ST02</a> <span class="titel">Kein Geviertstrich im Deutschen</span></h3>
+  <h3><a class="id" href="#ST02">ST02</a> <span class="titel">Kein Geviertstrich im Deutschen</span><details class="melden"><summary aria-label="ST02 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ST02">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ST02">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ST02">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ST02">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ST02">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Geviertstrich <code>—</code> (U+2014) ist im Deutschen als Gedankenstrich unüblich. Erlaubt in Tabellen als Leerfeld und als Strich im US-Englischen.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Wort—Wort</del><span class="pfeil" aria-hidden="true">→</span><ins>Wort – Wort</ins></div><div class="bsp-zeichen"><code class="falsch">Wort—Wort</code><code class="richtig">Wort<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>–<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Wort</code></div></li></ul>
@@ -1171,7 +1178,7 @@ sprechstunde 10-12 uhr
 sprechstunde 10–12 uhr
 mo-fr offen
 mo–fr offen">
-  <h3><a class="id" href="#ST03">ST03</a> <span class="titel">Bis-Strich ohne Abstand</span></h3>
+  <h3><a class="id" href="#ST03">ST03</a> <span class="titel">Bis-Strich ohne Abstand</span><details class="melden"><summary aria-label="ST03 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ST03">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ST03">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ST03">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ST03">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ST03">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Bis-Strich ist <code>–</code> ohne Abstände bei einfachen Gliedern. DIN 5008 setzt ihn mit Abständen (7 – 10 Euro); im Satz und nach Bundeskanzlei ohne.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Sprechstunde 10-12 Uhr</del><span class="pfeil" aria-hidden="true">→</span><ins>Sprechstunde 10–12 Uhr</ins></div><div class="bsp-zeichen"><code class="falsch">Sprechstunde<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>10-12<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Uhr</code><code class="richtig">Sprechstunde<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>10–12<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>Uhr</code></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Mo-Fr offen</del><span class="pfeil" aria-hidden="true">→</span><ins>Mo–Fr offen</ins></div></li></ul>
@@ -1190,7 +1197,7 @@ bis-strich mit abständen bei mehrteiligen gliedern.
 
 
 1. januar – 31. märz">
-  <h3><a class="id" href="#ST04">ST04</a> <span class="titel">Bis-Strich bei mehrteiligen Gliedern</span></h3>
+  <h3><a class="id" href="#ST04">ST04</a> <span class="titel">Bis-Strich bei mehrteiligen Gliedern</span><details class="melden"><summary aria-label="ST04 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ST04">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ST04">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ST04">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ST04">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ST04">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Bis-Strich mit Abständen bei mehrteiligen Gliedern.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><ins>1. Januar – 31. März</ins></div><div class="bsp-zeichen"><code class="richtig">1.<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>Januar<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>–<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>31.<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>März</code></div></li></ul>
@@ -1210,7 +1217,7 @@ streckenstrich – ohne abstände.
 
 basel-zürich
 basel–zürich">
-  <h3><a class="id" href="#ST05">ST05</a> <span class="titel">Streckenstrich</span></h3>
+  <h3><a class="id" href="#ST05">ST05</a> <span class="titel">Streckenstrich</span><details class="melden"><summary aria-label="ST05 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ST05">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ST05">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ST05">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ST05">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ST05">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Streckenstrich <code>–</code> ohne Abstände.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Basel-Zürich</del><span class="pfeil" aria-hidden="true">→</span><ins>Basel–Zürich</ins></div></li></ul>
@@ -1230,7 +1237,7 @@ gegen-strich
 
 fcz - fcb
 fcz – fcb">
-  <h3><a class="id" href="#ST06">ST06</a> <span class="titel">Gegen-Strich</span></h3>
+  <h3><a class="id" href="#ST06">ST06</a> <span class="titel">Gegen-Strich</span><details class="melden"><summary aria-label="ST06 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ST06">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ST06">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ST06">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ST06">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ST06">Regelwunsch</a></li></ul></details></h3>
   <p class="text">‹gegen› mit <code>–</code> und Abständen.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">FCZ - FCB</del><span class="pfeil" aria-hidden="true">→</span><ins>FCZ – FCB</ins></div><div class="bsp-zeichen"><code class="falsch">FCZ<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>-<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>FCB</code><code class="richtig">FCZ<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>–<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>FCB</code></div></li></ul>
@@ -1251,7 +1258,7 @@ bindestrich - (u+002d) ohne abstände, ergänzungsstrich mit abstand danach.
 ein - und ausgang
 ein- und ausgang
 ein- und ausgang">
-  <h3><a class="id" href="#ST07">ST07</a> <span class="titel">Bindestrich und Ergänzungsstrich</span></h3>
+  <h3><a class="id" href="#ST07">ST07</a> <span class="titel">Bindestrich und Ergänzungsstrich</span><details class="melden"><summary aria-label="ST07 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ST07">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ST07">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ST07">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ST07">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ST07">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Bindestrich <code>-</code> (U+002D) ohne Abstände, Ergänzungsstrich mit Abstand danach.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Ein - und Ausgang</del><span class="pfeil" aria-hidden="true">→</span><ins>Ein- und Ausgang</ins></div></li><li class="bsp"><div class="bsp-satz"><ins>Ein- und Ausgang</ins></div></li></ul>
@@ -1271,7 +1278,7 @@ doppel-bindestrich -- ist kein strich.
 
 seiten 10--12
 seiten 10–12">
-  <h3><a class="id" href="#ST08">ST08</a> <span class="titel">Kein Doppel-Bindestrich</span></h3>
+  <h3><a class="id" href="#ST08">ST08</a> <span class="titel">Kein Doppel-Bindestrich</span><details class="melden"><summary aria-label="ST08 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ST08">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ST08">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ST08">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ST08">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ST08">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Doppel-Bindestrich <code>--</code> ist kein Strich.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Seiten 10--12</del><span class="pfeil" aria-hidden="true">→</span><ins>Seiten 10–12</ins></div></li></ul>
@@ -1289,7 +1296,7 @@ geschützter bindestrich
 bindestrich, der nicht umbrechen soll: geschützter bindestrich u+2011, nur wenn die schrift ihn hat.
 
 ">
-  <h3><a class="id" href="#ST09">ST09</a> <span class="titel">Geschützter Bindestrich</span></h3>
+  <h3><a class="id" href="#ST09">ST09</a> <span class="titel">Geschützter Bindestrich</span><details class="melden"><summary aria-label="ST09 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ST09">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ST09">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ST09">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ST09">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ST09">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Bindestrich, der nicht umbrechen soll: geschützter Bindestrich U+2011, nur wenn die Schrift ihn hat.</p>
   
   <p class="leer">Noch ohne Beispiel.</p>
@@ -1309,7 +1316,7 @@ strich statt doppelnull bei glatten beträgen: 10,– (ze07).
 
 preis 10,-
 preis 10,–">
-  <h3><a class="id" href="#ST10">ST10</a> <span class="titel">Strich bei glatten Beträgen</span></h3>
+  <h3><a class="id" href="#ST10">ST10</a> <span class="titel">Strich bei glatten Beträgen</span><details class="melden"><summary aria-label="ST10 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ST10">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ST10">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ST10">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ST10">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ST10">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Strich statt Doppelnull bei glatten Beträgen: 10,– (ZE07).</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Preis 10,-</del><span class="pfeil" aria-hidden="true">→</span><ins>Preis 10,–</ins></div></li></ul>
@@ -1329,7 +1336,7 @@ kein gedankenstrich am zeilenanfang. folgt aus st01.
 
 wort – wort
 wort – wort">
-  <h3><a class="id" href="#ST11">ST11</a> <span class="titel">Kein Gedankenstrich am Zeilenanfang</span></h3>
+  <h3><a class="id" href="#ST11">ST11</a> <span class="titel">Kein Gedankenstrich am Zeilenanfang</span><details class="melden"><summary aria-label="ST11 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ST11">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ST11">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ST11">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ST11">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ST11">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Kein Gedankenstrich am Zeilenanfang. Folgt aus ST01.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Wort – Wort</del><span class="pfeil" aria-hidden="true">→</span><ins>Wort – Wort</ins></div><div class="bsp-zeichen"><code class="falsch">Wort<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>–<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Wort</code><code class="richtig">Wort<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>–<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Wort</code></div></li></ul>
@@ -1349,7 +1356,7 @@ kein bis-strich nach ‹von›/‹vom›/‹zwischen›: entweder ‹von … bi
 
 von 1939–1945
 von 1939 bis 1945">
-  <h3><a class="id" href="#ST12">ST12</a> <span class="titel">Kein Bis-Strich nach von, vom, zwischen</span></h3>
+  <h3><a class="id" href="#ST12">ST12</a> <span class="titel">Kein Bis-Strich nach von, vom, zwischen</span><details class="melden"><summary aria-label="ST12 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=ST12">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=ST12">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=ST12">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=ST12">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=ST12">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Kein Bis-Strich nach ‹von›/‹vom›/‹zwischen›: entweder ‹von … bis› oder Strich allein.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">von 1939–1945</del><span class="pfeil" aria-hidden="true">→</span><ins>von 1939 bis 1945</ins></div></li></ul>
@@ -1379,7 +1386,7 @@ er sagte &quot;grüezi&quot;.
 er sagte «grüezi».
 he said &quot;hi&quot;.
 he said “hi”.">
-  <h3><a class="id" href="#AZ01">AZ01</a> <span class="titel">Keine Zollzeichen als Anführung</span></h3>
+  <h3><a class="id" href="#AZ01">AZ01</a> <span class="titel">Keine Zollzeichen als Anführung</span><details class="melden"><summary aria-label="AZ01 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=AZ01">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=AZ01">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=AZ01">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=AZ01">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=AZ01">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Keine Zoll-Zeichen <code>&quot;</code> <code>&#x27;</code> als Anführungen.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Er sagte &quot;Hallo&quot;.</del><span class="pfeil" aria-hidden="true">→</span><ins>Er sagte „Hallo“.</ins></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="de-CH">Er sagte &quot;Grüezi&quot;.</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="de-CH">Er sagte «Grüezi».</ins><span class="land">Deutsch (Schweiz)</span></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="en">He said &quot;hi&quot;.</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="en">He said “hi”.</ins><span class="land">Englisch</span></div></li></ul>
@@ -1399,7 +1406,7 @@ deutsche anführungen: „ (u+201e) unten öffnend, “ (u+201c) oben schließen
 
 das ist “falsch”.
 das ist „falsch“.">
-  <h3><a class="id" href="#AZ02">AZ02</a> <span class="titel">Deutsche Anführung</span></h3>
+  <h3><a class="id" href="#AZ02">AZ02</a> <span class="titel">Deutsche Anführung</span><details class="melden"><summary aria-label="AZ02 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=AZ02">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=AZ02">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=AZ02">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=AZ02">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=AZ02">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Deutsche Anführungen: <code>„</code> (U+201E) unten öffnend, <code>“</code> (U+201C) oben schließend. Die englische Form <code>“…”</code> ist falsch.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Das ist “falsch”.</del><span class="pfeil" aria-hidden="true">→</span><ins>Das ist „falsch“.</ins></div></li></ul>
@@ -1419,7 +1426,7 @@ gerade einfache anführung repariert der prüfer nur heuristisch (stufe h).
 
 er sagte &#x27;ja&#x27; laut
 er sagte ‚ja‘ laut">
-  <h3><a class="id" href="#AZ03">AZ03</a> <span class="titel">Halbe Anführung</span></h3>
+  <h3><a class="id" href="#AZ03">AZ03</a> <span class="titel">Halbe Anführung</span><details class="melden"><summary aria-label="AZ03 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=AZ03">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=AZ03">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=AZ03">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=AZ03">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=AZ03">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Halbe Anführungen: ‚…‘ (U+201A / U+2018).</p>
   <p class="hinweis">Gerade einfache Anführung repariert der Prüfer nur heuristisch (Stufe H).</p>
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Er sagte &#x27;ja&#x27; laut</del><span class="pfeil" aria-hidden="true">→</span><ins>Er sagte ‚ja‘ laut</ins></div></li></ul>
@@ -1440,7 +1447,7 @@ guillemets im deutschen buchsatz zeigen nach innen »text«, in der schweiz nach
 «text» in deutschland
 er sagte „grüezi“.
 er sagte «grüezi».">
-  <h3><a class="id" href="#AZ04">AZ04</a> <span class="titel">Guillemets je Land</span></h3>
+  <h3><a class="id" href="#AZ04">AZ04</a> <span class="titel">Guillemets je Land</span><details class="melden"><summary aria-label="AZ04 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=AZ04">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=AZ04">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=AZ04">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=AZ04">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=AZ04">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Guillemets im deutschen Buchsatz zeigen nach innen »Text«, in der Schweiz nach außen «Text».</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">«Text» in Deutschland</del></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="de-CH">Er sagte „Grüezi“.</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="de-CH">Er sagte «Grüezi».</ins><span class="land">Deutsch (Schweiz)</span></div></li></ul>
@@ -1460,7 +1467,7 @@ kein abstand innen (de). ausnahme französisch: «⸱texte⸱».
 
 „ text “
 „text“">
-  <h3><a class="id" href="#AZ05">AZ05</a> <span class="titel">Kein Abstand innen an Anführungen</span></h3>
+  <h3><a class="id" href="#AZ05">AZ05</a> <span class="titel">Kein Abstand innen an Anführungen</span><details class="melden"><summary aria-label="AZ05 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=AZ05">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=AZ05">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=AZ05">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=AZ05">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=AZ05">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Kein Abstand innen (de). Ausnahme Französisch: «⸱texte⸱».</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">„ Text “</del><span class="pfeil" aria-hidden="true">→</span><ins>„Text“</ins></div></li></ul>
@@ -1482,7 +1489,7 @@ geht&#x27;s
 geht’s
 geht´s
 geht’s">
-  <h3><a class="id" href="#AZ06">AZ06</a> <span class="titel">Apostroph</span></h3>
+  <h3><a class="id" href="#AZ06">AZ06</a> <span class="titel">Apostroph</span><details class="melden"><summary aria-label="AZ06 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=AZ06">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=AZ06">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=AZ06">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=AZ06">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=AZ06">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Apostroph ist <code>’</code> (U+2019). <code>&#x27;</code> und <code>´</code> <code>‘</code> sind falsch.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">geht&#x27;s</del><span class="pfeil" aria-hidden="true">→</span><ins>geht’s</ins></div></li><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">geht´s</del><span class="pfeil" aria-hidden="true">→</span><ins>geht’s</ins></div></li></ul>
@@ -1503,7 +1510,7 @@ kein apostroph vor genitiv-s (außer zur verdeutlichung des namens). bei namen a
 peter&#x27;s laden
 peters laden
 buess’ rücktritt">
-  <h3><a class="id" href="#AZ07">AZ07</a> <span class="titel">Kein Apostroph vor Genitiv-s</span></h3>
+  <h3><a class="id" href="#AZ07">AZ07</a> <span class="titel">Kein Apostroph vor Genitiv-s</span><details class="melden"><summary aria-label="AZ07 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=AZ07">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=AZ07">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=AZ07">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=AZ07">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=AZ07">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Kein Apostroph vor Genitiv-s (außer zur Verdeutlichung des Namens). Bei Namen auf s, z, x ist der Apostroph richtig (Buess’ Rücktritt).</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Peter&#x27;s Laden</del><span class="pfeil" aria-hidden="true">→</span><ins>Peters Laden</ins></div></li><li class="bsp"><div class="bsp-satz"><ins>Buess’ Rücktritt</ins></div></li></ul>
@@ -1523,7 +1530,7 @@ zwischen anführung und kursivtext oder zwischen verschachtelten anführungen wi
 
 „‚text‘“
 „ ‚text‘ “">
-  <h3><a class="id" href="#AZ08">AZ08</a> <span class="titel">Optischer Ausgleich an Anführungen</span></h3>
+  <h3><a class="id" href="#AZ08">AZ08</a> <span class="titel">Optischer Ausgleich an Anführungen</span><details class="melden"><summary aria-label="AZ08 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=AZ08">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=AZ08">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=AZ08">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=AZ08">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=AZ08">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Zwischen Anführung und Kursivtext oder zwischen verschachtelten Anführungen wie ‚“ kann ein Haarspatium nötig sein. Eigentlich Aufgabe des Kernings.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">„‚Text‘“</del><span class="pfeil" aria-hidden="true">→</span><ins>„ ‚Text‘ “</ins></div><div class="bsp-zeichen"><code class="falsch">„‚Text‘“</code><code class="richtig">„<span class="z z-ha" title="Haarspatium U+200A"> </span>‚Text‘<span class="z z-ha" title="Haarspatium U+200A"> </span>“</code></div></li></ul>
@@ -1549,7 +1556,7 @@ drei punkte als ein zeichen … (u+2026). ist … in der schrift zu eng: .ǀ.ǀ.
 
 warte...
 warte…">
-  <h3><a class="id" href="#AU01">AU01</a> <span class="titel">Auslassungszeichen</span></h3>
+  <h3><a class="id" href="#AU01">AU01</a> <span class="titel">Auslassungszeichen</span><details class="melden"><summary aria-label="AU01 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=AU01">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=AU01">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=AU01">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=AU01">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=AU01">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Drei Punkte als ein Zeichen <code>…</code> (U+2026). Ist <code>…</code> in der Schrift zu eng: <code>.ǀ.ǀ.</code></p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Warte...</del><span class="pfeil" aria-hidden="true">→</span><ins>Warte…</ins></div></li></ul>
@@ -1570,7 +1577,7 @@ nie vier punkte. am satzende gibt es keinen zusätzlichen schlusspunkt. frage- u
 ende....
 ende…
 was…?">
-  <h3><a class="id" href="#AU02">AU02</a> <span class="titel">Nie vier Punkte</span></h3>
+  <h3><a class="id" href="#AU02">AU02</a> <span class="titel">Nie vier Punkte</span><details class="melden"><summary aria-label="AU02 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=AU02">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=AU02">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=AU02">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=AU02">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=AU02">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Nie vier Punkte. Am Satzende gibt es keinen zusätzlichen Schlusspunkt. Frage- und Ausrufezeichen bleiben stehen.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Ende....</del><span class="pfeil" aria-hidden="true">→</span><ins>Ende…</ins></div></li><li class="bsp"><div class="bsp-satz"><ins>Was…?</ins></div></li></ul>
@@ -1590,7 +1597,7 @@ fehlt ein ganzes wort, steht ein abstand vor … (geschützt). fehlt ein worttei
 
 er sagte …
 er sagte …">
-  <h3><a class="id" href="#AU03">AU03</a> <span class="titel">Abstand vor Auslassung</span></h3>
+  <h3><a class="id" href="#AU03">AU03</a> <span class="titel">Abstand vor Auslassung</span><details class="melden"><summary aria-label="AU03 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=AU03">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=AU03">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=AU03">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=AU03">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=AU03">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Fehlt ein ganzes Wort, steht ein Abstand vor <code>…</code> (geschützt). Fehlt ein Wortteil, steht keiner.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Er sagte …</del><span class="pfeil" aria-hidden="true">→</span><ins>Er sagte …</ins></div><div class="bsp-zeichen"><code class="falsch">Er<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>sagte<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>…</code><code class="richtig">Er<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>sagte<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>…</code></div></li></ul>
@@ -1610,7 +1617,7 @@ auslassung in zitaten: […] ohne abstand innen.
 
 zitat [ … ] ende
 zitat […] ende">
-  <h3><a class="id" href="#AU04">AU04</a> <span class="titel">Auslassung in Zitaten</span></h3>
+  <h3><a class="id" href="#AU04">AU04</a> <span class="titel">Auslassung in Zitaten</span><details class="melden"><summary aria-label="AU04 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=AU04">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=AU04">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=AU04">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=AU04">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=AU04">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Auslassung in Zitaten: […] ohne Abstand innen.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Zitat [ … ] Ende</del><span class="pfeil" aria-hidden="true">→</span><ins>Zitat […] Ende</ins></div></li></ul>
@@ -1636,7 +1643,7 @@ schrägstrich ohne abstände zwischen einfachen wörtern.
 
 sie kommen und / oder gehen.
 sie kommen und/oder gehen.">
-  <h3><a class="id" href="#SZ01">SZ01</a> <span class="titel">Schrägstrich ohne Abstand</span></h3>
+  <h3><a class="id" href="#SZ01">SZ01</a> <span class="titel">Schrägstrich ohne Abstand</span><details class="melden"><summary aria-label="SZ01 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=SZ01">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=SZ01">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=SZ01">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=SZ01">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=SZ01">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Schrägstrich ohne Abstände zwischen einfachen Wörtern.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Sie kommen und / oder gehen.</del><span class="pfeil" aria-hidden="true">→</span><ins>Sie kommen und/oder gehen.</ins></div></li></ul>
@@ -1656,7 +1663,7 @@ schrägstrich mit abständen zwischen mehrteiligen gliedern.
 
 maria müller/manuela meier
 maria müller / manuela meier">
-  <h3><a class="id" href="#SZ02">SZ02</a> <span class="titel">Schrägstrich mit Abstand bei Wortgruppen</span></h3>
+  <h3><a class="id" href="#SZ02">SZ02</a> <span class="titel">Schrägstrich mit Abstand bei Wortgruppen</span><details class="melden"><summary aria-label="SZ02 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=SZ02">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=SZ02">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=SZ02">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=SZ02">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=SZ02">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Schrägstrich mit Abständen zwischen mehrteiligen Gliedern.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Maria Müller/Manuela Meier</del><span class="pfeil" aria-hidden="true">→</span><ins>Maria Müller / Manuela Meier</ins></div></li></ul>
@@ -1675,7 +1682,7 @@ ein haarspatium um den schrägstrich ist optional (optisch zwischen versalien od
 
 
 2025 / 26">
-  <h3><a class="id" href="#SZ03">SZ03</a> <span class="titel">Haarspatium um den Schrägstrich</span></h3>
+  <h3><a class="id" href="#SZ03">SZ03</a> <span class="titel">Haarspatium um den Schrägstrich</span><details class="melden"><summary aria-label="SZ03 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=SZ03">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=SZ03">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=SZ03">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=SZ03">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=SZ03">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Ein Haarspatium um den Schrägstrich ist optional (optisch zwischen Versalien oder Ziffern).</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><ins>2025 / 26</ins></div><div class="bsp-zeichen"><code class="richtig">2025<span class="z z-ha" title="Haarspatium U+200A"> </span>/<span class="z z-ha" title="Haarspatium U+200A"> </span>26</code></div></li></ul>
@@ -1695,7 +1702,7 @@ et-zeichen mit abstand
 
 müller&amp;co.
 müller &amp; co.">
-  <h3><a class="id" href="#SZ04">SZ04</a> <span class="titel">Et-Zeichen mit Abstand</span></h3>
+  <h3><a class="id" href="#SZ04">SZ04</a> <span class="titel">Et-Zeichen mit Abstand</span><details class="melden"><summary aria-label="SZ04 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=SZ04">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=SZ04">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=SZ04">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=SZ04">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=SZ04">Regelwunsch</a></li></ul></details></h3>
   <p class="text">&amp; mit Wortabständen. In Firmennamen nach Schreibweise der Firma.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Müller&amp;Co.</del><span class="pfeil" aria-hidden="true">→</span><ins>Müller &amp; Co.</ins></div></li></ul>
@@ -1713,7 +1720,7 @@ handle und hashtag
 @, # ohne abstand an das folgewort (handles, hashtags).
 kein prüfer; der prüfer schützt handles und hashtags vor allen regeln.
 ">
-  <h3><a class="id" href="#SZ05">SZ05</a> <span class="titel">Handle und Hashtag</span></h3>
+  <h3><a class="id" href="#SZ05">SZ05</a> <span class="titel">Handle und Hashtag</span><details class="melden"><summary aria-label="SZ05 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=SZ05">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=SZ05">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=SZ05">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=SZ05">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=SZ05">Regelwunsch</a></li></ul></details></h3>
   <p class="text">@, # ohne Abstand an das Folgewort (Handles, Hashtags).</p>
   <p class="hinweis">Kein Prüfer; der Prüfer schützt Handles und Hashtags vor allen Regeln.</p>
   <p class="leer">Noch ohne Beispiel.</p>
@@ -1733,7 +1740,7 @@ ziffer in klammer (1): kein abstand innen. nach der klammer wortabstand.
 
 punkt ( 1 ) gilt
 punkt (1) gilt">
-  <h3><a class="id" href="#SZ06">SZ06</a> <span class="titel">Ziffer in Klammer</span></h3>
+  <h3><a class="id" href="#SZ06">SZ06</a> <span class="titel">Ziffer in Klammer</span><details class="melden"><summary aria-label="SZ06 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=SZ06">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=SZ06">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=SZ06">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=SZ06">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=SZ06">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Ziffer in Klammer (1): kein Abstand innen. Nach der Klammer Wortabstand.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Punkt ( 1 ) gilt</del><span class="pfeil" aria-hidden="true">→</span><ins>Punkt (1) gilt</ins></div></li></ul>
@@ -1753,7 +1760,7 @@ gradzeichen ° (u+00b0) nicht durch º (u+00ba, ordinalindikator) oder hochgeste
 
 es hat 20º.
 es hat 20°.">
-  <h3><a class="id" href="#SZ07">SZ07</a> <span class="titel">Gradzeichen statt Ordinalindikator</span></h3>
+  <h3><a class="id" href="#SZ07">SZ07</a> <span class="titel">Gradzeichen statt Ordinalindikator</span><details class="melden"><summary aria-label="SZ07 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=SZ07">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=SZ07">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=SZ07">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=SZ07">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=SZ07">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Gradzeichen ° (U+00B0) nicht durch º (U+00BA, Ordinalindikator) oder hochgestellte 0 ersetzen.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Es hat 20º.</del><span class="pfeil" aria-hidden="true">→</span><ins>Es hat 20°.</ins></div></li></ul>
@@ -1771,7 +1778,7 @@ multiplikationspunkt
 multiplikationspunkt · (u+00b7) bzw. ⋅ (u+22c5) mit schmalem abstand.
 
 ">
-  <h3><a class="id" href="#SZ08">SZ08</a> <span class="titel">Multiplikationspunkt</span></h3>
+  <h3><a class="id" href="#SZ08">SZ08</a> <span class="titel">Multiplikationspunkt</span><details class="melden"><summary aria-label="SZ08 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=SZ08">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=SZ08">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=SZ08">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=SZ08">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=SZ08">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Multiplikationspunkt · (U+00B7) bzw. ⋅ (U+22C5) mit schmalem Abstand.</p>
   
   <p class="leer">Noch ohne Beispiel.</p>
@@ -1791,7 +1798,7 @@ per profil abwählbar, wo namen nie gebunden werden.
 
 j.r.r. tolkien
 j. r. r. tolkien">
-  <h3><a class="id" href="#SZ09">SZ09</a> <span class="titel">Initialen</span></h3>
+  <h3><a class="id" href="#SZ09">SZ09</a> <span class="titel">Initialen</span><details class="melden"><summary aria-label="SZ09 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=SZ09">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=SZ09">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=SZ09">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=SZ09">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=SZ09">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Initialen mit schmalem geschütztem Abstand.</p>
   <p class="hinweis">Per Profil abwählbar, wo Namen nie gebunden werden.</p>
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">J.R.R. Tolkien</del><span class="pfeil" aria-hidden="true">→</span><ins>J. R. R. Tolkien</ins></div><div class="bsp-zeichen"><code class="falsch">J.R.R.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Tolkien</code><code class="richtig">J.<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>R.<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>R.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Tolkien</code></div></li></ul>
@@ -1811,7 +1818,7 @@ mehrfache satzzeichen !!, ??, ?!? sind stil, aber ,, ist immer ein tippfehler (o
 
 ,,text&#x27;&#x27;
 „text“">
-  <h3><a class="id" href="#SZ10">SZ10</a> <span class="titel">Kein doppeltes Komma als Anführung</span></h3>
+  <h3><a class="id" href="#SZ10">SZ10</a> <span class="titel">Kein doppeltes Komma als Anführung</span><details class="melden"><summary aria-label="SZ10 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=SZ10">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=SZ10">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=SZ10">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=SZ10">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=SZ10">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Mehrfache Satzzeichen !!, ??, ?!? sind Stil, aber ,, ist immer ein Tippfehler (oft fälschlich als „).</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">,,Text&#x27;&#x27;</del><span class="pfeil" aria-hidden="true">→</span><ins>„Text“</ins></div></li></ul>
@@ -1831,7 +1838,7 @@ geprüft wird nur das kreuz.
 
 † 1980
 † 1980">
-  <h3><a class="id" href="#SZ11">SZ11</a> <span class="titel">Lebensdaten</span></h3>
+  <h3><a class="id" href="#SZ11">SZ11</a> <span class="titel">Lebensdaten</span><details class="melden"><summary aria-label="SZ11 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=SZ11">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=SZ11">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=SZ11">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=SZ11">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=SZ11">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Kreuz/Stern bei Lebensdaten: *⸱1900, †⸱1980 (schmal geschützt).</p>
   <p class="hinweis">Geprüft wird nur das Kreuz.</p>
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">† 1980</del><span class="pfeil" aria-hidden="true">→</span><ins>† 1980</ins></div><div class="bsp-zeichen"><code class="falsch">†<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>1980</code><code class="richtig">†<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>1980</code></div></li></ul>
@@ -1855,7 +1862,7 @@ versalien leicht sperren
 versalsatz und kapitälchen leicht sperren (5–10 % der schriftgröße bei lesegrößen; in großen graden weniger).
 prüfbar in css (text-transform: uppercase ohne letter-spacing); kein prüfer in etappe 1.
 ">
-  <h3><a class="id" href="#LW01">LW01</a> <span class="titel">Versalien leicht sperren</span></h3>
+  <h3><a class="id" href="#LW01">LW01</a> <span class="titel">Versalien leicht sperren</span><details class="melden"><summary aria-label="LW01 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=LW01">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=LW01">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=LW01">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=LW01">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=LW01">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Versalsatz und Kapitälchen leicht sperren (5–10 % der Schriftgröße bei Lesegrößen; in großen Graden weniger).</p>
   <p class="hinweis">Prüfbar in CSS (text-transform: uppercase ohne letter-spacing); kein Prüfer in Etappe 1.</p>
   <p class="leer">Noch ohne Beispiel.</p>
@@ -1873,7 +1880,7 @@ gemeine nicht sperren
 gemeine nicht sperren. ausnahme sperrung als auszeichnung: dann auch wortabstände sperren und ligaturen auflösen.
 
 ">
-  <h3><a class="id" href="#LW02">LW02</a> <span class="titel">Gemeine nicht sperren</span></h3>
+  <h3><a class="id" href="#LW02">LW02</a> <span class="titel">Gemeine nicht sperren</span><details class="melden"><summary aria-label="LW02 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=LW02">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=LW02">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=LW02">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=LW02">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=LW02">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Gemeine nicht sperren. Ausnahme Sperrung als Auszeichnung: dann auch Wortabstände sperren und Ligaturen auflösen.</p>
   
   <p class="leer">Noch ohne Beispiel.</p>
@@ -1891,7 +1898,7 @@ nachlaufende laufweite entfernen
 nachlaufende laufweite nach dem letzten buchstaben entfernen (zentrierte oder rechtsbündige versalzeilen wirken sonst verschoben).
 
 ">
-  <h3><a class="id" href="#LW03">LW03</a> <span class="titel">Nachlaufende Laufweite entfernen</span></h3>
+  <h3><a class="id" href="#LW03">LW03</a> <span class="titel">Nachlaufende Laufweite entfernen</span><details class="melden"><summary aria-label="LW03 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=LW03">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=LW03">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=LW03">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=LW03">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=LW03">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Nachlaufende Laufweite nach dem letzten Buchstaben entfernen (zentrierte oder rechtsbündige Versalzeilen wirken sonst verschoben).</p>
   
   <p class="leer">Noch ohne Beispiel.</p>
@@ -1911,7 +1918,7 @@ keine leerzeichen zwischen buchstaben zum sperren.
 
 titel s p e r r u n g hier
 titel sperrung hier">
-  <h3><a class="id" href="#LW04">LW04</a> <span class="titel">Nicht mit Leerzeichen sperren</span></h3>
+  <h3><a class="id" href="#LW04">LW04</a> <span class="titel">Nicht mit Leerzeichen sperren</span><details class="melden"><summary aria-label="LW04 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=LW04">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=LW04">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=LW04">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=LW04">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=LW04">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Keine Leerzeichen zwischen Buchstaben zum Sperren.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Titel S P E R R U N G hier</del><span class="pfeil" aria-hidden="true">→</span><ins>Titel SPERRUNG hier</ins></div></li></ul>
@@ -1937,7 +1944,7 @@ geprüft über eine liste von präfixen, nicht über nachsilben. duden-primärre
 
 die auflage
 die auf‌lage">
-  <h3><a class="id" href="#LI01">LI01</a> <span class="titel">Keine Ligatur über die Wortfuge</span></h3>
+  <h3><a class="id" href="#LI01">LI01</a> <span class="titel">Keine Ligatur über die Wortfuge</span><details class="melden"><summary aria-label="LI01 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=LI01">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=LI01">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=LI01">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=LI01">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=LI01">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Keine Ligatur über die Fuge eines zusammengesetzten Worts und vor Nachsilben wie -fach, -lich, -lein, -los, -ling; erlaubt bleiben fi vor -ig, -in, -isch (streifig, Chefin). Unterbrechen mit ZWNJ U+200C.</p>
   <p class="hinweis">Geprüft über eine Liste von Präfixen, nicht über Nachsilben. Duden-Primärregel unbelegt; DT und selnolig widersprechen sich bei -ig/-isch.</p>
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Die Auflage</del><span class="pfeil" aria-hidden="true">→</span><ins>Die Auf‌lage</ins></div><div class="bsp-zeichen"><code class="falsch">Die<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Auflage</code><code class="richtig">Die<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Auf<span class="z z-zw" title="Bindehemmer U+200C">‌</span>lage</code></div></li></ul>
@@ -1956,7 +1963,7 @@ ligaturen bleiben innerhalb des wortstamms.
 
 
 offizier">
-  <h3><a class="id" href="#LI02">LI02</a> <span class="titel">Ligaturen im Wortstamm</span></h3>
+  <h3><a class="id" href="#LI02">LI02</a> <span class="titel">Ligaturen im Wortstamm</span><details class="melden"><summary aria-label="LI02 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=LI02">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=LI02">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=LI02">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=LI02">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=LI02">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Ligaturen bleiben innerhalb des Wortstamms.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><ins>Offizier</ins></div></li></ul>
@@ -1974,7 +1981,7 @@ keine ligaturen bei sperrung
 bei gesperrtem text keine ligaturen (siehe lw02). browser schalten optionale ligaturen bei letter-spacing ≠ 0 ab.
 
 ">
-  <h3><a class="id" href="#LI03">LI03</a> <span class="titel">Keine Ligaturen bei Sperrung</span></h3>
+  <h3><a class="id" href="#LI03">LI03</a> <span class="titel">Keine Ligaturen bei Sperrung</span><details class="melden"><summary aria-label="LI03 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=LI03">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=LI03">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=LI03">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=LI03">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=LI03">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Bei gesperrtem Text keine Ligaturen (siehe LW02). Browser schalten optionale Ligaturen bei letter-spacing ≠ 0 ab.</p>
   
   <p class="leer">Noch ohne Beispiel.</p>
@@ -2000,7 +2007,7 @@ französisch: schmaler geschützter abstand vor ; ! ?
 
 bonjour !
 bonjour !">
-  <h3><a class="id" href="#FR01">FR01</a> <span class="titel">Abstand vor <code>;</code> <code>!</code> <code>?</code></span></h3>
+  <h3><a class="id" href="#FR01">FR01</a> <span class="titel">Abstand vor <code>;</code> <code>!</code> <code>?</code></span><details class="melden"><summary aria-label="FR01 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=FR01">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=FR01">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=FR01">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=FR01">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=FR01">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Französisch: schmaler geschützter Abstand vor <code>;</code> <code>!</code> <code>?</code></p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="fr">Bonjour !</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="fr">Bonjour !</ins><span class="land">Französisch</span></div><div class="bsp-zeichen"><code class="falsch">Bonjour<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>!</code><code class="richtig">Bonjour<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>!</code></div></li></ul>
@@ -2020,7 +2027,7 @@ französisch: geschützter wortabstand vor :
 
 note : ceci
 note : ceci">
-  <h3><a class="id" href="#FR02">FR02</a> <span class="titel">Abstand vor dem Doppelpunkt</span></h3>
+  <h3><a class="id" href="#FR02">FR02</a> <span class="titel">Abstand vor dem Doppelpunkt</span><details class="melden"><summary aria-label="FR02 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=FR02">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=FR02">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=FR02">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=FR02">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=FR02">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Französisch: geschützter Wortabstand vor <code>:</code></p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="fr">Note : ceci</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="fr">Note : ceci</ins><span class="land">Französisch</span></div><div class="bsp-zeichen"><code class="falsch">Note<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>:<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>ceci</code><code class="richtig">Note<span class="z z-nb" title="geschütztes Leerzeichen U+00A0"> </span>:<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>ceci</code></div></li></ul>
@@ -2040,7 +2047,7 @@ französisch: schmaler geschützter abstand innerhalb « ».
 
 « texte »
 « texte »">
-  <h3><a class="id" href="#FR03">FR03</a> <span class="titel">Abstand in Guillemets</span></h3>
+  <h3><a class="id" href="#FR03">FR03</a> <span class="titel">Abstand in Guillemets</span><details class="melden"><summary aria-label="FR03 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=FR03">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=FR03">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=FR03">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=FR03">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=FR03">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Französisch: schmaler geschützter Abstand innerhalb <code>« »</code>.</p>
   
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus" lang="fr">« texte »</del><span class="pfeil" aria-hidden="true">→</span><ins data-feinsatz="aus" lang="fr">« texte »</ins><span class="land">Französisch</span></div><div class="bsp-zeichen"><code class="falsch">«<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>texte<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>»</code><code class="richtig">«<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>texte<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>»</code></div></li></ul>
@@ -2064,7 +2071,7 @@ zeilenmass
 lesetext läuft höchstens 75 zeichen je zeile, wortzwischenräume mitgezählt. angenehm sind 45 bis 75, ideal rund 66.
 
 geschätzt: die breiteste zeile jedes blocks ab 40 zeichen (absatz, listenpunkt, zelle; auszeichnung darin zählt mit), geteilt durch die mittlere zeichenbreite des blocks. grenze mit --max einstellbar.">
-  <h3><a class="id" href="#MA01">MA01</a> <span class="titel">Zeilenmass</span></h3>
+  <h3><a class="id" href="#MA01">MA01</a> <span class="titel">Zeilenmass</span><details class="melden"><summary aria-label="MA01 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=MA01">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=MA01">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=MA01">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=MA01">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=MA01">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Lesetext läuft höchstens 75 Zeichen je Zeile, Wortzwischenräume mitgezählt. Angenehm sind 45 bis 75, ideal rund 66.</p>
   
   <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Geschätzt: die breiteste Zeile jedes Blocks ab 40 Zeichen (Absatz, Listenpunkt, Zelle; Auszeichnung darin zählt mit), geteilt durch die mittlere Zeichenbreite des Blocks. Grenze mit <code>--max</code> einstellbar.</p></div>
@@ -2082,7 +2089,7 @@ titel ausgleichen
 mehrzeilige titel brechen ausgeglichen um: die schlusszeile ist mindestens halb so lang wie die längste.
 
 titel (h1 bis h6, legend, summary) ohne text-wrap: balance. titel mit balance gleicht der browser aus; der bericht nennt ihre zahl als übersprungen.">
-  <h3><a class="id" href="#MA02">MA02</a> <span class="titel">Titel ausgleichen</span></h3>
+  <h3><a class="id" href="#MA02">MA02</a> <span class="titel">Titel ausgleichen</span><details class="melden"><summary aria-label="MA02 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=MA02">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=MA02">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=MA02">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=MA02">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=MA02">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Mehrzeilige Titel brechen ausgeglichen um: Die Schlusszeile ist mindestens halb so lang wie die längste.</p>
   
   <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Titel (<code>h1</code> bis <code>h6</code>, <code>legend</code>, <code>summary</code>) ohne <code>text-wrap: balance</code>. Titel mit <code>balance</code> gleicht der Browser aus; der Bericht nennt ihre Zahl als übersprungen.</p></div>
@@ -2100,7 +2107,7 @@ kein wort allein in der schlusszeile
 ein absatz endet nicht mit einem einzelnen kurzen wort in der letzten zeile.
 
 absätze ab sechs wörtern ohne text-wrap: pretty: schlusszeile mit einem einzigen wort und kürzer als ein viertel der längsten zeile. absätze mit pretty oder balance nennt der bericht als übersprungen.">
-  <h3><a class="id" href="#MA03">MA03</a> <span class="titel">Kein Wort allein in der Schlusszeile</span></h3>
+  <h3><a class="id" href="#MA03">MA03</a> <span class="titel">Kein Wort allein in der Schlusszeile</span><details class="melden"><summary aria-label="MA03 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=MA03">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=MA03">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=MA03">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=MA03">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=MA03">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Ein Absatz endet nicht mit einem einzelnen kurzen Wort in der letzten Zeile.</p>
   
   <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Absätze ab sechs Wörtern ohne <code>text-wrap: pretty</code>: Schlusszeile mit einem einzigen Wort und kürzer als ein Viertel der längsten Zeile. Absätze mit <code>pretty</code> oder <code>balance</code> nennt der Bericht als übersprungen.</p></div>
@@ -2118,7 +2125,7 @@ rand
 text hält am bildschirm mindestens 16 px abstand zum rand, und die seite scrollt nicht seitlich.
 die 16 px sind ein wert für telefone, kein zitat: die quellen begründen den umraum, nicht die zahl.
 jeder sichtbare text. ausgenommen sind seitlich scrollbare bereiche (codezeilen) und data-rand=&quot;frei&quot;. abstand mit --rand einstellbar.">
-  <h3><a class="id" href="#MA04">MA04</a> <span class="titel">Rand</span></h3>
+  <h3><a class="id" href="#MA04">MA04</a> <span class="titel">Rand</span><details class="melden"><summary aria-label="MA04 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=MA04">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=MA04">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=MA04">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=MA04">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=MA04">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Text hält am Bildschirm mindestens 16 px Abstand zum Rand, und die Seite scrollt nicht seitlich.</p>
   <p class="hinweis">Die 16 px sind ein Wert für Telefone, kein Zitat: Die Quellen begründen den Umraum, nicht die Zahl.</p>
   <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Jeder sichtbare Text. Ausgenommen sind seitlich scrollbare Bereiche (Codezeilen) und <code>data-rand=&quot;frei&quot;</code>. Abstand mit <code>--rand</code> einstellbar.</p></div>
@@ -2136,7 +2143,7 @@ durchschuss
 fliesstext hat einen zeilenabstand von 115 bis 170 % des schriftgrads; je länger die zeile, desto mehr.
 
 absätze ab 40 zeichen und zwei zeilen: line-height geteilt durch den schriftgrad. titel sind ausgenommen.">
-  <h3><a class="id" href="#MA05">MA05</a> <span class="titel">Durchschuss</span></h3>
+  <h3><a class="id" href="#MA05">MA05</a> <span class="titel">Durchschuss</span><details class="melden"><summary aria-label="MA05 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=MA05">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=MA05">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=MA05">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=MA05">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=MA05">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Fliesstext hat einen Zeilenabstand von 115 bis 170 % des Schriftgrads; je länger die Zeile, desto mehr.</p>
   
   <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Absätze ab 40 Zeichen und zwei Zeilen: <code>line-height</code> geteilt durch den Schriftgrad. Titel sind ausgenommen.</p></div>
@@ -2154,7 +2161,7 @@ das magische viereck
 schrift, zeilenlänge, zeilenabstand und umraum gemeinsam abstimmen: ändert sich eine ecke, werden die anderen nachgezogen. lesekomfort ist die summe, nicht ein einzelwert.
 
 ">
-  <h3><a class="id" href="#MA06">MA06</a> <span class="titel">Das magische Viereck</span></h3>
+  <h3><a class="id" href="#MA06">MA06</a> <span class="titel">Das magische Viereck</span><details class="melden"><summary aria-label="MA06 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=MA06">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=MA06">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=MA06">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=MA06">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=MA06">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Schrift, Zeilenlänge, Zeilenabstand und Umraum gemeinsam abstimmen: Ändert sich eine Ecke, werden die anderen nachgezogen. Lesekomfort ist die Summe, nicht ein Einzelwert.</p>
   
   
@@ -2172,7 +2179,7 @@ trennstriche in folge
 höchstens drei zeilen nacheinander enden mit einem trennstrich, im lesetext besser zwei. mehr bilden am rand eine leiter, die als muster mitliest.
 
 absätze: ein wort, dessen kästen über zwei zeilen laufen, ist getrennt (auch am bindestrich). gemeldet ab vier getrennten zeilen in folge.">
-  <h3><a class="id" href="#MA07">MA07</a> <span class="titel">Trennstriche in Folge</span></h3>
+  <h3><a class="id" href="#MA07">MA07</a> <span class="titel">Trennstriche in Folge</span><details class="melden"><summary aria-label="MA07 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=MA07">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=MA07">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=MA07">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=MA07">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=MA07">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Höchstens drei Zeilen nacheinander enden mit einem Trennstrich, im Lesetext besser zwei. Mehr bilden am Rand eine Leiter, die als Muster mitliest.</p>
   
   <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Absätze: Ein Wort, dessen Kästen über zwei Zeilen laufen, ist getrennt (auch am Bindestrich). Gemeldet ab vier getrennten Zeilen in Folge.</p></div>
@@ -2190,7 +2197,7 @@ sprache angegeben
 das dokument nennt seine sprache (lang an &lt;html&gt;). ohne sie trennt der browser nicht, und vorleser sprechen falsch aus.
 
 lang an &lt;html&gt;, einmal je seite.">
-  <h3><a class="id" href="#MA08">MA08</a> <span class="titel">Sprache angegeben</span></h3>
+  <h3><a class="id" href="#MA08">MA08</a> <span class="titel">Sprache angegeben</span><details class="melden"><summary aria-label="MA08 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=MA08">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=MA08">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=MA08">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=MA08">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=MA08">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Das Dokument nennt seine Sprache (<code>lang</code> an <code>&lt;html&gt;</code>). Ohne sie trennt der Browser nicht, und Vorleser sprechen falsch aus.</p>
   
   <div class="messung"><p class="messung-titel">Satzbild misst</p><p><code>lang</code> an <code>&lt;html&gt;</code>, einmal je Seite.</p></div>
@@ -2208,7 +2215,7 @@ kein cliffhanger
 kein kleines wort (artikel, präposition, konjunktion) am zeilenende, unter dem die nächste zeile schon aufgehört hat: es hängt in der luft und reisst den satz auseinander.
 abhilfe ist neu rechnen oder umformulieren, nicht binden (lz11): gebunden wandert das problem nur eine zeile weiter.
 absätze: letztes wort einer zeile aus der liste kleine_woerter_&lt;sprache&gt; (nach lang), und die nächste zeile endet links davon.">
-  <h3><a class="id" href="#MA09">MA09</a> <span class="titel">Kein Cliffhanger</span></h3>
+  <h3><a class="id" href="#MA09">MA09</a> <span class="titel">Kein Cliffhanger</span><details class="melden"><summary aria-label="MA09 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=MA09">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=MA09">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=MA09">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=MA09">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=MA09">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Kein kleines Wort (Artikel, Präposition, Konjunktion) am Zeilenende, unter dem die nächste Zeile schon aufgehört hat: Es hängt in der Luft und reisst den Satz auseinander.</p>
   <p class="hinweis">Abhilfe ist neu rechnen oder umformulieren, nicht binden (LZ11): Gebunden wandert das Problem nur eine Zeile weiter.</p>
   <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Absätze: letztes Wort einer Zeile aus der Liste <code>kleine_woerter_&lt;sprache&gt;</code> (nach <code>lang</code>), und die nächste Zeile endet links davon.</p></div>
@@ -2226,7 +2233,7 @@ titel nicht trennen
 überschriften, titeleien und kurze zeilen werden nicht getrennt; ein titel bricht zwischen wörtern um.
 
 titel (h1 bis h6, legend, summary): ein wort, dessen kästen über zwei zeilen laufen.">
-  <h3><a class="id" href="#MA10">MA10</a> <span class="titel">Titel nicht trennen</span></h3>
+  <h3><a class="id" href="#MA10">MA10</a> <span class="titel">Titel nicht trennen</span><details class="melden"><summary aria-label="MA10 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=MA10">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=MA10">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=MA10">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=MA10">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=MA10">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Überschriften, Titeleien und kurze Zeilen werden nicht getrennt; ein Titel bricht zwischen Wörtern um.</p>
   
   <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Titel (<code>h1</code> bis <code>h6</code>, <code>legend</code>, <code>summary</code>): ein Wort, dessen Kästen über zwei Zeilen laufen.</p></div>
@@ -2244,7 +2251,7 @@ stapel
 dasselbe wort steht nicht an drei zeilenanfängen oder -enden übereinander: das auge springt in die falsche zeile.
 
 absätze: erstes und letztes wort jeder zeile, ohne satzzeichen, gross- und kleinschreibung gleich.">
-  <h3><a class="id" href="#MA11">MA11</a> <span class="titel">Stapel</span></h3>
+  <h3><a class="id" href="#MA11">MA11</a> <span class="titel">Stapel</span><details class="melden"><summary aria-label="MA11 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=MA11">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=MA11">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=MA11">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=MA11">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=MA11">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Dasselbe Wort steht nicht an drei Zeilenanfängen oder -enden übereinander: Das Auge springt in die falsche Zeile.</p>
   
   <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Absätze: erstes und letztes Wort jeder Zeile, ohne Satzzeichen, Gross- und Kleinschreibung gleich.</p></div>
@@ -2262,7 +2269,7 @@ sparsam trennen
 eine trennung ist ein eingriff ins wort und lohnt sich nur, wo die zeile ohne den strich schlechter dasteht. blocksatz braucht trennung, flattersatz nur stellenweise, titel und namen nie (ma10). vor dem strich mindestens zwei, besser drei buchstaben, nach ihm drei; kein einzelner vokal; wörter unter sechs buchstaben bleiben ganz; das letzte wort eines absatzes auch. getrennt wird nur, wenn die zeile spürbar besser schliesst, etwa um eine silbe.
 hyphens: auto mit lang liefert nur die trennmuster: wo getrennt werden darf, nicht ob. wer leiter, schlusswort und mindestgewinn einhalten will, rechnet den umbruch selbst.
 ">
-  <h3><a class="id" href="#MA12">MA12</a> <span class="titel">Sparsam trennen</span></h3>
+  <h3><a class="id" href="#MA12">MA12</a> <span class="titel">Sparsam trennen</span><details class="melden"><summary aria-label="MA12 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=MA12">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=MA12">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=MA12">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=MA12">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=MA12">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Eine Trennung ist ein Eingriff ins Wort und lohnt sich nur, wo die Zeile ohne den Strich schlechter dasteht. Blocksatz braucht Trennung, Flattersatz nur stellenweise, Titel und Namen nie (MA10). Vor dem Strich mindestens zwei, besser drei Buchstaben, nach ihm drei; kein einzelner Vokal; Wörter unter sechs Buchstaben bleiben ganz; das letzte Wort eines Absatzes auch. Getrennt wird nur, wenn die Zeile spürbar besser schliesst, etwa um eine Silbe.</p>
   <p class="hinweis"><code>hyphens: auto</code> mit <code>lang</code> liefert nur die Trennmuster: wo getrennt werden darf, nicht ob. Wer Leiter, Schlusswort und Mindestgewinn einhalten will, rechnet den Umbruch selbst.</p>
   
@@ -2280,7 +2287,7 @@ sinnentstellende trennung
 keine trennung, die ein anderes wort lesen lässt, auch wenn die regeln sie erlauben: ur-instinkt statt urin-stinkt, spar-gelder statt spargel-der, be-inhalten statt bein-halten, druck-erzeugnis statt drucker-zeugnis. im zweifel an der wortfuge trennen.
 solche listen sind nie vollständig; sie wachsen mit dem, was auffällt.
 ">
-  <h3><a class="id" href="#MA13">MA13</a> <span class="titel">Sinnentstellende Trennung</span></h3>
+  <h3><a class="id" href="#MA13">MA13</a> <span class="titel">Sinnentstellende Trennung</span><details class="melden"><summary aria-label="MA13 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=MA13">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=MA13">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=MA13">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=MA13">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=MA13">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Keine Trennung, die ein anderes Wort lesen lässt, auch wenn die Regeln sie erlauben: Ur-instinkt statt Urin-stinkt, Spar-gelder statt Spargel-der, be-inhalten statt bein-halten, Druck-erzeugnis statt Drucker-zeugnis. Im Zweifel an der Wortfuge trennen.</p>
   <p class="hinweis">Solche Listen sind nie vollständig; sie wachsen mit dem, was auffällt.</p>
   
@@ -2298,7 +2305,7 @@ schusterjunge und hurenkind
 in spalten und auf seiten steht die erste zeile eines absatzes nicht allein am ende (schusterjunge), die letzte nicht allein am anfang der nächsten spalte oder seite (hurenkind). in css: orphans: 2; widows: 2.
 im fliesstext einer webseite gibt es weder spalte noch seite; die regel gilt für druck, spaltensatz und paginierung.
 ">
-  <h3><a class="id" href="#MA14">MA14</a> <span class="titel">Schusterjunge und Hurenkind</span></h3>
+  <h3><a class="id" href="#MA14">MA14</a> <span class="titel">Schusterjunge und Hurenkind</span><details class="melden"><summary aria-label="MA14 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=MA14">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=MA14">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=MA14">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=MA14">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=MA14">Regelwunsch</a></li></ul></details></h3>
   <p class="text">In Spalten und auf Seiten steht die erste Zeile eines Absatzes nicht allein am Ende (Schusterjunge), die letzte nicht allein am Anfang der nächsten Spalte oder Seite (Hurenkind). In CSS: <code>orphans: 2; widows: 2</code>.</p>
   <p class="hinweis">Im Fliesstext einer Webseite gibt es weder Spalte noch Seite; die Regel gilt für Druck, Spaltensatz und Paginierung.</p>
   
@@ -2316,7 +2323,7 @@ zeilenfall nach sinneinheiten
 titel, zitate und kurze zeilen brechen nach sinneinheiten, nicht nur nach platz: was zusammen gelesen wird, steht auf einer zeile. ausgleichen (ma02) gibt die form, den sinn wählt das auge.
 
 ">
-  <h3><a class="id" href="#MA15">MA15</a> <span class="titel">Zeilenfall nach Sinneinheiten</span></h3>
+  <h3><a class="id" href="#MA15">MA15</a> <span class="titel">Zeilenfall nach Sinneinheiten</span><details class="melden"><summary aria-label="MA15 melden">Melden</summary><ul><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fehlalarm.yml&amp;regel=MA15">Fehlalarm</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=fund-fehlt.yml&amp;regel=MA15">Fund fehlt</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=eingriff.yml&amp;regel=MA15">Falscher Eingriff</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=beleg.yml&amp;regel=MA15">Beleg</a></li><li><a href="https://github.com/phtok/feinsatz/issues/new?template=regelwunsch.yml&amp;regel=MA15">Regelwunsch</a></li></ul></details></h3>
   <p class="text">Titel, Zitate und kurze Zeilen brechen nach Sinneinheiten, nicht nur nach Platz: Was zusammen gelesen wird, steht auf einer Zeile. Ausgleichen (MA02) gibt die Form, den Sinn wählt das Auge.</p>
   
   
@@ -2340,7 +2347,7 @@ titel, zitate und kurze zeilen brechen nach sinneinheiten, nicht nur nach platz:
 </div>
 
 <footer class="fuss huelle">
-  <p>Erzeugt aus der Regeldatei 1.5.0 und mit /feinsatz 0.5.0 geprüft: Fliesstext und richtige Beispiele ohne Fund, jedes falsche Beispiel mit Fund. Zeilenmass, Umbruch, Rand und Durchschuss misst das eigene Satzbild.</p>
+  <p>Erzeugt aus der Regeldatei 1.5.0 und mit /feinsatz 0.6.0 geprüft: Fliesstext und richtige Beispiele ohne Fund, jedes falsche Beispiel mit Fund. Zeilenmass, Umbruch, Rand und Durchschuss misst das eigene Satzbild.</p>
   <p>Lexikon <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Code MIT. Schrift Inclusive Duldeck. <a href="https://saetzerei.com">sætzerei</a></p>
 </footer>
 
@@ -2411,6 +2418,10 @@ titel, zitate und kurze zeilen brechen nach sinneinheiten, nicht nur nach platz:
       feld.focus();
     }
   });
+  // ‹Melden›: nur ein Menü offen; Klick daneben oder Esc schliesst
+  const zu = (ausser) => document.querySelectorAll("details.melden[open]").forEach((d) => { if (d !== ausser) d.open = false; });
+  document.addEventListener("click", (ev) => zu(ev.target.closest("details.melden")));
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") zu(null); });
 })();
 </script>
 </body>
