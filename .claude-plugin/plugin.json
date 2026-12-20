@@ -1,6 +1,6 @@
 {
   "name": "feinsatz",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Typografie als Code: Mikrotypografie prüfen, reparieren, erklären. Befehl /feinsatz, Skill Mikrotypografie, Agentinnen Typografin und Korrektor, Hook nach dem Schreiben.",
   "icon": "./.claude-plugin/icon.png",
   "author": {

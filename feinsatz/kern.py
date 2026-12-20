@@ -103,10 +103,34 @@ def gilt_fuer(lang: str, eintrag: dict) -> bool:
     return best[1]
 
 
-def sprache(lang: str, quotes: str = "auto") -> dict:
-    """Satzparameter einer Sprache: genau, sonst Hauptsprache, sonst en."""
+def unterstuetzt(lang: str) -> Optional[str]:
+    """Sprache der Regeldatei zu einem Tag: genau, sonst Hauptsprache, sonst None."""
     sp = REGELN["sprachen"]
-    key = lang if lang in sp else (lang.split("-")[0] if lang.split("-")[0] in sp else "en")
+    if lang in sp:
+        return lang
+    haupt = lang.split("-")[0]
+    return haupt if haupt in sp else None
+
+
+_SPRACHWERT = re.compile(r"⟨(?:Q1O|Q1C|Q2O|Q2C|AUF|ZU|PUNKT)⟩")
+_SPRACHVERFAHREN = {"anfuehrung_doppelt", "anfuehrung_einfach", "gedankenstrich"}
+
+
+def sprachabhaengig(pr: dict) -> bool:
+    """Hängt die Prüfung von der Sprache ab? Ja, wenn sie Sprachen nennt oder
+    ausnimmt, Zeichen der Sprache braucht (Anführung, Klammern, Satzzeichen)
+    oder ein Verfahren nach Sprache führt."""
+    if "sprachen" in pr or "ausser" in pr or pr.get("verfahren") in _SPRACHVERFAHREN:
+        return True
+    return any(_SPRACHWERT.search(pr.get(k) or "") for k in ("muster", "ersatz"))
+
+
+def sprache(lang: str, quotes: str = "auto") -> dict:
+    """Satzparameter einer Sprache: genau, sonst Hauptsprache. Eine Sprache
+    ohne Eintrag bekommt die Werte von en, aber make_rules lässt für sie alle
+    sprachabhängigen Prüfungen weg; die Werte wirken also nirgends."""
+    sp = REGELN["sprachen"]
+    key = unterstuetzt(lang) or "en"
     d = sp[key]
     while "wie" in d:
         d = sp[d["wie"]]
@@ -153,6 +177,14 @@ def build_mask_regex(fmt: str) -> re.Pattern:
     if fmt in ("md", "html", "tex"):
         parts = schutz[fmt] + parts
     return re.compile("|".join(f"(?:{p})" for p in parts), re.S | re.M)
+
+
+# Tags, die einen Block beginnen oder beenden: eine Anführung danach steht am
+# Anfang eines Absatzes, nicht hinter einem Wort.
+BLOCK = re.compile(r"<\/?(?:p|li|dd|dt|td|th|tr|h[1-6]|blockquote|figcaption|figure|caption|"
+                   r"div|section|article|aside|header|footer|main|nav|address|details|summary|"
+                   r"dialog|fieldset|legend|form|ul|ol|dl|table|thead|tbody|tfoot|hr|br|pre|"
+                   r"body|html|option|hgroup|menu)(?=[\s/>])", re.I)
 
 
 class Masker:
@@ -309,7 +341,9 @@ SONDER = {"gedankenstrich": "dash", "anfuehrung_doppelt": "dquotes", "anfuehrung
 
 # ---------------------------------------------------------------- Regelfabrik
 def make_rules(lang: str, narrow: str, quotes: str) -> list[Rule]:
-    """Die Prüfungen der Regeldatei für eine Sprache, in Laufreihenfolge."""
+    """Die Prüfungen der Regeldatei für eine Sprache, in Laufreihenfolge.
+    Kennt die Regeldatei die Sprache nicht, nur die sprachneutralen."""
+    neutral = unterstuetzt(lang) is None
     NS = {"nnbsp": NNBSP, "nbsp": NBSP, "thin-wj": WJ + THIN + WJ}[narrow]
     sp = sprache(lang, quotes)
     q = sp["anfuehrung"]
@@ -320,7 +354,7 @@ def make_rules(lang: str, narrow: str, quotes: str) -> list[Rule]:
                 "PUNKT": sp["satzzeichen_ohne_abstand"]})
     R: list[Rule] = []
     for pr in REGELN["pruefungen"]:
-        if not gilt_fuer(lang, pr):
+        if not gilt_fuer(lang, pr) or (neutral and sprachabhaengig(pr)):
             continue
         formats = set(pr["formate"]) if "formate" in pr else None
         verf = pr.get("verfahren")
@@ -489,54 +523,122 @@ class Checker:
             return None
         return (new, "F" if dash == "-" else "W", mel[dash], "A")
 
+    # ------------------------------------------------ Anführungen
+    # Die Richtung einer Anführung hängt am Zeichen davor und danach. Tags und
+    # Betonung (Markdown * und _) sind dafür durchsichtig, ein Block-Tag zählt
+    # wie ein Zeilenanfang. Wo die Richtung nicht sicher ist, wird aus der
+    # Korrektur ein Vorschlag (Auto H).
+    def _quote_umfeld(self, text):
+        spans = self.masker.spans(text)
+        vor, nach, block = {}, {}, set()
+        for a, b in zip(*spans):
+            if text[a] != "<" or text[b - 1] != ">":
+                continue
+            vor[b] = min(a, vor.get(b, a))
+            nach[a] = max(b, nach.get(a, b))
+            if BLOCK.match(text, a):
+                block.add(b)
+        return spans, vor, nach, block
+
+    def _davor(self, text, i, vor):
+        """Zeichen vor i über Inline-Tags hinweg (Leerzeichen am Block- oder
+        Textanfang) und ob ein Tag dazwischen lag."""
+        j, ueber = i, False
+        while j > 0:
+            a = vor.get(j)
+            if a is not None:
+                if BLOCK.match(text, a):
+                    return " ", ueber
+                j, ueber = a, True
+            elif self.fmt == "md" and text[j - 1] in "*_":
+                j, ueber = j - 1, True
+            else:
+                break
+        return (text[j - 1] if j else " "), ueber
+
+    def _danach(self, text, i, nach):
+        j = i + 1
+        while j < len(text):
+            b = nach.get(j)
+            if b is not None:
+                if BLOCK.match(text, j):
+                    return " "
+                j = b
+            elif self.fmt == "md" and text[j] in "*_":
+                j += 1
+            else:
+                break
+        return text[j] if j < len(text) else " "
+
     def _dquotes(self, text, rule):
         q_open, q_close = rule.flags["q"]
-        spans = self.masker.spans(text)
+        unklar = rule.flags["pruefung"].get("meldungen", {}).get("unklar")
+        spans, vor, nach, block = self._quote_umfeld(text)
         nl = [i for i, c in enumerate(text) if c == "\n"]
         chars = list(text)
         depth_open = False
+        absatz, wahl = 0, []
         for i, c in enumerate(text):
+            if i in block:
+                depth_open = False          # neuer Block setzt zurück
+                absatz += 1
             if c == "\n" and i + 1 < len(text) and text[i + 1] == "\n":
                 depth_open = False          # Absatzende setzt zurück
+                absatz += 1
             if c != '"' or Masker.overlaps(spans, i, i + 1):
                 continue
-            prev = text[i - 1] if i else " "
-            nxt = text[i + 1] if i + 1 < len(text) else " "
+            prev, _ = self._davor(text, i, vor)
+            nxt = self._danach(text, i, nach)
             if prev.isdigit() and not depth_open:
                 continue                    # vermutlich Zoll (ZE14)
-            opening = prev.isspace() or prev in "([{–—/" + NBSP + "\u2014" or i == 0
+            vorn = prev.isspace() or prev in "([{–—/" + NBSP
+            opening = vorn
             if depth_open and not (prev.isspace() and nxt.isalnum()):
                 opening = False
             if not depth_open and nxt.isspace():
                 opening = False
-            new = q_open if opening else q_close
+            if opening:
+                sicher = not depth_open             # sonst: zweite Ebene oder vergessenes Ende
+            else:
+                sicher = depth_open and not prev.isspace() and not nxt.isalnum()
             depth_open = opening
-            if self._record(rule, text, i, i + 1, new, nl=nl):
+            wahl.append((i, q_open if opening else q_close, sicher, absatz))
+        # Ist eine Anführung im Absatz unklar, sind es alle: die Paare hängen
+        # aneinander, eine halbe Korrektur wäre ein neuer Fehler.
+        zweifel = {ab for _, _, sicher, ab in wahl if not sicher} if unklar else set()
+        for i, new, _, ab in wahl:
+            auto = "H" if ab in zweifel else None
+            if self._record(rule, text, i, i + 1, new, msg=unklar if auto else None, auto=auto, nl=nl):
                 chars[i] = new
         return "".join(chars)
 
     def _squotes(self, text, rule):
         q_open, q_close = rule.flags["q"]
         mel = rule.flags["pruefung"]["meldungen"]
-        spans = self.masker.spans(text)
+        spans, vor, nach, _ = self._quote_umfeld(text)
         nl = [i for i, c in enumerate(text) if c == "\n"]
         chars = list(text)
+
+        def oeffnet(k):
+            pv, _ = self._davor(text, k, vor)
+            return (pv.isspace() or pv in "([") and self._danach(text, k, nach).isalpha()
+
         for m in re.finditer("'", text):
             i = m.start()
             if Masker.overlaps(spans, i, i + 1):
                 continue
-            prev = text[i - 1] if i else " "
-            nxt = text[i + 1] if i + 1 < len(text) else " "
+            prev, _ = self._davor(text, i, vor)
+            nxt = self._danach(text, i, nach)
             if prev.isdigit():
                 continue  # Fuß/Minute (ZE14)
             if prev.isalpha() and (nxt.isspace() or nxt in ".,;:!?)" or i + 1 == len(text)):
                 # Apostroph am Wortende (Hans') – oder schließende halbe Anführung
                 line_start = text.rfind("\n", 0, i) + 1
-                opener = re.search(r"(?:^|[\s(])'[" + L + r"]", text[line_start:i])
+                opener = any(oeffnet(k) for k in range(line_start, i) if text[k] == "'")
                 new = q_close if opener else "’"
                 msg = mel["zu"] if opener else mel["apostroph"]
                 auto = "H" if opener else "A"
-            elif (prev.isspace() or prev in "([" or i == 0) and nxt.isalpha():
+            elif (prev.isspace() or prev in "([") and nxt.isalpha():
                 line_end = text.find("\n", i)
                 rest = text[i + 1: line_end if line_end != -1 else len(text)]
                 closer = re.search(r"[" + L + r".!?]'(?![" + L + r"])", rest)

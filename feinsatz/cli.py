@@ -47,6 +47,13 @@ def _texte(a, k):
         yield _rel(d), d.read_text(encoding="utf-8"), a.format_ or format_von(d), d
 
 
+def _sprachhinweis(satz, datei=sys.stdout) -> None:
+    """Sprachen ohne Eintrag in der Regeldatei nennen: dort gelten nur die
+    sprachneutralen Prüfungen, keine Anführungen, Striche oder Abstände nach Sprache."""
+    for code in sorted(satz.nicht_unterstuetzt):
+        print(f"· Sprache {code}: nicht unterstützt, nur sprachneutrale Regeln geprüft", file=datei)
+
+
 # ------------------------------------------------------------------ check
 def check(a) -> int:
     k = _konfig(a)
@@ -74,7 +81,9 @@ def check(a) -> int:
                 print(f"::error file={name},line={f.line},title=feinsatz {f.rule}::{f.message}: {f.found}{vor}")
     if a.json:
         print(json.dumps(ausgabe, ensure_ascii=False, indent=1))
+        _sprachhinweis(satz, sys.stderr)
         return 1 if tor else 0
+    _sprachhinweis(satz)
     if tor:
         print(_farbe(f"\n{tor} Fund{'e' if tor != 1 else ''} im Tor", ROT)
               + f" ({dateien} Datei{'en' if dateien != 1 else ''}). Reparieren: feinsatz fix")
@@ -100,6 +109,7 @@ def fix(a) -> int:
             gesamt += zahl
     if a.pfade != ["-"]:
         print(f"{gesamt} Korrektur{'en' if gesamt != 1 else ''}" if gesamt else "nichts zu reparieren")
+    _sprachhinweis(satz, sys.stdout if a.pfade != ["-"] else sys.stderr)
     return 0
 
 

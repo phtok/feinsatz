@@ -76,12 +76,17 @@ Das Plugin bringt `feinsatz` mit (`bin/feinsatz`); es braucht nur Python ab 3.10
 
 | Feld | Standard |
 |---|---|
-| `sprache` | `de`; in HTML gilt `<html lang>` |
+| `sprache` | `de`; in HTML gilt `<html lang>`, in HTML und Markdown je Element `lang` oder `xml:lang` |
 | `dateien` | Markdown und HTML |
 | `ignorieren` | dazu immer `node_modules`, `dist`, `build`, `vendor` und alles aus `.gitignore` |
 | `profil` | keines: alle Regeln, Tor = sicher reparierbar (A), Hinweis = heuristisch (H) |
 
 Sprachen: `de`, `de-CH`, `de-AT`, `en`, `en-GB`, `fr`, `fr-CH`.
+
+- **Region unbekannt** (`de-LI`, `fr-BE`): es gilt die Hauptsprache.
+- **Sprache unbekannt** (`it`): nur sprachneutrale Regeln, keine Anführungen, Striche oder Abstände nach Sprache; der Bericht nennt die Sprache.
+- **Sprachwechsel**: `<span lang="fr">` im deutschen Text wird französisch gesetzt, danach gilt wieder die Sprache aussen.
+- **Richtung unklar** (`Wort"Wort`, zweite Ebene, Tag direkt nach einem Wort): keine Änderung, sondern ein Hinweis mit Vorschlag, für alle geraden Anführungen dieses Absatzes.
 
 ## Profil
 
@@ -109,7 +114,7 @@ Ein Profil hält die Entscheide eines Hauses oder Projekts fest; es ändert kein
 
 ## Regeln
 
-87 Regeln in `feinsatz/regeln/regeln.json`: je ID, Ring, Sprachen (BCP 47), Beleg, Beispiele falsch/richtig, prüfbar, reparierbar. Jedes Beispiel ist ein Test.
+103 Regeln in `feinsatz/regeln/regeln.json`: je ID, Ring, Sprachen (BCP 47), Beleg, Beispiele falsch/richtig, prüfbar, reparierbar. Jedes Beispiel ist ein Test.
 
 - `LEXIKON.md`: alle Regeln lesbar, erzeugt mit `feinsatz lexikon`
 - [fein.saetzerei.com](https://fein.saetzerei.com): dasselbe als Website, je Regel mit Beispiel, Beleg und Prüfer; `seite/`, erzeugt mit `python3 werkzeuge/seite.py` (Vorlage `werkzeuge/seite.html`). Die Seite prüft sich selbst: Fliesstext und richtige Beispiele ohne Fund, jedes falsche Beispiel mit Fund; Zeilenmass, Umbruch, Rand und Durchschuss im eigenen Satzbild. Vercel liefert `seite/` aus, jeder Merge auf `main` geht live

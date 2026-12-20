@@ -75,15 +75,15 @@ SPRACHEN = set(mt.REGELN["sprachen"])
 
 
 def normiert(code: Optional[str], standard: str = "de") -> str:
-    """BCP-47-Tag auf eine Sprache der Regeldatei: genau, sonst Hauptsprache."""
-    code = (code or standard).strip().replace("_", "-")
+    """BCP-47-Tag auf eine Sprache der Regeldatei: genau, sonst Hauptsprache
+    (de-LI → de). Eine Sprache, die die Regeldatei nicht kennt, bleibt, wie sie
+    ist (it → it): für sie gelten nur die sprachneutralen Prüfungen."""
+    code = (code or standard).strip().replace("_", "-") or standard
     teile = code.split("-")
     genau = teile[0].lower() + ("-" + teile[1].upper() if len(teile) > 1 else "")
     if genau in SPRACHEN:
         return genau
-    if teile[0].lower() in SPRACHEN:
-        return teile[0].lower()
-    return "en"
+    return teile[0].lower()
 
 
 def html_sprache(html: str) -> Optional[str]:
@@ -121,11 +121,14 @@ class Satz:
         self.profil = profil or Profil()
         self.sprache = sprache
         self._cache = {}
+        self.nicht_unterstuetzt = set()   # Sprachen ohne Eintrag in der Regeldatei
 
     # -------------------------------------------------- Prüfer je Sprache
     def _checker(self, lang, fmt, fix):
         sp = self.profil.sprachen.get(lang, {})
         als = normiert(sp.get("als", lang))
+        if mt.unterstuetzt(als) is None:
+            self.nicht_unterstuetzt.add(als)
         ohne = self.profil.aus | set(sp.get("ohne", []))
         schluessel = (als, fmt, frozenset(ohne), fix)
         if schluessel not in self._cache:
@@ -161,24 +164,35 @@ class Satz:
     def _html_text(self, html):
         text = CODE.sub(lambda m: _als_tag(m.group(0)), html)
         text = _ausgenommen(text, self.profil.attribut)
-        text = TAG.sub(lambda m: _als_tag(m.group(0)), text)
+        text = TAG.sub(lambda m: _tag_maske(m.group(0)), text)
         return self._vermerkt(text, html)
 
     # -------------------------------------------------- Prüfen
     def pruefen(self, roh: str, fmt: str, sprache: Optional[str] = None):
-        """Alle Funde eines Textes, je mit .stufe ‹tor›, ‹bericht› oder None."""
-        lang, maske, _ = self._vorbereiten(roh, fmt, sprache)
-        ck = self._checker(lang, _kern_fmt(fmt), False)
-        ck.run(_verdichtet(maske, ck) if fmt == "html" else maske)
-        aus = []
-        for f in ck.findings:
-            f.stufe = "tor" if self.gilt(f, self.profil.tor) else (
-                "bericht" if self.gilt(f, self.profil.bericht) else None)
-            if f.stufe:
-                aus.append(f)
+        """Alle Funde eines Textes, je mit .stufe ‹tor›, ‹bericht› oder None.
+        Jeder Bereich wird in seiner Sprache geprüft (lang, xml:lang)."""
+        lang, maske, _, karte = self._vorbereiten(roh, fmt, sprache)
+        kfmt = _kern_fmt(fmt)
+        aus, text, herkunft = [], maske, None
+        for sp in _sprachen(lang, karte):
+            ck = self._checker(sp, kfmt, False)
+            if fmt == "html" and herkunft is None:
+                text, herkunft = _verdichtet(maske, ck)
+            ck.run(text)
+            for f in ck.findings:
+                if karte is not None:
+                    pos = herkunft[f.stelle[0]] if herkunft else f.stelle[0]
+                    if karte[min(pos, len(karte) - 1)] != sp:
+                        continue
+                f.stufe = "tor" if self.gilt(f, self.profil.tor) else (
+                    "bericht" if self.gilt(f, self.profil.bericht) else None)
+                if f.stufe:
+                    aus.append(f)
         return aus
 
     def _vorbereiten(self, roh, fmt, sprache):
+        """(Sprache aussen, Maske, Ort je Zeichen im Rohtext, Sprache je Zeichen
+        der Maske oder None, wenn der ganze Text eine Sprache hat)."""
         if fmt == "html":
             lang = normiert(sprache or html_sprache(roh), self.sprache)
             maske, ort = _dekodiert(self._html_text(roh))
@@ -186,32 +200,54 @@ class Satz:
             lang = normiert(sprache, self.sprache)
             maske = self._vermerkt(roh)
             ort = None
-        return lang, maske, ort
+        karte = None
+        if fmt in ("html", "md"):
+            bereiche = sprachbereiche(roh if fmt == "html" else _MD_CODE.sub(
+                lambda m: re.sub(r"[^\n]", "x", m.group(0)), roh))
+            if bereiche:
+                je = [lang] * len(roh)
+                for a, b, code in bereiche:
+                    je[a:b] = [normiert(code, lang)] * (b - a)
+                karte = je if ort is None else [je[o[0]] for o in ort]
+                if len(set(karte)) < 2 and karte[:1] == [lang]:
+                    karte = None
+        return lang, maske, ort, karte
 
     # -------------------------------------------------- Reparieren
     def reparieren(self, roh: str, fmt: str, sprache: Optional[str] = None, heuristisch=False):
         """(neuer Text, Zahl der reparierten Torfunde)."""
-        lang, maske, ort = self._vorbereiten(roh, fmt, sprache)
+        lang, maske, ort, karte = self._vorbereiten(roh, fmt, sprache)
         stufen = {"A"} | ({"H"} if heuristisch else set())
-        neu, zahl = self._reparieren(maske, lang, _kern_fmt(fmt), stufen)
+        kfmt = _kern_fmt(fmt)
+        flicken, zahl = [], 0
+        for sp in _sprachen(lang, karte):
+            nimm = None if karte is None else (lambda p, sp=sp: karte[min(p, len(karte) - 1)] == sp)
+            neu, n = self._reparieren(maske, sp, kfmt, stufen, nimm)
+            if n:
+                if ort is None:
+                    ort = [(k, k + 1) for k in range(len(roh))]
+                flicken += _flicken(maske, neu, ort, fmt, nimm)
+                zahl += n
         if not zahl:
             return roh, 0
-        if ort is None:
-            ort = [(k, k + 1) for k in range(len(roh))]
-        return _anwenden(roh, _flicken(maske, neu, ort, fmt)), zahl
+        return _anwenden(roh, flicken), zahl
 
-    def _reparieren(self, text, lang, kfmt, stufen):
+    def _reparieren(self, text, lang, kfmt, stufen, nimm=None):
+        """Reparatur in einer Sprache; ‹nimm› grenzt auf deren Bereiche ein."""
         ck = self._checker(lang, kfmt, False)
         ck.run(text)
-        ziel = [f for f in ck.findings if any(self.gilt(f, s) for s in stufen) and f.suggestion is not None]
+        hier = (lambda f: True) if nimm is None else (lambda f: nimm(f.stelle[0]))
+        ziel = [f for f in ck.findings
+                if hier(f) and any(self.gilt(f, s) for s in stufen) and f.suggestion is not None]
         if not ziel:
             return text, 0
-        # Abgewählte Stellen plombieren, damit die Reparatur sie nicht anfasst.
-        # Nur Stufen, die die Reparatur schreibt: eine Plombe auf einem blossen
-        # Hinweis (ST03 auf ‹10-12›) verdeckte sonst den Nachbarn (ZE01 ‹12 Uhr›).
+        # Abgewählte Stellen und Stellen anderer Sprachen plombieren, damit die
+        # Reparatur sie nicht anfasst. Nur Stufen, die die Reparatur schreibt:
+        # eine Plombe auf einem blossen Hinweis (ST03 auf ‹10-12›) verdeckte
+        # sonst den Nachbarn (ZE01 ‹12 Uhr›).
         plomben = sorted({f.stelle[:2] for f in ck.findings
                           if f.auto in stufen and f.suggestion is not None
-                          and not any(self.gilt(f, s) for s in stufen)})
+                          and not (hier(f) and any(self.gilt(f, s) for s in stufen))})
         teile, i, gesetzt = [], 0, []
         for a, b in plomben:
             if a < i:
@@ -247,6 +283,69 @@ def _als_tag(s):
     return "<" + re.sub(r"[^\n]", "x", s[1:-1]) + ">"
 
 
+def _tag_maske(s):
+    """Ein Tag maskiert. Ein Block-Tag behält seinen Namen (‹<p xxx>›): eine
+    Anführung danach steht am Absatzanfang (B01)."""
+    m = mt.BLOCK.match(s)
+    if not m:
+        return _als_tag(s)
+    rest = re.sub(r"[^\n]", "x", s[m.end():-1])
+    if rest[:1] == "x":
+        rest = " " + rest[1:]
+    return s[:m.end()] + rest + ">"
+
+
+_ATTR = re.compile(r"""([^\s=/>"']+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?""")
+_LEER = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source",
+         "track", "wbr"}
+
+
+def sprachbereiche(text):
+    """(Anfang, Ende, Sprache) je Element mit lang oder xml:lang, vom öffnenden
+    bis zum schliessenden Tag; ohne <html> (das ist die Sprache aussen) und ohne
+    Tags in Code und Kommentaren. Verschachtelte Bereiche folgen ihrem Vorfahren,
+    der innere überschreibt."""
+    if "lang" not in text:
+        return []
+    text = CODE.sub(lambda m: _als_tag(m.group(0)), text)
+    aus = []
+    for m in TAG.finditer(text):
+        t = m.group(0)
+        name = re.match(r"<([a-zA-Z][\w-]*)", t)
+        if not name or name.group(1).lower() in ("html",) or t.endswith("/>"):
+            continue
+        tag = name.group(1)
+        code = None
+        for a in _ATTR.finditer(t, name.end(), len(t) - 1):
+            if a.group(1).lower() in ("lang", "xml:lang"):
+                code = (a.group(2) or a.group(3) or a.group(4) or "").strip()
+        if not code or tag.lower() in _LEER:
+            continue
+        tiefe, ende = 0, len(text)
+        paar = re.compile(rf"<(/?){re.escape(tag)}\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*>", re.I)
+        for p in paar.finditer(text, m.start()):
+            if p.group(0).endswith("/>"):
+                continue
+            tiefe += -1 if p.group(1) else 1
+            if tiefe == 0:
+                ende = p.end()
+                break
+        aus.append((m.start(), ende, code))
+    return aus
+
+
+# Code in Markdown (Blöcke, Zeilen, Kommentare): Tags darin sind Beispiele.
+_MD_CODE = re.compile("|".join(f"(?:{p})" for p in mt.REGELN["schutz"]["md"]
+                               if "fence" in p or "`" in p or "{4}" in p or "<!--" in p), re.S | re.M)
+
+
+def _sprachen(lang, karte):
+    """Die Sprachen eines Textes, die äussere zuerst."""
+    if karte is None:
+        return [lang]
+    return [lang] + sorted(set(karte) - {lang})
+
+
 def _ausgenommen(html, attribut):
     """Elemente mit dem Ausnahme-Attribut maskieren, auch verschachtelt."""
     if not attribut or "=" not in attribut:
@@ -275,18 +374,34 @@ def _ausgenommen(html, attribut):
 
 def _verdichtet(text, ck):
     """Was der Kern ohnehin maskiert, auf ‹<x>› mit denselben Zeilenumbrüchen
-    eindampfen: geprüft wird nur Text, die Zeilennummern stimmen weiter."""
-    return ck.masker.rx.sub(lambda m: "<x" + "\n" * m.group(0).count("\n") + ">", text)
+    eindampfen (ein Block-Tag auf ‹<p>›): geprüft wird nur Text, die
+    Zeilennummern stimmen weiter. Dazu je Zeichen der Ort im Text davor."""
+    teile, herkunft, i = [], [], 0
+    for m in ck.masker.rx.finditer(text):
+        if m.end() == m.start():
+            continue
+        teile.append(text[i:m.start()])
+        herkunft.extend(range(i, m.start()))
+        kurz = ("<p" if mt.BLOCK.match(m.group(0)) else "<x") + "\n" * m.group(0).count("\n") + ">"
+        teile.append(kurz)
+        herkunft.extend([m.start()] * len(kurz))
+        i = m.end()
+    teile.append(text[i:])
+    herkunft.extend(range(i, len(text)))
+    return "".join(teile), herkunft
 
 
 _ENT = re.compile(r"&(?:#\d+|#x[0-9a-fA-F]+|[A-Za-z]+);")
+# Gerade Anführungen als Entität: im Text wie das Zeichen selbst (in Tags
+# stehen sie nicht mehr, die sind vorher maskiert).
+_GERADE = {"&quot;": '"', "&#34;": '"', "&#x22;": '"', "&apos;": "'", "&#39;": "'", "&#x27;": "'"}
 
 
 def _dekodiert(roh):
     """Entitäten auflösen, die der Kern kennt; je Zeichen der Ort im Rohtext."""
     text, ort, i = [], [], 0
     for m in _ENT.finditer(roh):
-        z = mt.HTML_IN.get(m.group(0))
+        z = mt.HTML_IN.get(m.group(0)) or _GERADE.get(m.group(0))
         if not z:
             continue
         for k in range(i, m.start()):
@@ -352,13 +467,15 @@ def _unterschiede(a, b):
     return aus
 
 
-def _flicken(alt, neu, ort, fmt):
+def _flicken(alt, neu, ort, fmt, nimm=None):
     a_z, b_z = alt.split("\n"), neu.split("\n")
     assert len(a_z) == len(b_z), "Reparatur darf keine Zeilen ändern"
     flicken, pos = [], 0
     for a, b in zip(a_z, b_z):
         if a != b:
             for i1, i2, j1, j2 in _unterschiede(a, b):
+                if nimm is not None and not nimm(pos + i1):
+                    continue
                 r1 = ort[pos + i1][0]
                 r2 = ort[pos + i2 - 1][1] if i2 > i1 else r1
                 flicken.append((r1, r2, _kodieren(b[j1:j2], fmt)))
