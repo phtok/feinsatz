@@ -5,7 +5,8 @@
 // Chromium auf drei Achsen (schmal, quer, weit) und misst den gesetzten Text
 // nach den Regeln der Familie MA in regeln.json:
 //
-//   MA01 Zeilenmass  höchstens --max Zeichen je Zeile (Standard 75)
+//   MA01 Zeilenmass  höchstens --max Zeichen je Zeile (Standard 75), geschätzt:
+//                    breiteste Zeile eines Blocks durch seine mittlere Zeichenbreite
 //   MA02 Titel       Titel, dessen Schlusszeile kürzer ist als die Hälfte der
 //                    längsten (ohne text-wrap: balance)
 //   MA03 Schluss     Absatz, dessen Schlusszeile ein einzelnes kurzes Wort
@@ -22,6 +23,8 @@
 //                    übereinander
 //
 // Stufen wie im Kern: F Fehler und W Warnung sind Tor, H Hinweis nur Bericht.
+// Übersprungene Messungen (MA02, MA03 bei text-wrap: balance oder pretty)
+// nennt der Bericht am Ende mit ihrer Zahl.
 //
 // Ausnahmen: data-feinsatz="aus" oder data-umbruch="frei" auf dem Element
 // oder einem Vorfahren (alle ausser MA04, MA08); data-rand="frei" und
@@ -127,6 +130,8 @@ function serviere (wurzel) {
 // Läuft im Browser
 const MESSEN = ({ max, rand, ohne, durchschuss, leiter, klein }) => {
   const funde = []
+  // Wo der Browser selbst ausgleicht (text-wrap), misst das Satzbild nicht: gezählt, nicht verschwiegen
+  const uebersprungen = { MA02: 0, MA03: 0 }
   const an = id => !ohne.includes(id)
   const AUS = '[data-feinsatz="aus"], [data-umbruch="frei"], svg, pre, code, [contenteditable="true"]'
   const NIE = ['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE']
@@ -146,29 +151,44 @@ const MESSEN = ({ max, rand, ohne, durchschuss, leiter, klein }) => {
     ? '.' + el.className.trim().split(/\s+/).join('.') : '')
   const kurz = s => s.length > 48 ? s.slice(0, 47) + '…' : s
 
-  // MA01 Zeilenmass
+  // MA01 Zeilenmass, geschätzt: je Block (Absatz, Zelle, Titel …) die breiteste
+  // Zeile durch die mittlere Zeichenbreite des Blocks. Inline-Auszeichnung
+  // (em, a, strong) teilt den Block nicht.
+  const block = el => {
+    let b = el
+    while (b.parentElement && b !== document.body && /^(inline|contents)/.test(getComputedStyle(b).display)) {
+      b = b.parentElement
+    }
+    return b
+  }
+  const bloecke = new Map()
   const gang = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
-  const lauf = document.createRange()
-  // Textknoten, die ein gerechneter Umbruch (<br class="umbruch">) geteilt hat, zählen als einer
-  const umbruch = n => n && n.nodeName === 'BR' && n.classList.contains('umbruch')
   for (let t = gang.nextNode(); t && an('MA01'); t = gang.nextNode()) {
     const el = t.parentElement
-    if (!el || el.closest(AUS) || NIE.includes(el.tagName)) continue
-    if (umbruch(t.previousSibling) && t.previousSibling.previousSibling?.nodeType === 3) continue
-    const teile = [t]
-    while (umbruch(teile[teile.length - 1].nextSibling) && teile[teile.length - 1].nextSibling.nextSibling?.nodeType === 3) {
-      teile.push(teile[teile.length - 1].nextSibling.nextSibling)
-    }
-    const text = teile.map(x => x.textContent).join('').replace(/\s+/g, ' ').trim()
-    if (text.length < 40 || !sichtbar(el)) continue
-    const kaesten = teile.flatMap(x => {
+    if (!el || el.closest(AUS) || NIE.includes(el.tagName) || !t.textContent.trim()) continue
+    const b = block(el)
+    if (!bloecke.has(b)) bloecke.set(b, [])
+    bloecke.get(b).push(t)
+  }
+  const lauf = document.createRange()
+  for (const [b, knoten] of bloecke) {
+    const text = knoten.map(x => x.textContent).join('').replace(/\s+/g, ' ').trim()
+    if (text.length < 40 || !sichtbar(b)) continue
+    const z = []
+    let summe = 0
+    for (const x of knoten) {
       lauf.selectNodeContents(x)
-      return [...lauf.getClientRects()]
-    }).filter(r => r.width > 1 && r.height > 1)
-    if (!kaesten.length) continue
-    const proZeichen = kaesten.reduce((s, r) => s + r.width, 0) / text.length
-    const zeichen = Math.round(Math.max(...kaesten.map(r => r.width)) / proZeichen)
-    if (zeichen > max) funde.push({ regel: 'MA01', wo: wo(el), probe: `${zeichen} Zeichen: ${kurz(text)}` })
+      for (const k of lauf.getClientRects()) {
+        if (k.width <= 1 || k.height <= 1) continue
+        summe += k.width
+        const da = z.find(y => Math.abs(y.mitte - (k.top + k.bottom) / 2) < k.height / 2)
+        if (da) { da.links = Math.min(da.links, k.left); da.rechts = Math.max(da.rechts, k.right) }
+        else z.push({ mitte: (k.top + k.bottom) / 2, links: k.left, rechts: k.right })
+      }
+    }
+    if (!z.length) continue
+    const zeichen = Math.round(Math.max(...z.map(y => y.rechts - y.links)) / (summe / text.length))
+    if (zeichen > max) funde.push({ regel: 'MA01', wo: wo(b), probe: `geschätzt ${zeichen} Zeichen: ${kurz(text)}` })
   }
 
   // MA02, MA03, MA07, MA09, MA10, MA11 Umbruch; MA05 Durchschuss
@@ -229,7 +249,8 @@ const MESSEN = ({ max, rand, ohne, durchschuss, leiter, klein }) => {
       if (an('MA10') && getrennt.length) {
         funde.push({ regel: 'MA10', wo: wo(el), probe: `${kurz(getrennt[0].text)} getrennt: ${kurz(text)}` })
       }
-      if (an('MA02') && text.includes(' ') && !wrap.includes('balance') && anteil < 0.5) {
+      if (an('MA02') && text.includes(' ') && wrap.includes('balance')) uebersprungen.MA02++
+      else if (an('MA02') && text.includes(' ') && anteil < 0.5) {
         funde.push({ regel: 'MA02', wo: wo(el), probe: `Schlusszeile ${Math.round(100 * anteil)} %: ${kurz(text)}` })
       }
       continue
@@ -292,7 +313,11 @@ const MESSEN = ({ max, rand, ohne, durchschuss, leiter, klein }) => {
         funde.push({ regel: 'MA05', wo: wo(el), probe: `Zeilenabstand ${Math.round(100 * v)} % des Schriftgrads: ${kurz(text)}` })
       }
     }
-    if (!an('MA03') || text.split(' ').length < 6 || /pretty|balance/.test(wrap)) continue
+    if (!an('MA03') || text.split(' ').length < 6) continue
+    if (/pretty|balance/.test(wrap)) {
+      uebersprungen.MA03++
+      continue
+    }
     const schluss = jeZeile[jeZeile.length - 1]
     if (schluss.length === 1 && anteil < 0.25) {
       funde.push({ regel: 'MA03', wo: wo(el), probe: `ein Wort allein: …${text.slice(-40)}` })
@@ -336,7 +361,7 @@ const MESSEN = ({ max, rand, ohne, durchschuss, leiter, klein }) => {
 
   const je = new Map()
   for (const f of funde) if (!je.has(f.regel + f.wo)) je.set(f.regel + f.wo, f)
-  return [...je.values()]
+  return { funde: [...je.values()], uebersprungen }
 }
 
 const liste = seiten(WURZEL)
@@ -346,6 +371,7 @@ const server = await serviere(WURZEL)
 const hier = `http://127.0.0.1:${server.port}`
 let zahl = 0
 let hinweise = 0
+const uebersprungen = { MA02: 0, MA03: 0 }
 for (const rel of liste) {
   for (const achse of ACHSEN) {
     const seite = await browser.newPage({ viewport: { width: achse.width, height: achse.height } })
@@ -355,14 +381,18 @@ for (const rel of liste) {
       await seite.goto(`${hier}/${rel}`, { waitUntil: 'load', timeout: 30000 })
       await seite.evaluate(() => document.fonts.ready.then(() =>
         new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))))
-      const funde = await seite.evaluate(MESSEN, { max: MAX, rand: RAND, ohne: OHNE, durchschuss: DURCHSCHUSS,
-                                                    leiter: TRENNLEITER, klein: KLEIN })
+      const messung = await seite.evaluate(MESSEN, { max: MAX, rand: RAND, ohne: OHNE, durchschuss: DURCHSCHUSS,
+                                                     leiter: TRENNLEITER, klein: KLEIN })
+      const funde = messung.funde
+      // je Seite einmal zählen (auf der schmalen Achse), nicht je Breite
+      if (achse.tag === 'schmal') for (const id in uebersprungen) uebersprungen[id] += messung.uebersprungen[id]
       for (const f of funde) {
         const [name, stufe] = REGELN[f.regel]
         const tor = stufe !== 'H'
         if (tor) zahl++
         else hinweise++
-        console.log(`${check && tor ? '✗' : '·'} ${rel} [${achse.tag}]  ${f.regel} ${stufe} ${name}  ${f.wo}: ${f.probe}`)
+        // wie im Kern: ✗ Tor, · Hinweis (nur Bericht)
+        console.log(`${tor ? '✗' : '·'} ${rel} [${achse.tag}]  ${f.regel} ${stufe} ${name}  ${f.wo}: ${f.probe}`)
       }
     } catch (e) {
       console.error(`${rel} [${achse.tag}]: ${e.message.split('\n')[0]}`)
@@ -376,5 +406,9 @@ server.zu()
 await browser.close()
 const n = `${liste.length} Seite${liste.length === 1 ? '' : 'n'}`
 const h = hinweise ? `, ${hinweise} Hinweis${hinweise === 1 ? '' : 'e'}` : ''
-console.log(zahl ? `\n${zahl} Fund${zahl === 1 ? '' : 'e'} im Satzbild (${n}${h})` : `✓ Satzbild: ${n} gemessen${h}`)
+const ueber = [['MA02', 'Titel', 'Titeln', 'balance'], ['MA03', 'Absatz', 'Absätzen', 'pretty oder balance']]
+  .filter(([id]) => uebersprungen[id])
+  .map(([id, eins, mehr, wert]) => `${id} in ${uebersprungen[id]} ${uebersprungen[id] === 1 ? eins : mehr} (text-wrap: ${wert})`)
+if (ueber.length) console.log(`○ übersprungen, dort gleicht der Browser aus: ${ueber.join(', ')}`)
+console.log(zahl ? `\n${zahl} Fund${zahl === 1 ? '' : 'e'} im Tor, Satzbild (${n}${h})` : `✓ Satzbild: ${n} gemessen${h}`)
 process.exit(check && zahl ? 1 : 0)

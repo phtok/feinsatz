@@ -8,13 +8,16 @@ Lexikon: **[fein.saetzerei.com](https://fein.saetzerei.com)**
 pip install git+https://github.com/phtok/feinsatz@v0
 feinsatz init          # feinsatz.json und CI-Vorlage
 feinsatz check         # Tor: Exit 1 bei Fund
+feinsatz check --alle  # dazu Hinweise (H) und Meldungen (M); die halten das Tor nie auf
 feinsatz fix           # sichere Korrekturen schreiben
 ```
 
 ```text
-✗ README.md:3  AB01  Mehrteilige Abkürzung braucht Abstand zwischen den Teilen: [z.B.] 10kg → z.⸱B.
-✗ README.md:3  ZE01  Zahl und Einheit „kg“ brauchen Abstand: z.B. [10kg] Mehl → 10⸱kg
+✗ README.md:3:15  AB01/A  Mehrteilige Abkürzung braucht Abstand zwischen den Teilen: [z.B.] 10kg → z.⸱B.
+✗ README.md:3:20  ZE01/A  Zahl und Einheit „kg“ brauchen Abstand: z.B. [10kg] Mehl → 10⸱kg
 ```
+
+Je Fund: Datei, Zeile und Spalte, Regel und was der Prüfer darf (`A` ändern, `H` vorschlagen, `M` melden). `--json` gibt dazu die wirksame Sprache, Anfang und Ende als Zeichenposition und den Ersatz zweimal: in echten Zeichen (`ersatz`) und mit Stellvertretern zum Lesen (`anzeige`: `⸱` schmal geschützt, `⍽` geschützt).
 
 ## Drei Ringe
 
@@ -24,7 +27,18 @@ feinsatz fix           # sichere Korrekturen schreiben
 | 2 Schrift | technische Güte einer Schrift: Kerning, Kollisionen, Leerzeichenbreiten | `feinsatz schrift <datei>` |
 | 3 Urteil | Schriftwahl, Komposition, Trennung im Einzelfall | Lexikon, Agentin Typografin; nie Tor |
 
-Dazu das abwählbare **Satzbild**: die Familie MA (Zeilenmass, Umbruch, Rand, Durchschuss, Sprache), im Browser gemessen (`browser/`). Stufen wie im Kern: F und W sind Tor, H nur Bericht. Gegen Cliffhanger rechnet `browser/umbruch.js` den Flattersatz, statt kleine Wörter zu binden.
+Was ein Fund bedeutet, beantworten vier Fragen, im Kern wie im Satzbild:
+
+| Frage | Antworten |
+|---|---|
+| Was wird untersucht? | Text (Kern), Schrift (`feinsatz schrift`), Satzbild (Browser) |
+| Warum gilt es? | Konvention, Hausentscheid (Profil), Richtwert, Gestaltungsprinzip: je Regel mit Beleg im Lexikon |
+| Was darf der Prüfer? | ändern (`A`), vorschlagen (`H`), melden (`M`); im Lexikon empfohlen und heute getrennt |
+| Was folgt für die Freigabe? | blockieren (✗ Tor), berichten (· Hinweis, ○ Meldung), ausnehmen (Profil, `data-feinsatz="aus"`) |
+
+Im Kern entscheidet, was der Prüfer darf: Was er sicher ändern kann, ist Tor. Im Satzbild, wo er nichts ändert, entscheidet die Stufe: Fehler und Warnung sind Tor, Hinweis nur Bericht.
+
+Dazu das abwählbare **Satzbild**: die Familie MA (Zeilenmass, Umbruch, Rand, Durchschuss, Sprache), im Browser gemessen (`browser/`). Gegen Cliffhanger rechnet `browser/umbruch.js` den Flattersatz, statt kleine Wörter zu binden.
 
 ## Einrichten
 
@@ -79,7 +93,7 @@ Das Plugin bringt `feinsatz` mit (`bin/feinsatz`); es braucht nur Python ab 3.10
 | `sprache` | `de`; in HTML gilt `<html lang>`, in HTML und Markdown je Element `lang` oder `xml:lang` |
 | `dateien` | Markdown und HTML |
 | `ignorieren` | dazu immer `node_modules`, `dist`, `build`, `vendor` und alles aus `.gitignore` |
-| `profil` | keines: alle Regeln, Tor = sicher reparierbar (A), Hinweis = heuristisch (H) |
+| `profil` | keines: alle Regeln, Tor = sicher reparierbar (A), Hinweis = heuristisch (H), Meldung = nur melden (M) |
 
 Sprachen: `de`, `de-CH`, `de-AT`, `en`, `en-GB`, `fr`, `fr-CH`.
 
@@ -114,10 +128,18 @@ Ein Profil hält die Entscheide eines Hauses oder Projekts fest; es ändert kein
 
 ## Regeln
 
-103 Regeln in `feinsatz/regeln/regeln.json`: je ID, Ring, Sprachen (BCP 47), Beleg, Beispiele falsch/richtig, prüfbar, reparierbar. Jedes Beispiel ist ein Test.
+<!-- zahlen: erzeugt mit `feinsatz lexikon` -->
+103 Regeln für Zeichen, Abstände und Satzbild. Zu jeder Regel siehst du, was /feinsatz prüfen kann und wo dein Urteil gefragt ist.
+
+- Prüfung: 70 prüft der Kern im Text, 10 das Satzbild im Browser, 23 bleiben Urteil.
+- Belege, je Regel nach stärkster Art: 33 gelesen, 1 aus Sekundärquelle, 13 nur zitiert, 56 ohne Beleg.
+- Regeldatei 1.5.0, Stand 2026-12-20.
+<!-- /zahlen -->
+
+Die Regeln stehen in `feinsatz/regeln/regeln.json`: je ID, Ring, Sprachen (BCP 47), Beleg, Beispiele falsch/richtig, prüfbar, empfohlene Korrektur (`reparierbar`) und, wo der Prüfer heute anders handelt, was er tut (`heute`). Jedes Beispiel ist ein Test. Jede Regel-ID ist im Profil allein abwählbar; wo eine nur mit einer anderen geht, nennt das Lexikon sie.
 
 - `LEXIKON.md`: alle Regeln lesbar, erzeugt mit `feinsatz lexikon`
-- [fein.saetzerei.com](https://fein.saetzerei.com): dasselbe als Website, je Regel mit Beispiel, Beleg und Prüfer; `seite/`, erzeugt mit `python3 werkzeuge/seite.py` (Vorlage `werkzeuge/seite.html`). Die Seite prüft sich selbst: Fliesstext und richtige Beispiele ohne Fund, jedes falsche Beispiel mit Fund; Zeilenmass, Umbruch, Rand und Durchschuss im eigenen Satzbild. Vercel liefert `seite/` aus, jeder Merge auf `main` geht live
+- [fein.saetzerei.com](https://fein.saetzerei.com): dasselbe als Website, durchsuchbar nach ID, Titel, Beispiel und Zeichen (`10kg`, `U+202F`, ein eingefügtes Zeichen); `seite/`, erzeugt mit `python3 werkzeuge/seite.py` (Vorlage `werkzeuge/seite.html`). Die Seite prüft sich selbst: Fliesstext und richtige Beispiele ohne Fund, jedes falsche Beispiel mit Fund; Zeilenmass, Umbruch, Rand und Durchschuss im eigenen Satzbild. Vercel liefert `seite/` aus, jeder Merge auf `main` geht live
 - `feinsatz regel ST01`: eine Regel erklären
 - `docs/typopo.md`: Abgleich mit [typopo](https://github.com/surfinzap/typopo)
 
@@ -126,7 +148,8 @@ Ein Profil hält die Entscheide eines Hauses oder Projekts fest; es ändert kein
 ```sh
 python3 tests/test_regeln.py   # Regeldatei und Beispiele
 python3 tests/test_check.py    # Regressionen
-python3 tests/test_tor.py      # leeres Projekt, Verstoss, Korrektur
+python3 tests/test_tor.py      # leeres Projekt, Verstoss, Korrektur, Bericht
+python3 tests/test_schaden.py  # Schadensprobe: kein Eingriff erzeugt einen Fehler
 python3 tests/test_plugin.py   # Plugin: Manifest, Starter, Hook, init --claude
 claude plugin validate .
 feinsatz lexikon --pruefen

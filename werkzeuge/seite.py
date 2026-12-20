@@ -20,6 +20,7 @@ WURZEL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WURZEL))
 
 from feinsatz import __version__  # noqa: E402
+from feinsatz import zahlen as zl  # noqa: E402
 from feinsatz.satz import Satz  # noqa: E402
 
 REGELN = WURZEL / "feinsatz" / "regeln" / "regeln.json"
@@ -39,8 +40,42 @@ ZEICHEN = {
     "\u200b": ("z0", "Nullbreite U+200B"),
     "\t": ("tb", "Tabulator"),
 }
+# Für die Suche: ein eingefügtes Zeichen zeigt Namen und Codepunkt, und der
+# Name oder ‹U+…› findet die Regeln, deren Beispiele das Zeichen tragen.
+NAMEN = {c: t.rsplit(" U+", 1)[0] for c, (_, t) in ZEICHEN.items() if " U+" in t}
+NAMEN.update({
+    "\u00ad": "weiches Trennzeichen", "\ufeff": "Byte-Order-Mark", "\u2013": "Halbgeviertstrich",
+    "\u2014": "Geviertstrich", "\u2011": "geschützter Bindestrich", "\u2212": "Minus", "-": "Bindestrich",
+    "\u201e": "Anführung unten", "\u201c": "Anführung oben links", "\u201d": "Anführung oben rechts",
+    "\u201a": "halbe Anführung unten", "\u2018": "halbe Anführung oben links",
+    "\u2019": "Apostroph, halbe Anführung oben rechts", "\u00ab": "Guillemet links", "\u00bb": "Guillemet rechts",
+    "\u2039": "halbes Guillemet links", "\u203a": "halbes Guillemet rechts", '"': "gerades Anführungszeichen (Zoll)",
+    "'": "gerader Apostroph (Fuss)", "\u2032": "Minute, Fuss", "\u2033": "Sekunde, Zoll", "\u2026": "Auslassungspunkte",
+    "\u00d7": "Malzeichen", "\u00b0": "Grad", "\u2030": "Promille", "%": "Prozent", "\u00a7": "Paragraf",
+    "/": "Schrägstrich", "\u20ac": "Euro",
+})
+# Wörter, unter denen man eine Regel sucht, ohne ihren Titel zu kennen
+SYNONYME = [
+    ["anführung", "anführungszeichen", "gänsefüsschen", "gänsefüßchen", "quotes", "zitat", "guillemets"],
+    ["gedankenstrich", "halbgeviertstrich", "halbgeviert", "dash", "en dash", "bis-strich", "streckenstrich"],
+    ["geviertstrich", "em dash", "langer strich"],
+    ["geschützt", "geschütztes leerzeichen", "festes leerzeichen", "nbsp", "no-break", "non-breaking"],
+    ["schmal", "schmales leerzeichen", "nnbsp", "narrow", "spatium", "achtelgeviert", "thin space"],
+    ["auslassung", "auslassungspunkte", "ellipse", "drei punkte"],
+    ["apostroph", "hochkomma", "auslassungszeichen"],
+    ["trennung", "silbentrennung", "worttrennung", "trennstrich", "hyphen"],
+    ["einheit", "masseinheit", "maßeinheit", "kg", "km", "prozent"],
+    ["abkürzung", "abkürzungen", "z. b.", "zum beispiel"],
+    ["zeilenmass", "zeilenlänge", "zeichen je zeile", "line length", "measure"],
+    ["durchschuss", "zeilenabstand", "line-height"],
+    ["cliffhanger", "kleines wort", "zeilenende"],
+    ["schusterjunge", "hurenkind", "witwe", "waise", "widow", "orphan"],
+    ["ligatur", "ligaturen", "fi", "fl"],
+    ["sperren", "laufweite", "gesperrt", "letter-spacing"],
+]
 STUFE = {"F": "Fehler", "W": "Warnung", "H": "Hinweis"}
 AUTO = {"A": "sicher korrigierbar", "H": "heuristisch", "M": "nur melden"}
+AUTO_KURZ = {"A": "korrigiert", "H": "schlägt vor", "M": "meldet"}
 RING = {1: "Tor", 2: "Schrift", 3: "Urteil"}
 ART = {"P": "", "S": "Sekundärquelle", "Z": "zitiert, nicht nachgeprüft"}
 SPRACHE = {"*": "alle", "de": "Deutsch", "de-CH": "Deutsch (Schweiz)", "de-AT": "Deutsch (Österreich)",
@@ -174,9 +209,18 @@ def regel(r, d, pr):
     sprachen = ", ".join(SPRACHE.get(s, s) for s in r["sprachen"])
     stufe = STUFE.get(r["schwere"], "–")
     auto = AUTO.get(r["reparierbar"], "–")
-    such = " ".join([r["id"], r["titel"], r["regel"], r.get("hinweis") or ""]).replace("`", "").lower()
+    h = r.get("heute")
+    if h and h["auto"] != [r["reparierbar"]]:
+        heute = AUTO_KURZ[h["auto"][0]] + (f"; {text(h['bedingung'])}" if h.get("bedingung") else "")
+        auto += f'<span class="heute">heute: {heute}</span>'
+    if r.get("nur_mit"):
+        auto += ('<span class="heute">abwählbar nur mit '
+                 + ", ".join(f'<a href="#{g}">{g}</a>' for g in r["nur_mit"]) + "</span>")
+    beispiele = [b[k] for b in r["beispiele"] for k in ("falsch", "richtig") if k in b]
+    such = "\n".join([r["id"], r["titel"], r["regel"], r.get("hinweis") or "", r.get("messung") or "",
+                      *beispiele]).replace("`", "").lower()
     return f"""
-<article class="regel" id="{r['id']}" data-ring="{r['ring']}" data-such="{e(such)}">
+<article class="regel" id="{r['id']}" data-ring="{r['ring']}" data-titel="{e(r['titel'].lower())}" data-such="{e(such)}">
   <h3><a class="id" href="#{r['id']}">{r['id']}</a> <span class="titel">{text(r['titel'])}</span></h3>
   <p class="text">{text(r['regel'])}</p>
   {hinweis}
@@ -184,7 +228,7 @@ def regel(r, d, pr):
   <dl class="daten">
     <div><dt>Ring</dt><dd>{r['ring']}{NB}·{NB}{RING[r['ring']]}</dd></div>
     <div><dt>Stufe</dt><dd>{stufe}</dd></div>
-    <div><dt>Korrektur</dt><dd>{auto}</dd></div>
+    <div{' class="breit"' if '"heute"' in auto else ''}><dt>Korrektur</dt><dd>{auto}</dd></div>
     <div><dt>Prüfer</dt><dd>{pruefer(r)}</dd></div>
     <div><dt>Sprachen</dt><dd>{e(sprachen)}</dd></div>
     <div class="beleg"><dt>Beleg</dt><dd>{belege(r, d['quellen'])}</dd></div>
@@ -207,8 +251,7 @@ def absatz_md(quelle):
 def erzeugen(d, pr):
     regeln = d["regeln"]
     zahl = len(regeln)
-    belegt = sum(1 for r in regeln if r["beleg"])
-    pruefbar = sum(1 for r in regeln if r["pruefbar"] != "nein")
+    z = zl.zahlen(d)
     nav = "".join(f'<li><a href="#{f["id"]}-familie">{text(f["titel"])}</a></li>' for f in d["familien"])
     teile = []
     for fam in d["familien"]:
@@ -238,8 +281,12 @@ def erzeugen(d, pr):
         zusatz = "".join(f'<span class="q-zusatz">{text(q[f])}</span>' for f in ("ausgabe", "hinweis") if f in q)
         quellen.append(f'<li id="q-{e(k)}"><span class="q-kuerzel">{e(k)}</span> {titel}{zusatz}</li>')
     werte = dict(
-        version=e(d["version"]), stand=datum(d["stand"]), zahl=zahl, belegt=belegt, pruefbar=pruefbar,
-        feinsatz=__version__, nav=nav, familien="".join(teile), anhang=anhang,
+        version=e(d["version"]), stand=datum(d["stand"]), zahl=zahl,
+        satz=e(zl.satz(d)), satz_meta=e(zl.satz(d).replace(NB, " ")),
+        pruefung=e(zl.pruefung_text(z)), belege=e(zl.belege_text(z)),
+        feinsatz=__version__, nav=nav,
+        namen=json.dumps({f"{ord(c):04X}": n for c, n in NAMEN.items()}, ensure_ascii=False),
+        synonyme=json.dumps(SYNONYME, ensure_ascii=False), familien="".join(teile), anhang=anhang,
         quellen="".join(quellen), adresse=ADRESSE, quelle=QUELLE,
     )
     seite = VORLAGE

@@ -17,9 +17,12 @@ Regeln: `feinsatz regel <ID>`; alle im `LEXIKON.md` daneben.
 **Ablauf.**
 1. Umfang klären: genannte Dateien, sonst der Diff (`git diff --name-only`
    gegen den Hauptzweig), sonst das Projekt nach `feinsatz.json`.
-2. `feinsatz check --hinweise --json <pfade>`.
+2. `feinsatz check --alle --json <pfade>`. Je Fund: `zeile`, `spalte`,
+   `regel`, `auto` (`A` ändern, `H` vorschlagen, `M` melden), `ersatz` in
+   echten Zeichen, `anzeige` mit Stellvertretern.
 3. Tor-Funde (`stufe: tor`) zählen und nach Regel bündeln.
-4. Jeden Hinweis (`stufe: bericht`) an der Stelle lesen und entscheiden:
+4. Jeden Hinweis und jede Meldung (`stufe: bericht`, `meldung`) an der
+   Stelle lesen und entscheiden:
    *trifft zu* (mit richtiger Fassung), *trifft nicht zu* (warum),
    *offen* (was der Mensch entscheiden muss, zum Beispiel Name oder Strecke,
    ganzes Wort oder Wortteil).

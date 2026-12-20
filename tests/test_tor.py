@@ -91,6 +91,44 @@ def regel_und_json():
         soll("json", code == 1 and json.loads(aus)[0]["regel"] == "ST01", aus)
 
 
+def bericht():
+    """B04: --alle zeigt A, H und M; JSON mit Ort, Sprache, Ersatz in echten Zeichen;
+    Hinweis und Meldung ändern nie den Text und halten nie das Tor auf."""
+    roh = 'Ein 27" Bildschirm, 5 t Sand und / oder Kies.\n<p lang="fr">Quoi ?</p>\n'
+    with tempfile.TemporaryDirectory() as d:
+        Path(d, "a.html").write_text(roh, encoding="utf-8")
+        code, aus = feinsatz("check", "a.html", cwd=d)
+        soll("knapp: nur Tor", "FR01" in aus and "ZE14" not in aus and "3 weitere mit --alle" in aus, aus)
+        code, aus = feinsatz("check", "--hinweise", "a.html", cwd=d)
+        soll("--hinweise: ohne M", "ZE02/H" in aus and "ZE14" not in aus, aus)
+        code, aus = feinsatz("check", "--alle", "--json", "a.html", cwd=d)
+        funde = json.loads(aus[:aus.rindex("]") + 1])
+        nach = {(f["regel"], f["auto"]): f for f in funde}
+        soll("--alle: A, H und M", {("FR01", "A"), ("ZE02", "H"), ("ZE14", "M"), ("SZ01", "M")} <= set(nach), funde)
+        felder = {"datei", "zeile", "spalte", "anfang", "ende", "regel", "sprache", "stufe", "auto",
+                  "schwere", "meldung", "stelle", "ersatz", "anzeige"}
+        soll("JSON-Felder", all(set(f) == felder for f in funde), funde[:1])
+        fr = nach[("FR01", "A")]
+        soll("Ort im Rohtext", (fr["zeile"], fr["spalte"]) == (2, 18) and roh[fr["anfang"]:fr["ende"]] == " ?"
+             and fr["sprache"] == "fr", fr)
+        soll("ersatz echt, anzeige mit Stellvertreter", fr["ersatz"] == "\u202f?" and fr["anzeige"] == "⸱?", fr)
+        z = nach[("ZE14", "M")]
+        soll("Meldung ohne Ersatz, nie im Tor", z["ersatz"] is None and z["stufe"] == "meldung", z)
+        soll("Tor nur aus A", all((f["stufe"] == "tor") == (f["auto"] == "A") for f in funde), funde)
+    # Hinweise und Meldungen allein: grün, und fix ändert nichts
+    satz = Satz()
+    text = 'Ein 27" Bildschirm, 5 t Sand und / oder Kies.\n'
+    soll("Meldung hält Tor nicht", not [f for f in satz.pruefen(text, "md") if f.stufe == "tor"])
+    soll("fix lässt Hinweise", satz.reparieren(text, "md")[0] == text)
+    # Jeder Torfund: ersatz an anfang:ende eingesetzt ergibt, was fix schreibt
+    text = "z.B. 10kg und 10 kg, Text - Text.\n"
+    funde = sorted((f for f in satz.pruefen(text, "md") if f.stufe == "tor"), key=lambda f: -f.anfang)
+    neu = text
+    for f in funde:
+        neu = neu[:f.anfang] + f.ersatz + neu[f.ende:]
+    soll("ersatz = fix", neu == satz.reparieren(text, "md")[0], repr(neu))
+
+
 def fix_macht_gruen():
     """Ein Hinweis neben einem Torfund darf dessen Reparatur nicht verdecken (ST03 ‹10-12› neben ZE01 ‹12 Uhr›)."""
     satz = Satz()
@@ -105,6 +143,7 @@ if __name__ == "__main__":
     kriterium(mit_git=False)
     profil_und_ausnahmen()
     regel_und_json()
+    bericht()
     fix_macht_gruen()
     for f in FEHLER:
         print("FEHLER", f)

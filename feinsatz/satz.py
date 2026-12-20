@@ -8,13 +8,16 @@ braucht:
 - Profil: was aus ist, was nie gemeldet wird, wie eine Sprache läuft
   (profil.schema.json). Ein Profil ändert keine Regel.
 - Tor und Bericht: Funde der Stufe ‹tor› (Standard A, sicher automatisch)
-  sind rot; Funde der Stufe ‹bericht› (Standard H) sind Hinweise.
+  sind rot; Funde der Stufe ‹bericht› (Standard H) sind Hinweise, alle
+  übrigen (Standard M) Meldungen. Hinweis und Meldung ändern nie den Text
+  und halten nie das Tor auf.
 - Reparatur: ändert nur Leerzeichen, Striche und Punkte und lässt alles
   andere Byte für Byte stehen; die Stelle eines abgewählten Fundes bleibt
   unberührt.
 """
 from __future__ import annotations
 
+import bisect
 import difflib
 import json
 import re
@@ -99,10 +102,12 @@ class SatzChecker(mt.Checker):
         self.profil = profil
         super().__init__(*a, **k)
 
-    def _record(self, rule, text, a, b, new, sev=None, msg=None, auto=None, nl=None):
-        fixed = super()._record(rule, text, a, b, new, sev, msg, auto, nl)
-        self.findings[-1].stelle = (a, b, text[a:b])
-        self.findings[-1].umfeld = text[max(0, a - 1):b + 3]
+    def _record(self, rule, text, a, b, new, sev=None, msg=None, auto=None, nl=None, rid=None):
+        n = len(self.findings)
+        fixed = super()._record(rule, text, a, b, new, sev, msg, auto, nl, rid)
+        if len(self.findings) > n:
+            self.findings[-1].stelle = (a, b, text[a:b])
+            self.findings[-1].umfeld = text[max(0, a - 1):b + 3]
         return fixed
 
     def _dash(self, m):
@@ -141,14 +146,16 @@ class Satz:
 
     def gilt(self, f, stufe) -> bool:
         """Gehört der Fund zur Stufe — und ist er nicht abgewählt?"""
-        if f.auto != stufe:
-            return False
+        return f.auto == stufe and not self.nie(f)
+
+    def nie(self, f) -> bool:
+        """Nimmt das Profil diesen Fund aus (nie_melden)?"""
         for n in self.profil.nie:
             if (f.rule == n["regel"] and n.get("auto", f.auto) == f.auto
                     and (n["stelle"] is None or n["stelle"].search(f.stelle[2]))
                     and (n["umfeld"] is None or n["umfeld"].match(f.umfeld))):
-                return False
-        return True
+                return True
+        return False
 
     # -------------------------------------------------- Masken
     def _vermerkt(self, text, roh=None):
@@ -169,9 +176,12 @@ class Satz:
 
     # -------------------------------------------------- Prüfen
     def pruefen(self, roh: str, fmt: str, sprache: Optional[str] = None):
-        """Alle Funde eines Textes, je mit .stufe ‹tor›, ‹bericht› oder None.
-        Jeder Bereich wird in seiner Sprache geprüft (lang, xml:lang)."""
-        lang, maske, _, karte = self._vorbereiten(roh, fmt, sprache)
+        """Alle Funde eines Textes, je mit .stufe ‹tor›, ‹bericht› oder
+        ‹meldung›, der wirksamen Sprache (.sprache) und dem Ort im Rohtext
+        (.anfang, .ende, .line, .spalte). Jeder Bereich wird in seiner Sprache
+        geprüft (lang, xml:lang)."""
+        lang, maske, ort, karte = self._vorbereiten(roh, fmt, sprache)
+        zeilen = [i for i, c in enumerate(roh) if c == "\n"]
         kfmt = _kern_fmt(fmt)
         aus, text, herkunft = [], maske, None
         for sp in _sprachen(lang, karte):
@@ -180,14 +190,21 @@ class Satz:
                 text, herkunft = _verdichtet(maske, ck)
             ck.run(text)
             for f in ck.findings:
-                if karte is not None:
-                    pos = herkunft[f.stelle[0]] if herkunft else f.stelle[0]
-                    if karte[min(pos, len(karte) - 1)] != sp:
-                        continue
-                f.stufe = "tor" if self.gilt(f, self.profil.tor) else (
-                    "bericht" if self.gilt(f, self.profil.bericht) else None)
-                if f.stufe:
-                    aus.append(f)
+                a, b = f.stelle[:2]
+                pa = herkunft[a] if herkunft else a
+                pb = b if not herkunft else (herkunft[b - 1] + 1 if b > a else pa)
+                if karte is not None and karte[min(pa, len(karte) - 1)] != sp:
+                    continue
+                if self.nie(f):
+                    continue
+                f.stufe = ("tor" if f.auto == self.profil.tor else
+                           "bericht" if f.auto == self.profil.bericht else "meldung")
+                f.sprache = sp
+                f.anfang = ort[pa][0] if ort else pa
+                f.ende = (ort[pb - 1][1] if pb > pa else f.anfang) if ort else pb
+                f.line = bisect.bisect_right(zeilen, f.anfang - 1) + 1
+                f.spalte = f.anfang - (zeilen[f.line - 2] + 1 if f.line > 1 else 0) + 1
+                aus.append(f)
         return aus
 
     def _vorbereiten(self, roh, fmt, sprache):

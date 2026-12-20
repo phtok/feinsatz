@@ -9,6 +9,12 @@
 3. Beispiele sind Tests: ‹falsch› muss einen Fund der Regel liefern und,
    wo der Prüfer repariert, genau ‹richtig› ergeben; ‹richtig› darf keinen
    Fund dieser Regel liefern.
+4. Katalog gleich Prüfer: weicht die Stufe der Prüfungen von ‹reparierbar›
+   ab, sagt die Regel in ‹heute›, was der Prüfer tut (nie hochstufen, nur um
+   gleichzuziehen).
+5. Einzeln schaltbar: Jede Regel-ID wirkt allein. Wer sie abwählt, bekommt
+   für ihr Beispiel weder Fund noch Korrektur; wo das nur mit einer anderen
+   zusammen geht, nennt die Regel sie in ‹nur_mit›.
 """
 import json
 import os
@@ -17,7 +23,7 @@ import sys
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HIER, ".."))
-from feinsatz.kern import Checker, REGELN, REGELN_PFAD, vis  # noqa: E402
+from feinsatz.kern import Checker, REGELN, REGELN_PFAD, regel_ids, vis  # noqa: E402
 
 SCHEMA = os.path.join(os.path.dirname(REGELN_PFAD), "regeln.schema.json")
 SATZBILD = os.path.join(HIER, "..", "browser", "satzbild.mjs")
@@ -57,7 +63,7 @@ def bezuege():
     if len(ids) != len(set(ids)):
         fehler.append("IDs doppelt")
     familien = {f["id"] for f in REGELN["familien"]}
-    geprueft = {p["regel"] for p in REGELN["pruefungen"]}
+    geprueft = set().union(*(regel_ids(p) for p in REGELN["pruefungen"]))
     for p in REGELN["pruefungen"]:
         if p["regel"] not in ids:
             fehler.append(f"Prüfung {p['nr']} nennt unbekannte Regel {p['regel']}")
@@ -133,6 +139,76 @@ def beispiele():
     return fehler
 
 
+def katalog():
+    """B05: ‹reparierbar› ist die Empfehlung, ‹heute› der Prüfer; jede Abweichung ist ausgewiesen."""
+    fehler = []
+    for r in REGELN["regeln"]:
+        g = set(r["geprueft_von"])
+        if not g or r.get("pruefer") == "satzbild":
+            if "heute" in r:
+                fehler.append(f"{r['id']}: ‹heute› ohne Prüfung im Kern")
+            continue
+        stufen = {p["auto"] for p in REGELN["pruefungen"] if regel_ids(p) & g}
+        heute = r.get("heute")
+        if stufen == {r["reparierbar"]}:
+            if heute and set(heute["auto"]) != stufen:
+                fehler.append(f"{r['id']}: ‹heute› {heute['auto']}, der Prüfer {sorted(stufen)}")
+            continue
+        if not heute:
+            fehler.append(f"{r['id']}: reparierbar {r['reparierbar']}, der Prüfer {sorted(stufen)}; ‹heute› fehlt")
+        elif not set(heute["auto"]) <= stufen:
+            fehler.append(f"{r['id']}: ‹heute› {heute['auto']}, der Prüfer kann nur {sorted(stufen)}")
+        elif len(heute["auto"]) > 1 and not heute.get("bedingung"):
+            fehler.append(f"{r['id']}: ‹heute› {heute['auto']} ohne Bedingung")
+    for f in fehler:
+        print("KATALOG", f)
+    return len(fehler)
+
+
+def einzeln():
+    """B06: Abwählen einer ID nimmt Fund und Korrektur ihres Beispiels weg, und nur diese."""
+    fehler = []
+    for r in REGELN["regeln"]:
+        if r["pruefbar"] == "nein" or r.get("pruefer") == "satzbild":
+            continue
+        allein = True
+        for b in r["beispiele"]:
+            if "falsch" not in b:
+                continue
+            fmt = b.get("format", "txt")
+            for aus in ({r["id"]}, {r["id"], *r.get("nur_mit", [])}):
+                ck = Checker(b["sprache"], fmt, "nnbsp", "auto", ["A", "H"], skip=aus)
+                neu = ck.run(b["falsch"])
+                wirkt = any(f.rule == r["id"] for f in ck.findings) or ("richtig" in b and neu == b["richtig"])
+                if not wirkt:
+                    break
+                if aus == {r["id"]}:
+                    allein = False
+                if aus != {r["id"]} or not r.get("nur_mit"):
+                    fehler.append(f"{r['id']} [{b['sprache']}] {vis(b['falsch'])!r}: abgewählt ({', '.join(sorted(aus))}) "
+                                  f"und doch {vis(neu)!r}")
+                    break
+        if allein and r.get("nur_mit"):
+            fehler.append(f"{r['id']}: wirkt allein, ‹nur_mit› {r['nur_mit']} ist überflüssig")
+        # die Gegenprobe: eine abgewählte ID nimmt anderen Regeln nichts weg
+        for b in r["beispiele"][:1]:
+            if "falsch" not in b:
+                continue
+            fmt = b.get("format", "txt")
+            ck = Checker(b["sprache"], fmt, "nnbsp", "auto", [])
+            ck.run(b["falsch"])
+            alle = sorted((f.rule, f.anfang, f.ende) for f in ck.findings)
+            for x in {f.rule for f in ck.findings}:
+                ck2 = Checker(b["sprache"], fmt, "nnbsp", "auto", [], skip={x})
+                ck2.run(b["falsch"])
+                rest = sorted((f.rule, f.anfang, f.ende) for f in ck2.findings)
+                if rest != [t for t in alle if t[0] != x]:
+                    fehler.append(f"{x} abgewählt in {vis(b['falsch'])!r}: andere Funde ändern sich")
+    for f in sorted(set(fehler)):
+        print("EINZELN", f)
+    return len(set(fehler))
+
+
 def profil(pfad):
     """Ein Profil (z. B. tools/feinsatz-haus.json): Schema und bekannte Regel-IDs."""
     with open(pfad, encoding="utf-8") as f:
@@ -159,7 +235,7 @@ def profil(pfad):
 def run():
     if "--profil" in sys.argv:
         return profil(sys.argv[sys.argv.index("--profil") + 1])
-    fehler = schema() + bezuege() + beispiele()
+    fehler = schema() + bezuege() + beispiele() + katalog() + einzeln()
     regeln = REGELN["regeln"]
     print(f"Regeldatei {REGELN['version']}: {len(regeln)} Regeln, {len(REGELN['pruefungen'])} Prüfungen, "
           f"prüfbar ja {sum(r['pruefbar'] == 'ja' for r in regeln)}, "

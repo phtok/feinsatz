@@ -16,7 +16,7 @@ from pathlib import Path
 WURZEL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WURZEL))
 from feinsatz import kern  # noqa: E402
-from feinsatz.satz import Satz  # noqa: E402
+from feinsatz.satz import Profil, Satz  # noqa: E402
 
 NB, NN = "\u00a0", "\u202f"
 FEHLER = []
@@ -91,6 +91,15 @@ FAELLE = [
      "Am 7." + NB + "Mai um 19:30" + NN + "Uhr beginnt „Faust“" + NB + "– Eintritt 25" + NN + "CHF."),
 ]
 
+# B06: jede Regel-ID wirkt allein. (Name, abgewählt, Format, Eingabe, erwartet)
+EINZELN = [
+    ("ZE02 aus", ["ZE02"], "md", "Er wiegt 10kg, sie 10 kg.\n", "Er wiegt 10" + NN + "kg, sie 10 kg.\n"),
+    ("ZE01 aus", ["ZE01"], "md", "Er wiegt 10kg, sie 10 kg.\n", "Er wiegt 10kg, sie 10" + NN + "kg.\n"),
+    ("AB02 aus", ["AB02"], "md", "z.B. und z. B.\n", "z." + NN + "B. und z. B.\n"),
+    ("AB01 aus", ["AB01"], "md", "z.B. und z. B.\n", "z.B. und z." + NN + "B.\n"),
+    ("ZE02 aus in HTML", ["ZE02"], "html", "<p>10kg und 10 kg</p>", "<p>10&#8239;kg und 10 kg</p>"),
+]
+
 UNKLAR = {"einfache am Absatzanfang", "Wort an Wort", "einzeln zwischen Leerzeichen",
           "zweite Ebene doppelt", "Inline-Tag nach Wort"}
 
@@ -134,8 +143,9 @@ def paarig(text, fmt, sprache):
     return True
 
 
-def probe(name, sprache, fmt, ein, soll_text):
-    satz = Satz(sprache=sprache)
+def probe(name, sprache, fmt, ein, soll_text, aus=()):
+    profil = Profil.aus_daten({"aus": {"regeln": list(aus)}}) if aus else None
+    satz = Satz(profil, sprache=sprache)
     erwartet = ein if soll_text is None else soll_text
     neu, _ = satz.reparieren(ein, fmt)
     soll(f"{name} (1) Fassung", neu == erwartet, f"{neu!r} statt {erwartet!r}")
@@ -168,9 +178,11 @@ def sprachen_bericht():
 if __name__ == "__main__":
     for fall in FAELLE:
         probe(*fall)
+    for name, aus, fmt, ein, erwartet in EINZELN:
+        probe(name, "de", fmt, ein, erwartet, aus)
     sprachen_bericht()
     for f in FEHLER:
         print("FEHLER", f)
-    print(f"Schadensprobe: {len(FAELLE)} Fälle, "
+    print(f"Schadensprobe: {len(FAELLE) + len(EINZELN)} Fälle, "
           + ("alle bestanden" if not FEHLER else f"{len(FEHLER)} Fehler"))
     sys.exit(1 if FEHLER else 0)
