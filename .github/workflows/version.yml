@@ -1,0 +1,58 @@
+name: version
+# Setzt nach grünen Prüfungen auf main die Tags: v<version> aus
+# feinsatz/__init__.py, wenn es ihn noch nicht gibt, und schiebt v<haupt>
+# (heute v0) nach. Wer `phtok/feinsatz@v0` nutzt, bekommt so den neuesten
+# geprüften Stand. Veröffentlichen heisst: Version im PR erhöhen.
+on:
+  workflow_run:
+    workflows: [pruefen]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tags:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+      - name: Tags setzen
+        # Je Version der erste Commit auf main (erste Elternlinie), der sie
+        # trägt; fehlende Tags werden nachgesetzt, v<haupt> zeigt auf die neueste.
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          version() { git show "$1:feinsatz/__init__.py" 2>/dev/null | sed -n 's/^__version__ = "\([0-9.]*\)"$/\1/p'; }
+          neu=0
+          vorher=""
+          for sha in $(git rev-list --first-parent --reverse HEAD -- feinsatz/__init__.py); do
+            v=$(version "$sha")
+            [ -n "$v" ] && [ "$v" != "$vorher" ] || continue
+            vorher=$v
+            if ! git rev-parse -q --verify "refs/tags/v$v" >/dev/null; then
+              git tag -a "v$v" -m "feinsatz $v" "$sha"
+              git push origin "v$v"
+              echo "v$v → $sha"
+              neu=1
+            fi
+          done
+          v=$(version HEAD)
+          haupt="v${v%%.*}"
+          ziel=$(git rev-list -n1 "v$v")
+          if [ "$(git rev-list -n1 "$haupt" 2>/dev/null || true)" != "$ziel" ]; then
+            if git rev-parse -q --verify "refs/tags/$haupt" >/dev/null \
+               && ! git merge-base --is-ancestor "$haupt" "$ziel"; then
+              echo "::error::$haupt liegt nicht in der Geschichte von v$v"
+              exit 1
+            fi
+            git tag -f -a "$haupt" -m "feinsatz $v" "$ziel"
+            git push -f origin "$haupt"
+            echo "$haupt → v$v ($ziel)"
+          elif [ "$neu" = 0 ]; then
+            echo "v$v und $haupt stehen schon; nichts zu tun"
+          fi

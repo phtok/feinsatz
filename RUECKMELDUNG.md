@@ -31,7 +31,7 @@ Jedes Formular fragt nach Regel-ID, Sprache, ‹falsch› und ‹richtig›. Im 
 
    Jetzt ist der Test rot: Das Beispiel zeigt den Fehler.
 4. **Regel oder Prüfer anpassen**, bis alle Tests grün sind (`tests/test_regeln.py`, `test_schaden.py` und die übrigen). Eine Regel wird nicht verbogen, damit ein Beispiel passt: Was nur ein Haus so will, gehört ins Profil.
-5. **Version.** Regeldatei: Felder `version` und `stand`. Prüfer, wenn sich sein Verhalten ändert: `feinsatz/__init__.py`, `.claude-plugin/plugin.json`, `browser/package.json`. Danach `python3 -m feinsatz lexikon` und `python3 werkzeuge/seite.py`. Im Commit und im Issue steht die Nummer der Meldung; das Issue schliesst der Merge.
+5. **Version.** Regeldatei: Felder `version` und `stand`. Prüfer, wenn sich sein Verhalten ändert: `feinsatz/__init__.py`, `.claude-plugin/plugin.json`, `browser/package.json`. Danach `python3 -m feinsatz lexikon` und `python3 werkzeuge/seite.py`. Im Commit und im Issue steht die Nummer der Meldung; das Issue schliesst der Merge. Den Tag setzt der Workflow `version` nach grünen Prüfungen, `@v0` rückt nach.
 
 ## Ausnahme im Profil
 
