@@ -15,6 +15,7 @@ import json
 import shutil
 import sys
 from pathlib import Path
+from urllib.parse import urlencode
 
 WURZEL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WURZEL))
@@ -83,6 +84,9 @@ SPRACHE = {"*": "alle", "de": "Deutsch", "de-CH": "Deutsch (Schweiz)", "de-AT": 
            "fr-CH": "Französisch (Schweiz)"}
 MONATE = "Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split()
 NB, NN = "\u00a0", "\u202f"
+ISSUES = "https://github.com/phtok/feinsatz/issues/new"
+MELDEN = [("fehlalarm", "Fehlalarm"), ("fund-fehlt", "Fund fehlt"), ("eingriff", f"Falscher{NB}Eingriff"),
+          ("beleg", "Beleg"), ("regelwunsch", "Regelwunsch")]
 
 
 def e(s):
@@ -195,6 +199,14 @@ def pruefer(r):
     return s + (", teilweise" if r["pruefbar"] == "teilweise" else "")
 
 
+def melden(r):
+    """‹Melden› je Regel: die Formulare aus .github/ISSUE_TEMPLATE mit Regel-ID."""
+    links = "".join(f'<li><a href="{e(ISSUES + "?" + urlencode({"template": f"{t}.yml", "regel": r["id"]}))}">{n}</a></li>'
+                    for t, n in MELDEN)
+    return (f'<details class="melden"><summary aria-label="{r["id"]} melden">Melden</summary>'
+            f'<ul>{links}</ul></details>')
+
+
 def regel(r, d, pr):
     bsp = "".join(beispiel(r, b, pr) for b in r["beispiele"])
     if bsp:
@@ -221,7 +233,7 @@ def regel(r, d, pr):
                       *beispiele]).replace("`", "").lower()
     return f"""
 <article class="regel" id="{r['id']}" data-ring="{r['ring']}" data-titel="{e(r['titel'].lower())}" data-such="{e(such)}">
-  <h3><a class="id" href="#{r['id']}">{r['id']}</a> <span class="titel">{text(r['titel'])}</span></h3>
+  <h3><a class="id" href="#{r['id']}">{r['id']}</a> <span class="titel">{text(r['titel'])}</span>{melden(r)}</h3>
   <p class="text">{text(r['regel'])}</p>
   {hinweis}
   {bsp}

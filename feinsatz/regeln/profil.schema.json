@@ -43,7 +43,8 @@
           "auto": {"enum": ["A", "H", "M"]},
           "stelle": {"type": "string", "description": "Muster (search) auf die Fundstelle"},
           "umfeld": {"type": "string", "description": "Muster (match) auf die Fundstelle samt einem Zeichen davor, drei danach"},
-          "grund": {"type": "string"}
+          "grund": {"type": "string", "minLength": 1, "description": "Warum hier eine Ausnahme; feinsatz ausnahme fragt danach"},
+          "meldung": {"type": "string", "pattern": "^https://", "description": "Link zum Issue, wenn die Ausnahme als Fehlalarm gemeldet ist"}
         }
       }
     },

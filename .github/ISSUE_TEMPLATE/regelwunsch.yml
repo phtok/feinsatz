@@ -1,0 +1,39 @@
+name: Regelwunsch
+description: Eine Regel fehlt oder soll anders lauten.
+title: "Regel: "
+labels: [regelwunsch]
+body:
+  - type: input
+    id: regel
+    attributes:
+      label: Regel-ID
+      description: die Regel, die sich ändern soll; leer bei einer neuen
+  - type: input
+    id: sprache
+    attributes:
+      label: Sprache
+      placeholder: de
+  - type: textarea
+    id: wunsch
+    attributes:
+      label: Regel
+      description: Die Regel in einem Satz
+    validations:
+      required: true
+  - type: textarea
+    id: falsch
+    attributes:
+      label: Falsch
+      render: text
+  - type: textarea
+    id: richtig
+    attributes:
+      label: Richtig
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: beleg
+    attributes:
+      label: Beleg
+      description: Quelle mit Seite oder Paragraf, wenn vorhanden

@@ -1,0 +1,54 @@
+name: Falscher Eingriff
+description: feinsatz fix hat etwas falsch geändert.
+title: "Eingriff: "
+labels: [eingriff]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ein falscher Eingriff wird zuerst ein Fall der Schadensprobe (`tests/test_schaden.py`), dann ein Beispiel in der Regeldatei. Ablauf: [RUECKMELDUNG.md](https://github.com/phtok/feinsatz/blob/main/RUECKMELDUNG.md).
+  - type: input
+    id: regel
+    attributes:
+      label: Regel-ID
+      description: aus `feinsatz check --alle` vor dem Eingriff
+      placeholder: AZ01
+    validations:
+      required: true
+  - type: input
+    id: sprache
+    attributes:
+      label: Sprache
+      placeholder: de
+  - type: textarea
+    id: vorher
+    attributes:
+      label: Vorher
+      description: Der Text vor `feinsatz fix`
+      render: text
+  - type: textarea
+    id: falsch
+    attributes:
+      label: Falsch
+      description: Was `feinsatz fix` geschrieben hat
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: richtig
+    attributes:
+      label: Richtig
+      description: So wäre es richtig
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: format
+    attributes:
+      label: Format
+      description: md, html, tex oder txt
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: feinsatz --version

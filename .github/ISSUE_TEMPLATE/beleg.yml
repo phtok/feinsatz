@@ -1,0 +1,57 @@
+name: Beleg
+description: Eine Quelle für eine Regel, oder eine Quelle, die ihr widerspricht.
+title: "Beleg: "
+labels: [beleg]
+body:
+  - type: input
+    id: regel
+    attributes:
+      label: Regel-ID
+      placeholder: ZA01
+    validations:
+      required: true
+  - type: input
+    id: sprache
+    attributes:
+      label: Sprache
+      placeholder: de
+  - type: input
+    id: quelle
+    attributes:
+      label: Quelle
+      description: Titel, Auflage, Jahr
+    validations:
+      required: true
+  - type: input
+    id: stelle
+    attributes:
+      label: Stelle
+      description: Seite, Randziffer oder Paragraf
+  - type: dropdown
+    id: art
+    attributes:
+      label: Art
+      options:
+        - selbst gelesen
+        - aus Sekundärquelle
+        - nur zitiert
+    validations:
+      required: true
+  - type: textarea
+    id: aussage
+    attributes:
+      label: Aussage
+      description: Was die Quelle sagt, kurz und mit eigenen Worten; stützt oder widerspricht sie?
+    validations:
+      required: true
+  - type: textarea
+    id: falsch
+    attributes:
+      label: Falsch
+      description: Beispiel aus der Quelle, falls sie eines hat
+      render: text
+  - type: textarea
+    id: richtig
+    attributes:
+      label: Richtig
+      render: text

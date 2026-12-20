@@ -1,0 +1,46 @@
+name: Fund fehlt
+description: /feinsatz übersieht einen Fehler.
+title: "Fund fehlt: "
+labels: [fund-fehlt]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ein angenommener Fund kommt als Beispiel ‹falsch› → ‹richtig› in die Regeldatei. Ablauf: [RUECKMELDUNG.md](https://github.com/phtok/feinsatz/blob/main/RUECKMELDUNG.md).
+  - type: input
+    id: regel
+    attributes:
+      label: Regel-ID
+      description: die Regel, die greifen müsste; leer, wenn keine passt
+      placeholder: AB01
+  - type: input
+    id: sprache
+    attributes:
+      label: Sprache
+      placeholder: de
+  - type: textarea
+    id: falsch
+    attributes:
+      label: Falsch
+      description: Der Text, den /feinsatz finden müsste
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: richtig
+    attributes:
+      label: Richtig
+      description: So wäre es richtig
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: format
+    attributes:
+      label: Format
+      description: md, html, tex oder txt
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: feinsatz --version

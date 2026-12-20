@@ -3,6 +3,8 @@
   feinsatz check [pfad …]      Tor: Ring 1 prüfen, Exit 1 bei Fund (--hinweise, --alle: mehr zeigen)
   feinsatz fix [pfad …]        sichere Korrekturen schreiben
   feinsatz init [--claude]     feinsatz.json und CI-Vorlage anlegen; --claude: Plugin fürs Repo
+  feinsatz melden <datei>:<z>  Fund melden: vorausgefüllter Issue-Link, sendet nichts
+  feinsatz ausnahme <datei>:<z> Fund ausnehmen: Eintrag in nie_melden, mit Grund
   feinsatz regel <ID>          eine Regel erklären
   feinsatz schrift <datei>     Ring 2: Kerning und Zurichtung einer Schrift
   feinsatz lexikon [--pruefen] LEXIKON.md aus der Regeldatei
@@ -17,6 +19,7 @@ from pathlib import Path
 
 from . import __version__
 from . import kern as mt
+from . import rueckmeldung as rm
 from .konfig import DATEI, VORLAGE, Konfig
 from .satz import Satz, format_von
 
@@ -183,6 +186,69 @@ def _claude_eintragen(datei: Path) -> None:
     print(f"eingetragen: Plugin feinsatz in {_rel(datei)}")
 
 
+# ------------------------------------------------------------------ melden, ausnahme
+def _fehler(e, a) -> int:
+    """Fehler beim Finden des Fundes: Text, bei mehreren Funden die Auswahl."""
+    if a.json:
+        print(json.dumps({"fehler": str(e), "funde": [fund_json(f, a.ziel.rsplit(":", 2)[0]) for f in e.funde]},
+                         ensure_ascii=False, indent=1))
+        return 2
+    print(str(e), file=sys.stderr)
+    name = a.ziel.split(":")[0]
+    for f in e.funde:
+        print(rm.zeile_fund(f, name), file=sys.stderr)
+    if e.funde:
+        f = e.funde[0]
+        print(f"z. B.: feinsatz {a.befehl} {name}:{f.line}:{f.spalte}  oder  --regel {f.rule}", file=sys.stderr)
+    return 2
+
+
+def _fund(a):
+    k = _konfig(a)
+    pfad, zeile, spalte = rm.ziel(a.ziel)
+    roh, f = rm.einer(pfad, zeile, spalte, a.regel, k.profil, a.sprache or k.sprache)
+    return pfad, roh, f
+
+
+def melden(a) -> int:
+    try:
+        pfad, roh, f = _fund(a)
+    except rm.Fehler as e:
+        return _fehler(e, a)
+    url = rm.link(f, pfad, roh, a.art, a.stelle)
+    if a.json:
+        print(json.dumps({"link": url, "fund": fund_json(f, _rel(pfad.resolve()))}, ensure_ascii=False, indent=1))
+        return 0
+    print(rm.zeile_fund(f, _rel(pfad.resolve())).strip())
+    print(url)
+    print("Gesendet wird nichts. Öffnen, prüfen, absenden"
+          + ("." if a.stelle else "; die Stelle steht nicht im Link (mit --stelle schon)."))
+    return 0
+
+
+def ausnahme(a) -> int:
+    try:
+        pfad, roh, f = _fund(a)
+    except rm.Fehler as e:
+        return _fehler(e, a)
+    grund = (a.grund or "").strip() or (rm.fragen(f"Grund für die Ausnahme {f.rule}: ") if not a.json else "")
+    if not grund:
+        print("Ohne Grund keine Ausnahme: --grund \"…\"", file=sys.stderr)
+        return 2
+    e = rm.eintrag(f, grund, a.meldung)
+    datei, neu = rm.eintragen(e, Path.cwd(), a.profil)
+    name = _rel(pfad.resolve())
+    url = rm.link(f, pfad, roh)
+    if a.json:
+        print(json.dumps({"datei": _rel(datei.resolve()), "neu": neu, "eintrag": e, "link": url,
+                          "fund": fund_json(f, name)}, ensure_ascii=False, indent=1))
+        return 0
+    print(("eingetragen" if neu else "schon eingetragen") + f": {f.rule} in {_rel(datei.resolve())} (nie_melden)")
+    if not a.meldung:
+        print(f"Fehlalarm für alle? feinsatz melden {name}:{f.line}:{f.spalte} --regel {f.rule}")
+    return 0
+
+
 # ------------------------------------------------------------------ regel
 def regel(a) -> int:
     rid = a.id.upper()
@@ -240,6 +306,26 @@ def main(argv=None) -> int:
     p.add_argument("--ueberschreiben", action="store_true")
     p.add_argument("--claude", action="store_true", help="Plugin in .claude/settings.json eintragen")
     p.set_defaults(f=init)
+
+    def fundziel(p):
+        p.add_argument("ziel", help="<datei>:<zeile> oder <datei>:<zeile>:<spalte>")
+        p.add_argument("--regel", help="nur diese Regel (bei mehreren Funden auf der Zeile)")
+        p.add_argument("--sprache", help="Standardsprache (BCP 47), sonst feinsatz.json oder de")
+        p.add_argument("--profil", help="Profil (JSON nach profil.schema.json)")
+        p.add_argument("--json", action="store_true")
+
+    p = sub.add_parser("melden", help="Fund melden: vorausgefüllter Issue-Link, sendet nichts")
+    fundziel(p)
+    p.add_argument("--art", choices=sorted(rm.ARTEN), default="fehlalarm",
+                   help="fehlalarm (Standard) oder eingriff (fix hat falsch geändert)")
+    p.add_argument("--stelle", action="store_true", help="die Stelle selbst in den Link (sonst nur Regel, Sprache, Format)")
+    p.set_defaults(f=melden)
+
+    p = sub.add_parser("ausnahme", help="Fund ausnehmen: Eintrag in nie_melden, mit Grund")
+    fundziel(p)
+    p.add_argument("--grund", help="warum hier eine Ausnahme (sonst gefragt)")
+    p.add_argument("--meldung", help="Link zum Issue, falls schon gemeldet")
+    p.set_defaults(f=ausnahme)
 
     p = sub.add_parser("regel", help="eine Regel erklären")
     p.add_argument("id")

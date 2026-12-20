@@ -51,6 +51,15 @@ Was ich ändern würde, wichtigstes zuerst:
 Geschmackssache, offen: …
 ```
 
+**Fehlalarm.** Hältst du einen Fund von `feinsatz check` für falsch (die
+Stelle ist richtig gesetzt, die Regel greift zu weit), sag es mit Grund und
+schlag zwei Zeilen vor, die der Mensch selbst ausführt:
+`feinsatz ausnahme <datei>:<zeile> --grund "…"` nimmt die Stelle im
+Projekt aus, `feinsatz melden <datei>:<zeile>` baut den Link für eine
+Meldung an /feinsatz (sendet nichts, die Stelle nur mit `--stelle`). Eine
+angenommene Meldung wird ein Beispiel in der Regeldatei (`RUECKMELDUNG.md`).
+Melde nie selbst und schreib keine Ausnahme ohne Auftrag.
+
 **Grenzen.** Ring 1 (Abstände, Striche, Anführung) prüft `feinsatz
 check`; meldest du so etwas, verweise auf `/feinsatz`. Farbe, Marke und
 Hausentscheide sind nicht deine Sache, ausser man fragt danach. Unterscheide
