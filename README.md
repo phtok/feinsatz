@@ -176,6 +176,8 @@ python3 tests/test_satzbild.py # Satzbild: Prüflinge falsch und richtig (Node, 
 node browser/satzbild.mjs seite --netz --check   # Website: Familie MA im eigenen Satzbild
 ```
 
+**Versionen:** Wer veröffentlicht, erhöht die Version in `feinsatz/__init__.py`, `.claude-plugin/plugin.json` und `browser/package.json`. Nach dem Merge und grünen Prüfungen setzt `.github/workflows/version.yml` den Tag `v<version>` und schiebt `v0` nach; `@v0` ist damit immer der neueste geprüfte Stand.
+
 Nur Python-Standardbibliothek (ab 3.10). `feinsatz schrift` braucht `pip install 'feinsatz[schrift]'`, das Satzbild Node und `playwright-core`.
 
 ## Lizenz
