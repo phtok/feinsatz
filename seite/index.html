@@ -109,7 +109,7 @@ p.leer { margin: .4rem 0; }
 .daten dt { font-size: .75rem; color: var(--grau); letter-spacing: .03em; }
 .daten dd { margin: 0; }
 .daten .beleg { grid-column: 1 / -1; }
-.belege { margin: 0; padding: 0; list-style: none; }
+.belege { margin: 0; padding: 0; list-style: none; max-width: 30em; }
 .belege .art { color: var(--grau); }
 .messung { background: var(--flaeche); border-radius: .5rem; padding: .55rem .8rem; margin: .75rem 0; }
 .messung code, .familie-text code, .regel .text code { white-space: nowrap; }
@@ -372,7 +372,7 @@ feinsatz check</code></li>
     <div><dt>Ring</dt><dd>1 · Tor</dd></div>
     <div><dt>Stufe</dt><dd>Warnung</dd></div>
     <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
-    <div><dt>Prüfer</dt><dd>über <a href="#AB01">AB01</a></dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
     <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
     <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 438</li><li><a href="#q-DT" title="Forssman, de Jong: Detailtypografie">DT</a> Flexibles Leerzeichen</li><li><a href="#q-BRINGHURST" title="Robert Bringhurst: The Elements of Typographic Style">BRINGHURST</a> 2.1.5</li><li><a href="#q-UAX14" title="Unicode Standard Annex #14: Unicode Line Breaking Algorithm">UAX14</a> U+202F GL</li></ul></dd></div>
   </dl>
@@ -428,7 +428,7 @@ feinsatz check</code></li>
     <div><dt>Ring</dt><dd>1 · Tor</dd></div>
     <div><dt>Stufe</dt><dd>Warnung</dd></div>
     <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
-    <div><dt>Prüfer</dt><dd>über <a href="#AB01">AB01</a></dd></div>
+    <div><dt>Prüfer</dt><dd>über <a href="#AB02">AB02</a></dd></div>
     <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
     <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
   </dl>
@@ -476,7 +476,7 @@ feinsatz check</code></li>
     <div><dt>Ring</dt><dd>1 · Tor</dd></div>
     <div><dt>Stufe</dt><dd>Warnung</dd></div>
     <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
-    <div><dt>Prüfer</dt><dd>über <a href="#ZE01">ZE01</a></dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung</dd></div>
     <div><dt>Sprachen</dt><dd>Deutsch, Französisch</dd></div>
     <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-UAX14" title="Unicode Standard Annex #14: Unicode Line Breaking Algorithm">UAX14</a> U+202F GL</li><li><a href="#q-DT" title="Forssman, de Jong: Detailtypografie">DT</a> Flexibles Leerzeichen</li></ul></dd></div>
   </dl>
@@ -490,7 +490,7 @@ feinsatz check</code></li>
     <div><dt>Ring</dt><dd>1 · Tor</dd></div>
     <div><dt>Stufe</dt><dd>Fehler</dd></div>
     <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
-    <div><dt>Prüfer</dt><dd>über <a href="#ZE01">ZE01</a></dd></div>
+    <div><dt>Prüfer</dt><dd>über <a href="#ZE01">ZE01</a>, <a href="#ZE02">ZE02</a></dd></div>
     <div><dt>Sprachen</dt><dd>Deutsch, Französisch</dd></div>
     <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 554</li><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 555</li><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 556</li><li><a href="#q-DT" title="Forssman, de Jong: Detailtypografie">DT</a> Prozentzeichen</li><li><a href="#q-DIN5008" title="DIN 5008:2020-03 Schreib- und Gestaltungsregeln für die Text- und Informationsverarbeitung">DIN5008</a> <span class="art">(Sekundärquelle)</span></li></ul></dd></div>
   </dl>
@@ -504,7 +504,7 @@ feinsatz check</code></li>
     <div><dt>Ring</dt><dd>1 · Tor</dd></div>
     <div><dt>Stufe</dt><dd>Fehler</dd></div>
     <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
-    <div><dt>Prüfer</dt><dd>eigene Prüfung, dazu <a href="#ZE01">ZE01</a></dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung, dazu <a href="#ZE01">ZE01</a>, <a href="#ZE02">ZE02</a></dd></div>
     <div><dt>Sprachen</dt><dd>Deutsch</dd></div>
     <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
   </dl>
@@ -532,7 +532,7 @@ feinsatz check</code></li>
     <div><dt>Ring</dt><dd>1 · Tor</dd></div>
     <div><dt>Stufe</dt><dd>Fehler</dd></div>
     <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
-    <div><dt>Prüfer</dt><dd>eigene Prüfung, dazu <a href="#ZE01">ZE01</a></dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung, dazu <a href="#ZE01">ZE01</a>, <a href="#ZE02">ZE02</a></dd></div>
     <div><dt>Sprachen</dt><dd>Deutsch, Französisch</dd></div>
     <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
   </dl>
@@ -560,7 +560,7 @@ feinsatz check</code></li>
     <div><dt>Ring</dt><dd>1 · Tor</dd></div>
     <div><dt>Stufe</dt><dd>Warnung</dd></div>
     <div><dt>Korrektur</dt><dd>sicher korrigierbar</dd></div>
-    <div><dt>Prüfer</dt><dd>eigene Prüfung, dazu <a href="#ZE01">ZE01</a></dd></div>
+    <div><dt>Prüfer</dt><dd>eigene Prüfung, dazu <a href="#ZE01">ZE01</a>, <a href="#ZE02">ZE02</a></dd></div>
     <div><dt>Sprachen</dt><dd>Deutsch, Deutsch (Schweiz)</dd></div>
     <div class="beleg"><dt>Beleg</dt><dd><ul class="belege"><li><a href="#q-SW" title="Schweizerische Bundeskanzlei: Schreibweisungen">SW</a> 533</li><li><a href="#q-DIN5008" title="DIN 5008:2020-03 Schreib- und Gestaltungsregeln für die Text- und Informationsverarbeitung">DIN5008</a> Uhrzeit <span class="art">(Sekundärquelle)</span></li></ul></dd></div>
   </dl>
@@ -635,10 +635,10 @@ feinsatz check</code></li>
     <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
   </dl>
 </article>
-<article class="regel" id="ZE14" data-ring="1" data-such="ze14 zoll und fuß zoll und fuß: ″ und ′, nicht &quot; und &#x27;. der prüfer meldet nur (stufe m).">
+<article class="regel" id="ZE14" data-ring="1" data-such="ze14 zoll und fuß zoll und fuß: ″ und ′, nicht &quot; und &#x27;. ">
   <h3><a class="id" href="#ZE14">ZE14</a> <span class="titel">Zoll und Fuß</span></h3>
   <p class="text">Zoll und Fuß: <code>″</code> und <code>′</code>, nicht <code>&quot;</code> und <code>&#x27;</code>.</p>
-  <p class="hinweis">Der Prüfer meldet nur (Stufe M).</p>
+  
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">ein 27&quot; Bildschirm</del><span class="pfeil" aria-hidden="true">→</span><ins>ein 27″ Bildschirm</ins></div></li></ul>
   <dl class="daten">
     <div><dt>Ring</dt><dd>1 · Tor</dd></div>
@@ -1169,10 +1169,10 @@ feinsatz check</code></li>
   <h2>Schrägstrich, Klammern, Sonderzeichen <span class="kuerzel">SZ</span></h2>
   
   
-<article class="regel" id="SZ01" data-ring="1" data-such="sz01 schrägstrich ohne abstand schrägstrich ohne abstände zwischen einfachen wörtern. der prüfer meldet nur (stufe m).">
+<article class="regel" id="SZ01" data-ring="1" data-such="sz01 schrägstrich ohne abstand schrägstrich ohne abstände zwischen einfachen wörtern. ">
   <h3><a class="id" href="#SZ01">SZ01</a> <span class="titel">Schrägstrich ohne Abstand</span></h3>
   <p class="text">Schrägstrich ohne Abstände zwischen einfachen Wörtern.</p>
-  <p class="hinweis">Der Prüfer meldet nur (Stufe M).</p>
+  
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Sie kommen und / oder gehen.</del><span class="pfeil" aria-hidden="true">→</span><ins>Sie kommen und/oder gehen.</ins></div></li></ul>
   <dl class="daten">
     <div><dt>Ring</dt><dd>1 · Tor</dd></div>
@@ -1281,10 +1281,10 @@ feinsatz check</code></li>
     <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
   </dl>
 </article>
-<article class="regel" id="SZ09" data-ring="1" data-such="sz09 initialen initialen mit schmalem geschütztem abstand. der prüfer repariert heuristisch (stufe h). per profil abwählbar, wo namen nie gebunden werden.">
+<article class="regel" id="SZ09" data-ring="1" data-such="sz09 initialen initialen mit schmalem geschütztem abstand. per profil abwählbar, wo namen nie gebunden werden.">
   <h3><a class="id" href="#SZ09">SZ09</a> <span class="titel">Initialen</span></h3>
   <p class="text">Initialen mit schmalem geschütztem Abstand.</p>
-  <p class="hinweis">Der Prüfer repariert heuristisch (Stufe H). Per Profil abwählbar, wo Namen nie gebunden werden.</p>
+  <p class="hinweis">Per Profil abwählbar, wo Namen nie gebunden werden.</p>
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">J.R.R. Tolkien</del><span class="pfeil" aria-hidden="true">→</span><ins>J. R. R. Tolkien</ins></div><div class="bsp-zeichen"><code class="falsch">J.R.R.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Tolkien</code><code class="richtig">J.<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>R.<span class="z z-nn" title="schmales geschütztes Leerzeichen U+202F"> </span>R.<span class="z z-sp" title="Wortzwischenraum U+0020"> </span>Tolkien</code></div></li></ul>
   <dl class="daten">
     <div><dt>Ring</dt><dd>1 · Tor</dd></div>
@@ -1371,10 +1371,10 @@ feinsatz check</code></li>
     <div class="beleg"><dt>Beleg</dt><dd><span class="leer">unbelegt</span></dd></div>
   </dl>
 </article>
-<article class="regel" id="LW04" data-ring="1" data-such="lw04 nicht mit leerzeichen sperren keine leerzeichen zwischen buchstaben zum sperren. der prüfer meldet nur (stufe m).">
+<article class="regel" id="LW04" data-ring="1" data-such="lw04 nicht mit leerzeichen sperren keine leerzeichen zwischen buchstaben zum sperren. ">
   <h3><a class="id" href="#LW04">LW04</a> <span class="titel">Nicht mit Leerzeichen sperren</span></h3>
   <p class="text">Keine Leerzeichen zwischen Buchstaben zum Sperren.</p>
-  <p class="hinweis">Der Prüfer meldet nur (Stufe M).</p>
+  
   <ul class="beispiele"><li class="bsp"><div class="bsp-satz"><del data-feinsatz="aus">Titel S P E R R U N G hier</del><span class="pfeil" aria-hidden="true">→</span><ins>Titel SPERRUNG hier</ins></div></li></ul>
   <dl class="daten">
     <div><dt>Ring</dt><dd>1 · Tor</dd></div>
@@ -1491,7 +1491,7 @@ feinsatz check</code></li>
   <h3><a class="id" href="#MA01">MA01</a> <span class="titel">Zeilenmass</span></h3>
   <p class="text">Lesetext läuft höchstens 75 Zeichen je Zeile, Wortzwischenräume mitgezählt. Angenehm sind 45 bis 75, ideal rund 66.</p>
   
-  <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Die breiteste Zeile jedes Textknotens ab 40 Zeichen. Grenze mit <code>--max</code> einstellbar.</p></div>
+  <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Geschätzt: die breiteste Zeile jedes Blocks ab 40 Zeichen (Absatz, Listenpunkt, Zelle; Auszeichnung darin zählt mit), geteilt durch die mittlere Zeichenbreite des Blocks. Grenze mit <code>--max</code> einstellbar.</p></div>
   <dl class="daten">
     <div><dt>Ring</dt><dd>1 · Tor</dd></div>
     <div><dt>Stufe</dt><dd>Fehler</dd></div>
@@ -1505,7 +1505,7 @@ feinsatz check</code></li>
   <h3><a class="id" href="#MA02">MA02</a> <span class="titel">Titel ausgleichen</span></h3>
   <p class="text">Mehrzeilige Titel brechen ausgeglichen um: Die Schlusszeile ist mindestens halb so lang wie die längste.</p>
   
-  <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Titel (<code>h1</code> bis <code>h6</code>, <code>legend</code>, <code>summary</code>) ohne <code>text-wrap: balance</code>.</p></div>
+  <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Titel (<code>h1</code> bis <code>h6</code>, <code>legend</code>, <code>summary</code>) ohne <code>text-wrap: balance</code>. Titel mit <code>balance</code> gleicht der Browser aus; der Bericht nennt ihre Zahl als übersprungen.</p></div>
   <dl class="daten">
     <div><dt>Ring</dt><dd>1 · Tor</dd></div>
     <div><dt>Stufe</dt><dd>Warnung</dd></div>
@@ -1519,7 +1519,7 @@ feinsatz check</code></li>
   <h3><a class="id" href="#MA03">MA03</a> <span class="titel">Kein Wort allein in der Schlusszeile</span></h3>
   <p class="text">Ein Absatz endet nicht mit einem einzelnen kurzen Wort in der letzten Zeile.</p>
   
-  <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Absätze ab sechs Wörtern ohne <code>text-wrap: pretty</code>: Schlusszeile mit einem einzigen Wort und kürzer als ein Viertel der längsten Zeile.</p></div>
+  <div class="messung"><p class="messung-titel">Satzbild misst</p><p>Absätze ab sechs Wörtern ohne <code>text-wrap: pretty</code>: Schlusszeile mit einem einzigen Wort und kürzer als ein Viertel der längsten Zeile. Absätze mit <code>pretty</code> oder <code>balance</code> nennt der Bericht als übersprungen.</p></div>
   <dl class="daten">
     <div><dt>Ring</dt><dd>1 · Tor</dd></div>
     <div><dt>Stufe</dt><dd>Warnung</dd></div>

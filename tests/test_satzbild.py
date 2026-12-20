@@ -3,7 +3,9 @@
 
 tests/satzbild/falsch verletzt jede Regel der Familie MA (jede ID muss
 gemeldet werden, --check endet rot), tests/satzbild/richtig keine, auch
-keinen Hinweis (grün, ohne Meldung).
+keinen Hinweis (grün, ohne Meldung). Dazu B07: MA01 heisst ‹geschätzt› und
+misst dieselbe Zeile mit und ohne Inline-Auszeichnung gleich; übersprungene
+Messungen (text-wrap) nennt der Bericht.
 Braucht Node und playwright-core; fehlen sie, wird übersprungen, ausser
 mit FEINSATZ_SATZBILD=pflicht (so im CI).
 """
@@ -13,16 +15,47 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 WURZEL = os.path.join(HIER, "..")
 SATZBILD = os.path.join(WURZEL, "browser", "satzbild.mjs")
 
 
-def lauf(ordner):
-    r = subprocess.run(["node", SATZBILD, os.path.join(HIER, "satzbild", ordner), "--check"],
+def lauf(ordner, *mehr):
+    r = subprocess.run(["node", SATZBILD, os.path.join(HIER, "satzbild", ordner), "--check", *mehr],
                        capture_output=True, text=True, cwd=WURZEL)
     return r.returncode, r.stdout + r.stderr
+
+
+ZEILE = "Eine Zeile Lesetext mit genau so vielen Zeichen, dass sie über das Mass hinaus läuft, weit."
+AUSZEICHNUNG = f"""<!doctype html><html lang="de"><head><meta charset="utf-8"><style>
+body {{ font: 16px/1.5 serif; margin: 0 24px; }} p {{ width: 60em; text-wrap: pretty; }}
+h2 {{ text-wrap: balance; width: 6em; }}</style></head><body>
+<p class="ohne">{ZEILE}</p>
+<p class="mit">{ZEILE.replace("so vielen", "<em>so vielen</em>").replace("Mass", "<a href='#'>Mass</a>")}</p>
+<h2>Ein Titel mit mehreren Wörtern</h2>
+<p>Ein Absatz mit sechs oder mehr Wörtern, der umbricht und umbricht und umbricht weiter.</p>
+</body></html>"""
+
+
+def auszeichnung():
+    """B07: dieselbe Zeile, einmal mit <em> und <a>, ergibt dieselbe geschätzte Zeichenzahl."""
+    with tempfile.TemporaryDirectory() as d:
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write(AUSZEICHNUNG)
+        r = subprocess.run(["node", SATZBILD, d, "--max", "60", "--ohne", "MA03,MA05,MA09,MA11"],
+                           capture_output=True, text=True, cwd=WURZEL)
+        aus = r.stdout + r.stderr
+    weit = dict(re.findall(r"\[weit\]\s+MA01 F Zeilenmass\s+p\.(ohne|mit): geschätzt (\d+) Zeichen", aus))
+    fehler = 0
+    if set(weit) != {"ohne", "mit"} or abs(int(weit["ohne"]) - int(weit["mit"])) > 1:
+        fehler += 1
+        print(f"MA01 mit und ohne Auszeichnung: erwartet gleich, erhalten {weit}\n{aus}")
+    if not re.search(r"übersprungen.*MA02 in 1 Titel \(text-wrap: balance\)", aus):
+        fehler += 1
+        print("übersprungene Messung nicht genannt\n" + aus)
+    return fehler
 
 
 def run():
@@ -51,6 +84,7 @@ def run():
             print(f"falsch: {i} nicht gemeldet")
     print(f"Satzbild: {len(ids) - len(set(ids) - gefunden)}/{len(ids)} Regeln gemeldet, richtig ohne Fund"
           if not fehler else aus)
+    fehler += auszeichnung()
     return 1 if fehler else 0
 
 
