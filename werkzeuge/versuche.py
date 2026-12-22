@@ -222,7 +222,7 @@ def abschnitte(v, daten, absatz):
                       auswahl("strich-beispiel", "Beispiel", [(r, f"{r} {titel[r]}") for r, _ in STRICH])
                       + schalter("strich", "Strich", [("binde", "Bindestrich"), ("halb", "Halbgeviert"), ("ganz", "Geviert")], "binde")
                       + schalter("abstand", "Abstand", [("ohne", "keiner"), ("beide", "davor und danach"),
-                                                        ("fest", "davor geschützt, danach"), ("nach", "nur danach")], "beide")
+                                                        ("fest", "davor geschützt, danach gewöhnlich"), ("nach", "nur danach")], "beide")
                       + satz + '<p class="nebeneinander" aria-hidden="true" data-feinsatz="aus" data-umbruch="frei">'
                       '<span>H-H</span> <span>H–H</span> <span>H—H</span></p>' + stand),
         "AZ": versuch("anfuehrung", "Dieselbe Zeile je Sprache",
