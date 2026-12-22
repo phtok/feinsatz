@@ -94,6 +94,9 @@ FAELLE = [
     ("deutsches Paar in en", "en", "md", "He reads „Faust“ and goes.\n", None),
     ("deutsches Paar innen in de-CH", "de-CH", "md", "Er liest »Faust« und geht.\n", None),
     ("öffnend mit Abstand", "de", "md", "Er liest » Faust« und ( heute) nichts.\n", "Er liest »Faust« und (heute) nichts.\n"),
+    # ‹zwischen› verlangt ‹und›, nicht ‹bis›; ff im Wortstamm ist keine Fuge (nur Vorschläge, fix lässt sie)
+    ("zwischen mit Bis-Strich", "de", "md", "Zwischen 10–12 Personen kamen.\n", None),
+    ("ff im Wortstamm", "de", "md", "Hoffnung für Schaffner Hoffmann\n", None),
 ]
 
 # Hausstil: Anführung und Uhrzeit unabhängig vom Land. (Name, Sprache, Entscheid, Format, Eingabe, erwartet)

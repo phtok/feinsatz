@@ -38,7 +38,7 @@ Was ein Fund bedeutet, beantworten vier Fragen, im Kern wie im Satzbild:
 
 Im Kern entscheidet, was der Prüfer darf: Was er sicher ändern kann, ist Tor. Im Satzbild, wo er nichts ändert, entscheidet die Stufe: Fehler und Warnung sind Tor, Hinweis nur Bericht.
 
-Dazu das abwählbare **Satzbild**: die Familie MA (Zeilenmass, Umbruch, Rand, Durchschuss, Sprache), im Browser gemessen (`browser/`). Gegen Cliffhanger rechnet `browser/umbruch.js` den Flattersatz, statt kleine Wörter zu binden. Zugeklappte `<details>` misst das Satzbild aufgeklappt.
+Dazu das abwählbare **Satzbild**: die Familie MA (Zeilenmass, Umbruch, Rand, Durchschuss, Sprache), im Browser gemessen (`browser/`). Gegen Cliffhanger, Nasen und Stapel rechnet `browser/umbruch.js` den Flattersatz, statt kleine Wörter zu binden. Zugeklappte `<details>` misst das Satzbild aufgeklappt.
 
 ## Einrichten
 
@@ -119,7 +119,7 @@ Dieselben Fragen stellt die Website unter [Hausstil](https://fein.saetzerei.com/
   "id": "mein-haus",
   "titel": "Hausprofil",
   "version": "1.0.0",
-  "regeln": "1.6.0",
+  "regeln": "1.7.0",
   "schmal": {"zeichen": "nbsp", "grund": "Schrift ohne U+202F"},
   "aus": {"regeln": ["SZ09"], "grund": "Namen nie binden"},
   "nie_melden": [{"regel": "ZE01", "stelle": "\\d(?:px|rem)$", "grund": "CSS-Einheiten"}],
@@ -168,13 +168,14 @@ Was aus einer Meldung wird: [RUECKMELDUNG.md](RUECKMELDUNG.md).
 
 - Prüfung: 70 prüft der Kern im Text, 11 das Satzbild im Browser, 23 bleiben Urteil.
 - Belege, je Regel nach stärkster Art: 33 gelesen, 1 aus Sekundärquelle, 13 nur zitiert, 57 ohne Beleg.
-- Regeldatei 1.6.0, Stand 2026-12-22.
+- Regeldatei 1.7.0, Stand 2026-12-22.
 <!-- /zahlen -->
 
-Die Regeln stehen in `feinsatz/regeln/regeln.json`: je ID, Ring, Sprachen (BCP 47), Beleg, Beispiele falsch/richtig, prüfbar, empfohlene Korrektur (`reparierbar`) und, wo der Prüfer heute anders handelt, was er tut (`heute`). Jedes Beispiel ist ein Test. Jede Regel-ID ist im Profil allein abwählbar; wo eine nur mit einer anderen geht, nennt das Lexikon sie.
+Die Regeln stehen in `feinsatz/regeln/regeln.json`: je ID, Ring, Sprachen (BCP 47), Beleg, Beispiele falsch/richtig, prüfbar, empfohlene Korrektur (`reparierbar`) und, wo der Prüfer heute anders handelt, was er tut (`heute`). Jedes Beispiel ist ein Test; zu jeder Regel, die der Kern prüft, stehen mindestens drei falsche und drei richtige Fassungen. Jede Regel-ID ist im Profil allein abwählbar; wo eine nur mit einer anderen geht, nennt das Lexikon sie.
 
 - `LEXIKON.md`: alle Regeln lesbar, erzeugt mit `feinsatz lexikon`
 - [fein.saetzerei.com](https://fein.saetzerei.com): dasselbe als Website, durchsuchbar nach ID, Titel, Beispiel und Zeichen (`10kg`, `U+202F`, ein eingefügtes Zeichen); `seite/`, erzeugt mit `python3 werkzeuge/seite.py` (Vorlage `werkzeuge/seite.html`). Die Seite prüft sich selbst: Fliesstext und richtige Beispiele ohne Fund, jedes falsche Beispiel mit Fund; Zeilenmass, Umbruch, Rand und Durchschuss im eigenen Satzbild. Vercel liefert `seite/` aus, jeder Merge auf `main` geht live
+- **Ausprobieren**: sechs Versuche im Lexikon (Leerzeichen, Striche, Anführung, Laufweite, Ligatur, magisches Viereck) und der Umbruch im Vergleich. Fassungen und Urteile kommen aus der Regeldatei und vom Kern (`werkzeuge/versuche.py`), nichts ist von Hand bewertet; ‹¶› zeigt die unsichtbaren Zeichen
 - **Prüfen im Browser**: `seite/kern/` ist der Kern der Kommandozeile, Byte für Byte, ausgeführt mit Pyodide (`werkzeuge/pruefer.js`). Der Text bleibt im Browser; die Kopfzeilen in `seite/vercel.json` lassen Verbindungen nur zur eigenen Adresse zu. Pyodide kommt über eine Weiterleitung dieser Adresse; neue Fassung: `seite/vercel.json`, `werkzeuge/pruefer.js` und `.github/workflows/pruefen.yml`
 - `feinsatz regel ST01`: eine Regel erklären
 - `docs/typopo.md`: Abgleich mit [typopo](https://github.com/surfinzap/typopo)

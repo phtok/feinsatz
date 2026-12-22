@@ -80,7 +80,7 @@ Was Profilwahl bleibt, nicht Regel: Vor- und Nachname im Fliesstext binden (Haus
 | Überschrift allein am Seitenende | „Nicht trennen von nächsten 2 Zeilen“, `break-after: avoid` | F |
 | Sehr kurze Ausgangszeile (< 4 Zeichen oder < 10 % der Zeilenlänge, „Witwe“ im Sinne von engl. *runt*) | `text-wrap: pretty` / manuell | H |
 | Mehr als 3 Zeilen hintereinander mit Trennstrich | „Trennstriche“ ≤ 2; Satzbild MA07 | W |
-| Gleiche Wörter oder Silben übereinander am Zeilenanfang bzw. -ende („Stapel“) | Satzbild MA11 (Wörter) | H |
+| Gleiche Wörter oder Silben übereinander am Zeilenanfang bzw. -ende („Stapel“) | Satzbild MA11 (Wörter); Abhilfe `browser/umbruch.js` | H |
 | **Cliffhanger**: kleines Wort (Artikel, Präposition, Konjunktion) am Zeilenende, die nächste Zeile endet links davon | Satzbild MA09; Abhilfe `browser/umbruch.js`, nicht binden | W |
 | **Nase**: Im Flattersatz ragt eine Zeile deutlich über die davor und die danach hinaus | Satzbild MA16 (über 4,5 % der Spalte); Abhilfe `browser/umbruch.js` | H |
 | Headlines ausgeglichen umbrechen, nach Sinneinheiten | `text-wrap: balance` | H |

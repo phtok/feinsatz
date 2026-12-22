@@ -13,6 +13,8 @@
      Cliffhanger  kleines Wort am Zeilenende, die nächste Zeile endet
                   links davon (Wortliste wie im Satzbild, MA09)
      Nase         eine Zeile steht nach beiden Seiten deutlich hinaus
+     Stapel       dasselbe Wort an drei Zeilenanfängen oder -enden
+                  übereinander (MA11)
      Ausgang      Schlusszeile kürzer als ein Drittel der Spalte
      Loch         eine Zeile bricht früher als nötig (Preis: was sie
                   gegenüber dem gierigen Umbruch verschenkt)
@@ -46,12 +48,16 @@
   const KLIPPE = 4 // Grundpreis eines Cliffhangers, dazu sein Überhang: teurer als
   // eine Zeile mehr samt kurzem Ausgang, denn das Satzbild meldet jeden (MA09)
   const ZEILE = 1.5 // Preis einer Zeile mehr
+  const STAPEL = 2 // wie ein kurzer Ausgang: lieber ein Wort verschieben, als ihn stehen lassen
 
   const istKlein = (el, text) => {
     const sp = (el.closest('[lang]')?.getAttribute('lang') || '').toLowerCase().split('-')[0]
     const roh = text.replace(/^[^\p{L}]+/u, '')
     return !!klein[sp] && /^\p{L}+$/u.test(roh) && klein[sp].has(roh.toLowerCase())
   }
+
+  // Das Wort ohne Satzzeichen, Gross- und Kleinschreibung gleich (wie im Satzbild, MA11)
+  const rein = (t) => t.toLowerCase().replace(/\u00ad/g, '').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')
 
   /* Die Wörter eines Absatzes über Elementgrenzen hinweg, getrennt nur an
      gewöhnlichen Leerzeichen ausserhalb von nowrap und pre. Je Wort Anfang
@@ -137,6 +143,13 @@
     if (breite(0, n) <= L || breiteW.some((b) => b > L)) return
     const kleinW = w.map((x) => istKlein(p, x.text))
 
+    const reinW = w.map((x) => rein(x.text))
+    // Drei Zeilen q–a, a–b, b–c: gleiches Wort an allen Anfängen oder Enden
+    const stapel = (q, a, b, c) => {
+      const gleich = (x, y, z) => reinW[x] && reinW[x] === reinW[y] && reinW[x] === reinW[z]
+      return gleich(q, a, b) || gleich(a - 1, b - 1, c - 1)
+    }
+
     const enden = []
     for (let a = 0; a < n; a++) {
       const e = []
@@ -182,6 +195,7 @@
             kosten += LOCH * f * (1 + 4 * f)
           }
           if (z.p >= 0 && c < n && nase(z.p, z.a, z.b, c)) kosten += 1
+          if (z.p >= 0 && stapel(z.p, z.a, z.b, c)) kosten += STAPEL
           const k2 = key(z.a, z.b, c)
           const alt = best.get(k2)
           if (!alt || kosten < alt.kosten) {
@@ -207,7 +221,7 @@
     }
   }
 
-  window.feinsatzUmbruch = { setze, woerter, istKlein, SCHWELLE }
+  window.feinsatzUmbruch = { setze, woerter, istKlein, rein, SCHWELLE }
 
   let absaetze = []
   let breiteVorher = 0

@@ -6,7 +6,9 @@
 // Der Browser setzt denselben Text wie `feinsatz fix`; keine Anfrage verlässt
 // die eigene Adresse (ausser der Schrift, hier gesperrt), keine nach dem Laden;
 // Übernehmen, Lassen und Kopieren tun, was sie sagen; ‹Hausstil› schreibt dieselbe
-// Datei wie `feinsatz profil`; umbruch.js räumt die Mängel des Vergleichs weg.
+// Datei wie `feinsatz profil`; umbruch.js räumt die Mängel des Vergleichs weg;
+// die Versuche zeigen, was der Kern urteilt, auch per Tastatur, und der Sichtmodus
+// ändert weder Text noch Umbruch.
 //
 //   npm install --no-save playwright-core@1.63.0 pyodide@<Version aus vercel.json>
 
@@ -164,6 +166,92 @@ try {
   const a = await maengel('browser'); const u = await maengel('umbruch')
   soll('gleicher Text', a.text === u.text)
   soll('Marke je Mangel', (a.zahl > 0) === (a.marken > 0) && (u.zahl === 0) === (u.stand === 'Kein Mangel.'), { a, u })
+
+  // Trennleiter und Stapel: Der Browser hat sie bei irgendeiner Breite, umbruch.js seltener
+  const zaehle = (absatz, regel) => seite.evaluate(([absatz, regel]) => {
+    const wahl = document.querySelector('#zeilenfall-absatz'); const zug = document.querySelector('#breite-zeilenfall')
+    wahl.value = absatz; wahl.dispatchEvent(new Event('change'))
+    return ['browser', 'umbruch'].map((wer) => {
+      document.querySelector(`#zeilenfall input[value="${wer}"]`).checked = true
+      let n = 0
+      for (let b = 12; b <= 21; b += 0.25) {
+        zug.value = b; zug.dispatchEvent(new Event('input'))
+        n += document.querySelector('#zeilenfall .stand').textContent.split(regel).length - 1
+      }
+      return n
+    })
+  }, [absatz, regel])
+  for (const [absatz, regel] of [['1', 'MA11'], ['2', 'MA07']]) {
+    const [vor, nach] = await zaehle(absatz, regel)
+    soll(`${regel} im Vergleich`, vor > 0 && nach < vor, { vor, nach })
+  }
+
+  // Versuche: Jeder Zustand zeigt die Fassung und das Urteil des Kerns aus den Daten
+  const nurText = (html) => seite.evaluate((h) => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent }, html)
+  const daten = JSON.parse(await seite.locator('#versuche-daten').textContent())
+  const zeigt = async (ort, f, name) => {
+    const [satz, stand] = await Promise.all([seite.locator(`${ort} .satz`).textContent(), seite.locator(`${ort} .stand`).textContent()])
+    const [html, text] = [await nurText(f.html), await nurText(f.text)]
+    soll(name, satz === html && stand.startsWith(text), { satz, html, stand, text })
+  }
+  soll('Versuche sichtbar', await seite.locator('.versuch:visible').count() === 6)
+  for (const b of daten.leer) {
+    await seite.selectOption('#leer-beispiel', b.regel)
+    for (const [w, f] of Object.entries(b.je)) {
+      await seite.check(`input[name="leer"][value="${w}"]`)
+      await zeigt('#versuch-leerzeichen', f, `Leerzeichen ${b.regel} ${w}`)
+    }
+  }
+  for (const b of daten.strich) {
+    await seite.selectOption('#strich-beispiel', b.regel)
+    for (const [w, f] of Object.entries(b.je)) {
+      const [s, a] = w.split(/-(?=[^-]+$)/)
+      await seite.check(`input[name="strich"][value="${s}"]`); await seite.check(`input[name="abstand"][value="${a}"]`)
+      await zeigt('#versuch-striche', f, `Strich ${b.regel} ${w}`)
+    }
+  }
+  for (const [sp, x] of Object.entries(daten.anfuehrung)) {
+    await seite.check(`input[name="anfuehrung"][value="${sp}"]`)
+    soll(`Anführung ${sp}`, await seite.locator('#versuch-anfuehrung .satz').textContent() === await nurText(x.html))
+  }
+  for (const [k, x] of daten.ligatur.entries()) {
+    await seite.selectOption('#ligatur-wort', String(k))
+    for (const w of ['an', 'fuge']) {
+      if (!x.je[w]) { soll(`Ligatur ${x.wort} gesperrt`, await seite.locator('input[name="ligatur"][value="fuge"]').isDisabled()); continue }
+      await seite.check(`input[name="ligatur"][value="${w}"]`)
+      await zeigt('#versuch-ligatur', x.je[w], `Ligatur ${x.wort} ${w}`)
+    }
+  }
+  soll('Ligaturschrift geladen', await seite.evaluate(() => [...document.fonts].some((f) => /Ligaturprobe/.test(f.family) && f.status === 'loaded')))
+
+  // Regler mit der Tastatur: Spalte schmaler, Urteil und Ansage folgen
+  await seite.uncheck('#viereck-gekoppelt')
+  await seite.locator('#viereck-durchschuss').press('Home')
+  soll('Viereck per Tastatur', /MA05 Durchschuss 100/.test(await seite.locator('#versuch-viereck .befund').textContent()) &&
+    await seite.getAttribute('#viereck-durchschuss', 'aria-valuetext') === '100 Prozent', await seite.locator('#versuch-viereck .befund').textContent())
+  await seite.check('#viereck-gekoppelt')
+  await seite.locator('#viereck-spalte').press('End')
+  soll('Viereck gekoppelt', !/✗/.test(await seite.locator('#versuch-viereck .befund').innerText()) && await seite.locator('#versuch-viereck .befund .fund').count() === 0,
+    await seite.locator('#versuch-viereck .befund').textContent())
+
+  // Sichtmodus: Marken ja, Text und Umbruch wie zuvor; danach ist alles wieder da
+  const lexikon = () => seite.evaluate(() => ({ text: document.querySelector('#regeln').textContent, hoehen: [...document.querySelectorAll('.regel')].map((r) => r.offsetHeight).join() }))
+  const vorSicht = await lexikon()
+  await seite.locator('#sicht').press('Enter')
+  const mitSicht = await lexikon()
+  soll('Sichtmodus an', await seite.getAttribute('#sicht', 'aria-pressed') === 'true' && await seite.locator('#regeln [data-sicht]').count() > 1000 && await seite.isVisible('#legende'))
+  soll('Sichtmodus ändert nichts', mitSicht.text === vorSicht.text && mitSicht.hoehen === vorSicht.hoehen)
+  await seite.selectOption('#leer-beispiel', daten.leer[0].regel)
+  await seite.locator('#sicht').press('Enter')
+  soll('Sichtmodus aus', await seite.locator('#regeln [data-sicht]').count() === 0 && (await lexikon()).hoehen === vorSicht.hoehen)
+
+  // ‹Ausprobieren› wählt das Beispiel der Regel und nimmt den Fokus mit
+  const sprung = seite.locator('.ausprobieren a[data-wahl]').first()
+  const wahl = await sprung.getAttribute('data-wahl')
+  await sprung.press('Enter')
+  soll('Ausprobieren', await seite.evaluate((w) => { const v = document.querySelector(location.hash); return document.activeElement === v && v.querySelector('select').value === w }, wahl), wahl)
+  // Beim Sprung zum Anker holt Chromium das Symbol der Seite neu
+  soll('Lernen ohne Anfrage', anfragen.slice(vorher).every((u) => /^(data|blob):/.test(u) || u === `${hier}icon.png`), anfragen.slice(vorher))
 
   // Die Stelle in der Vorschau führt zur Regel, auch per Tastatur
   await seite.locator('#vorschau a', { hasText: '„' }).press('Enter')

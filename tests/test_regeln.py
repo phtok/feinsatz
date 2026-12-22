@@ -15,6 +15,9 @@
 5. Einzeln schaltbar: Jede Regel-ID wirkt allein. Wer sie abwählt, bekommt
    für ihr Beispiel weder Fund noch Korrektur; wo das nur mit einer anderen
    zusammen geht, nennt die Regel sie in ‹nur_mit›.
+6. Genug zum Üben: Jede Regel, die der Kern prüft, hat mindestens drei
+   falsche und drei richtige Fassungen. Regeln ohne Stufe (ZA04) sagen, was
+   unberührt bleibt; dort gibt es nur Richtiges.
 """
 import json
 import os
@@ -147,6 +150,21 @@ def beispiele():
     return fehler
 
 
+def genug():
+    """Mindestens drei falsche und drei richtige Fassungen je Regel, die der Kern prüft."""
+    fehler = []
+    for r in REGELN["regeln"]:
+        if r["pruefbar"] == "nein" or r.get("pruefer") == "satzbild":
+            continue
+        for art in ("falsch", "richtig"):
+            n = len({(b["sprache"], b[art]) for b in r["beispiele"] if art in b})
+            if n < 3 and not (art == "falsch" and r["schwere"] is None):
+                fehler.append(f"{r['id']}: {n} ‹{art}›, mindestens 3")
+    for f in fehler:
+        print("GENUG", f)
+    return len(fehler)
+
+
 def katalog():
     """B05: ‹reparierbar› ist die Empfehlung, ‹heute› der Prüfer; jede Abweichung ist ausgewiesen."""
     fehler = []
@@ -243,7 +261,7 @@ def profil(pfad):
 def run():
     if "--profil" in sys.argv:
         return profil(sys.argv[sys.argv.index("--profil") + 1])
-    fehler = schema() + bezuege() + beispiele() + katalog() + einzeln()
+    fehler = schema() + bezuege() + beispiele() + genug() + katalog() + einzeln()
     regeln = REGELN["regeln"]
     print(f"Regeldatei {REGELN['version']}: {len(regeln)} Regeln, {len(REGELN['pruefungen'])} Prüfungen, "
           f"prüfbar ja {sum(r['pruefbar'] == 'ja' for r in regeln)}, "
