@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paarvergleich</title>
+<style>
+  :root { --grund: #fff; --text: #1a1a1a; --leise: #595959; --rahmen: #8a8a8a; --flaeche: #f2f2f0; }
+  @media (prefers-color-scheme: dark) { :root { --grund: #161616; --text: #ececec; --leise: #b0b0b0; --rahmen: #7d7d7d; --flaeche: #242424; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--grund); color: var(--text); font: 1.0625rem/1.5 system-ui, sans-serif; }
+  main { max-width: 90rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  h1 { font-size: 1.4rem; line-height: 1.25; font-weight: 600; margin: 0 0 .4rem; text-wrap: balance; }
+  p { margin: 0 0 1.2rem; color: var(--leise); }
+  .paar { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; margin: 0 0 1.5rem; }
+  .paar button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; display: grid; gap: .5rem; justify-items: start; max-width: 100%; }
+  .paar img { display: block; max-width: 100%; height: auto; border: 1px solid var(--rahmen); background: #fff; }
+  .knopf { font: inherit; color: inherit; background: var(--flaeche); border: 1px solid var(--rahmen); border-radius: .5rem; padding: .55rem 1rem; cursor: pointer; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="frage" tabindex="-1">Welcher Absatz liest sich ruhiger?</h1>
+  <p id="zahl" role="status"></p>
+  <div class="paar" id="paar"></div>
+  <button type="button" class="knopf" id="gleich">Kein Unterschied</button>
+  <button type="button" class="knopf" id="laden" hidden>Antworten herunterladen</button>
+</main>
+<script>
+  // Die Reihenfolge ist je Person zufällig; nichts wird gesendet
+  const B = %%bogen%%
+  const reihe = [...B.paare]
+  for (let i = reihe.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [reihe[i], reihe[j]] = [reihe[j], reihe[i]] }
+  const antworten = []; const $ = (id) => document.getElementById(id)
+  let seit = 0
+  const zeige = () => {
+    const paar = reihe[antworten.length]
+    if (!paar) {
+      $('frage').textContent = 'Fertig, danke.'
+      $('zahl').textContent = 'Die Antworten liegen nur in diesem Fenster. Lade sie herunter und gib die Datei weiter.'
+      $('paar').hidden = $('gleich').hidden = true; $('laden').hidden = false
+      return $('laden').focus()
+    }
+    $('zahl').textContent = `${antworten.length + 1} von ${reihe.length}`
+    $('paar').replaceChildren(...['a', 'b'].map((seite) => {
+      const k = document.createElement('button'); const bild = new Image(); const name = document.createElement('span')
+      k.type = 'button'; name.className = 'knopf'; name.textContent = seite === 'a' ? 'Der erste' : 'Der zweite'
+      bild.alt = ''; bild.onload = () => { bild.width = bild.naturalWidth / 2 }; bild.src = `${paar}-${seite}.png`
+      k.append(bild, name); k.onclick = () => waehle(seite)
+      return k
+    }))
+    seit = performance.now()
+  }
+  const waehle = (wahl) => { antworten.push({ paar: reihe[antworten.length], wahl, sekunden: Math.round((performance.now() - seit) / 100) / 10 }); zeige() }
+  $('gleich').onclick = () => waehle('gleich')
+  $('laden').onclick = () => {
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ versuch: 'paarvergleich', bogen: B.bogen, antworten }, null, 1) + '\n'], { type: 'application/json' }))
+    a.download = 'paarvergleich.json'; a.click()
+  }
+  zeige()
+</script>
+</body>
+</html>

@@ -21,6 +21,7 @@ jobs:
       - run: python3 tests/test_vorschau.py
       - run: python3 tests/test_plugin.py
       - run: python3 tests/test_rueckmeldung.py
+      - run: python3 tests/test_wirksamkeit.py
       - run: python3 -m feinsatz lexikon --pruefen
       - run: python3 werkzeuge/seite.py --pruefen
   selbst:
@@ -28,6 +29,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./
+  versionswechsel:
+    # Letztes Tag gegen diesen Stand: Neues an geschütztem Inhalt macht rot
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 wirksamkeit/versionswechsel.py --pflicht
   satzbild:
     # Familie MA im Browser: erst die Prüflinge, dann die Website selbst
     # (mit ihrer Schrift, darum --netz).
@@ -37,10 +46,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save playwright-core@1.63.0 pyodide@314.0.8 && npx --yes playwright@1.63.0 install --with-deps chromium-headless-shell
+      - run: npm install --no-save playwright-core@1.63.0 pyodide@314.0.8 typopo@3.2.0 smartypants@0.2.2 && npx --yes playwright@1.63.0 install --with-deps chromium-headless-shell
       - run: python3 tests/test_satzbild.py
         env:
           FEINSATZ_SATZBILD: pflicht
+      # Vergleich mit Typopo und SmartyPants, Satzbild mit und ohne umbruch.js
+      - run: python3 tests/test_wirksamkeit.py
+        env:
+          FEINSATZ_VERGLEICH: pflicht
       - run: node browser/satzbild.mjs seite --netz --max 65 --check
       # ‹Prüfen› auf der Seite: derselbe Kern, dieselbe Fassung, keine Anfrage nach draussen
       - run: node tests/test_browser.mjs

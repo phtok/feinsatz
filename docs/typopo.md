@@ -19,6 +19,8 @@ Die Testfälle von typopo werden statisch gelesen (kein fremder Code läuft) und
 
 Rund ein Viertel deckungsgleich. Der Rest teilt sich in drei Sorten.
 
+Derselbe Vergleich an ganzen Texten, mit festgehaltenen Fassungen: [wirksamkeit/README.md](../wirksamkeit/README.md).
+
 ## 1 Lücken bei uns (Kandidaten für die Regeldatei)
 
 | Thema | Beispiel (typopo) | Regel |

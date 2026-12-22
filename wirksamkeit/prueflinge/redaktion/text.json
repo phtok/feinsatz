@@ -1,0 +1,24 @@
+{
+  "art": "pruefling",
+  "titel": "Mehrsprachige Redaktion: französisches Zitat im deutschen Artikel",
+  "quelle": "selbst geschrieben, Personen, Häuser und Werke erfunden",
+  "lizenz": "CC0-1.0",
+  "sprache": "de",
+  "original": "original.md",
+  "richtig": "richtig.md",
+  "korrektur": {
+    "wer": "beim Bau des Gerüsts gesetzt, nicht unabhängig",
+    "am": "2026-12-22",
+    "hilfsmittel": "Sprachmodell"
+  },
+  "unversehrt": [
+    "« Attendez ! Le texte tient debout ; n’y touchez pas : il respire. »",
+    "« il respire »"
+  ],
+  "stellen": [
+    {
+      "text": "Gespräch...",
+      "offen": "Lücke oder Wortabbruch: mit und ohne Abstand vor den Punkten vertretbar"
+    }
+  ]
+}

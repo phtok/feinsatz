@@ -123,7 +123,11 @@ async function setzerlehre () {
 
   // Lehrling: Falsches kommt nach zwei anderen wieder und bleibt vorgemerkt
   await stufe('ST', 0).press('Enter')
-  const satz = () => s.locator('.fassung[data-ok="true"] [aria-hidden]').textContent().then((t) => D.aufgaben.find((a) => a.ri === t)?.r)
+  // Beide Fassungen: ST02 und ST11 haben dieselbe richtige
+  const satz = async () => {
+    const [ri, f] = await Promise.all(['true', 'false'].map((ok) => s.locator(`.fassung[data-ok="${ok}"] [aria-hidden]`).textContent()))
+    return D.aufgaben.find((a) => a.ri === ri && a.f === f)?.r
+  }
   const [, vorher] = await zahl(); const regel = await satz()
   await waehlen(false)
   soll('eine Aufgabe mehr', (await zahl())[1] === vorher + 1)
@@ -208,15 +212,28 @@ async function setzerlehre () {
     await s.mouse.up()
     soll('Ziehen verschiebt', (await lage()).b[z] === ziel[z], { z, ziel, da: (await lage()).b })
   })
-  // Kürzer: das erste Wort der nächsten Zeile antippen; länger: das letzte, das hinaufsoll
-  await loesen((z, b, ziel) => s.locator(`.wort[data-wort="${ziel[z] < b[z] ? ziel[z] : ziel[z] - 1}"]`).click())
+  // Kürzer: das erste Wort der nächsten Zeile antippen; länger: das letzte, das hinaufsoll,
+  // höchstens aus der Zeile darunter, denn ein Wort rückt nur um eine Zeile hinauf
+  await loesen((z, b, ziel) => s.locator(`.wort[data-wort="${ziel[z] < b[z] ? ziel[z] : Math.min(ziel[z], b[z + 1]) - 1}"]`).click())
   soll('Zeilenfall geschafft', !!(await stand()).stufen.MA0)
   await s.click('#hinaus')
 
   // Nachtest mit dem andern Bogen, Antworten als Datei
+  soll('Ergebnis erst nach dem Nachtest', !await s.locator('.vergleich').count() && /das Ergebnis|nachtest/i.test(await s.textContent('#testkasten')))
   await s.click('text=Zum Nachtest')
-  await saetze('nach', 0, n)
+  // Einen Fehler übersehen, einmal falscher Alarm: Treffer und Fehlalarme stehen getrennt
+  const t = (await stand()).test.nach; let verpasst = null; let alarm = false
+  for (let i = 0; i < n; i++) {
+    const x = D.test[t.bogen][t.reihe[i]]; const stimmt = s.getByRole('button', { name: 'Stimmt so' })
+    if (x.t.length && !verpasst) { verpasst = x.r; await stimmt.press('Enter') } else if (!x.t.length && !alarm) { alarm = true; await s.locator('.stueck').first().press('Enter') } else await (x.t.length ? s.locator('.stueck').nth(x.t[0]) : stimmt).press('Enter')
+  }
+  const tafel = () => s.locator('.vergleich:visible tbody tr').allInnerTexts().then((z) => z.map((x) => x.replace(/\s+/g, ' ').trim()))
+  const fehlerSaetze = D.test.A.filter((x) => x.t.length).length; const ohneFehler = n - fehlerSaetze
+  const tafelSoll = [`Fehler gefunden ${fehlerSaetze} von ${fehlerSaetze} ${fehlerSaetze - 1} von ${fehlerSaetze}`, `Fehlalarme 0 von ${ohneFehler} 1 von ${ohneFehler}`]
+  soll('Ergebnis am Ende', (await tafel()).join('|') === tafelSoll.join('|'), await tafel())
+  soll('verpasste Regel verlinkt', await s.locator('.verpasst a:visible').getAttribute('href') === `./#${verpasst}`)
   await s.click('text=Zu den Fächern')
+  soll('Ergebnis in der Übersicht', (await tafel()).join('|') === tafelSoll.join('|'), await tafel())
   const [liste] = await Promise.all([s.waitForEvent('download'), s.click('#test-sichern')])
   const test = JSON.parse(readFileSync(await liste.path(), 'utf8')).test
   soll('Antworten beider Tests', test.nach.bis && test.vor.bogen !== test.nach.bogen && test.nach.antworten.length === n, test)

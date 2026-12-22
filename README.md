@@ -10,6 +10,7 @@ feinsatz init          # feinsatz.json und CI-Vorlage
 feinsatz check         # Tor: Exit 1 bei Fund
 feinsatz check --alle  # dazu Hinweise (H) und Meldungen (M); die halten das Tor nie auf
 feinsatz fix           # sichere Korrekturen schreiben
+feinsatz stand         # Funde je 1000 Zeichen, Anteil behebbar und ausgenommen
 ```
 
 ```text
@@ -176,10 +177,14 @@ Die Regeln stehen in `feinsatz/regeln/regeln.json`: je ID, Ring, Sprachen (BCP 4
 - `LEXIKON.md`: alle Regeln lesbar, erzeugt mit `feinsatz lexikon`
 - [fein.saetzerei.com](https://fein.saetzerei.com): dasselbe als Website, durchsuchbar nach ID, Titel, Beispiel und Zeichen (`10kg`, `U+202F`, ein eingefügtes Zeichen); `seite/`, erzeugt mit `python3 werkzeuge/seite.py` (Vorlagen `werkzeuge/seite.html` und `werkzeuge/setzerlehre.html`, gemeinsamer Stil `werkzeuge/grund.css`). Die Seite prüft sich selbst: Fliesstext und richtige Beispiele ohne Fund, jedes falsche Beispiel mit Fund; Zeilenmass, Umbruch, Rand und Durchschuss im eigenen Satzbild. Vercel liefert `seite/` aus, jeder Merge auf `main` geht live
 - **Ausprobieren**: sechs Versuche im Lexikon (Leerzeichen, Striche, Anführung, Laufweite, Ligatur, magisches Viereck) und der Umbruch im Vergleich. Fassungen und Urteile kommen aus der Regeldatei und vom Kern (`werkzeuge/versuche.py`), nichts ist von Hand bewertet; ‹¶› zeigt die unsichtbaren Zeichen
-- **[Setzerlehre](https://fein.saetzerei.com/setzerlehre)**: das Lernspiel. Fassung wählen, Fehler finden, selbst setzen, Zeilen umbrechen; je Fach drei Stufen, Falsches kommt nach 1, 3 und 7 Tagen wieder, am Ende der Gautschbrief als Bild. Die Aufgaben kommen aus den Beispielen der Regeldatei (`werkzeuge/lehre.py`; der Bau bricht ab, wenn der Kern eines nicht belegt), die Bewertung vom Kern und von `umbruch.js`. Vor- und Nachtest ohne Auflösung. Kein Konto; der Stand bleibt im Browser
+- **[Setzerlehre](https://fein.saetzerei.com/setzerlehre)**: das Lernspiel. Fassung wählen, Fehler finden, selbst setzen, Zeilen umbrechen; je Fach drei Stufen, Falsches kommt nach 1, 3 und 7 Tagen wieder, am Ende der Gautschbrief als Bild. Die Aufgaben kommen aus den Beispielen der Regeldatei (`werkzeuge/lehre.py`; der Bau bricht ab, wenn der Kern eines nicht belegt), die Bewertung vom Kern und von `umbruch.js`. Vor- und Nachtest ohne Auflösung, das Ergebnis nach dem zweiten. Kein Konto; der Stand bleibt im Browser
 - **Prüfen im Browser**: `seite/kern/` ist der Kern der Kommandozeile, Byte für Byte, ausgeführt mit Pyodide (`werkzeuge/pruefer.js`). Der Text bleibt im Browser; die Kopfzeilen in `seite/vercel.json` lassen Verbindungen nur zur eigenen Adresse zu. Pyodide kommt über eine Weiterleitung dieser Adresse; neue Fassung: `seite/vercel.json`, `werkzeuge/pruefer.js` und `.github/workflows/pruefen.yml`
 - `feinsatz regel ST01`: eine Regel erklären
 - `docs/typopo.md`: Abgleich mit [typopo](https://github.com/surfinzap/typopo)
+
+## Wirksamkeit
+
+`wirksamkeit/` ist das Messgerät: Eingriffe je Regel gegen eine von Hand gesetzte Fassung, Vergleich mit Typopo und SmartyPants, Differenz zwischen zwei Versionen, Satzbild mit und ohne `umbruch.js`, Auswertung der Setzerlehre. Gemessen ist noch nichts; die Prüflinge darin sind selbst gebaut und prüfen nur das Gerät. Mehr: [wirksamkeit/README.md](wirksamkeit/README.md).
 
 ## Entwickeln
 
@@ -192,6 +197,8 @@ python3 tests/test_hausstil.py # Hausstil: jede Kombination nach Schema, feinsat
 python3 tests/test_vorschau.py # Eingriffe der Vorschau: angewandt gleich fix
 python3 tests/test_plugin.py   # Plugin: Manifest, Starter, Hook, init --claude
 python3 tests/test_rueckmeldung.py  # melden und ausnahme, JSON, Fehlerfälle
+python3 tests/test_wirksamkeit.py   # Messgerüst, Versionswechsel, Testauswertung, stand (Vergleich und Satzbild mit Node)
+python3 wirksamkeit/versionswechsel.py  # letztes Tag gegen diesen Stand: Geschütztes bleibt
 claude plugin validate .
 feinsatz lexikon --pruefen
 python3 werkzeuge/seite.py --pruefen
