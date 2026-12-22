@@ -8,7 +8,7 @@
   const D = JSON.parse($('pruefen-daten').textContent)
   const feld = $('text'); const sprache = $('sprache'); const lage = $('lage')
   const ergebnis = $('ergebnis'); const vorschau = $('vorschau'); const liste = $('eingriffe')
-  const bilanz = $('bilanz'); const kopieren = $('kopieren'); const kopiert = $('kopiert')
+  const bilanz = $('bilanz'); const kopieren = $('kopieren'); const kopiert = $('kopiert'); const haus = $('mit-hausstil')
 
   // Vorgabe ist Deutsch; der Browser entscheidet nur, welches
   const wunsch = (navigator.languages || []).filter((s) => /^de\b/.test(s)).map((s) => [...sprache.options].find((o) => o.value === s) || [...sprache.options].find((o) => o.value === 'de')).find(Boolean)
@@ -151,14 +151,16 @@
     zeigeVorschau(); zeigeBilanz()
   }
 
-  const zeige = (text, sp, d) => {
+  const profil = () => haus.checked ? JSON.stringify(window.feinsatzHausstil.profil()) : ''
+
+  const zeige = (text, sp, pr, d) => {
     zeichen = [...text]
     eingriffe = d.eingriffe.map((e) => ({ ...e }))
     for (const e of eingriffe) {
       const s = schluessel(e)
       e.wahl = e.art === 'M' ? false : entschieden.has(s) ? entschieden.get(s) : e.art === 'A' ? true : null
     }
-    geprueft = { text, sp }
+    geprueft = { text, sp, pr }
     vorschau.lang = sp
     kopiert.textContent = ''
     ergebnis.hidden = false
@@ -181,24 +183,24 @@
       if (data.nr == null) return kaputt(data.fehler)
       if (data.nr !== nr) return // inzwischen neu gefragt
       if (data.fehler) lage.textContent = `Prüfung abgebrochen: ${data.fehler}`
-      else zeige(offenerText.text, offenerText.sp, data.ergebnis)
+      else zeige(offenerText.text, offenerText.sp, offenerText.pr, data.ergebnis)
     }
   }
   let offenerText = null
 
   const pruefen = () => {
-    const text = feld.value; const sp = sprache.value
+    const text = feld.value; const sp = sprache.value; const pr = profil()
     clearTimeout(uhr)
     if (!text.trim()) { nr++; ergebnis.hidden = true; lage.textContent = 'Zuerst einen Text einfügen.'; return }
-    if (text === D.beispiel.text && D.beispiel[sp]) { nr++; return zeige(text, sp, D.beispiel[sp]) }
+    if (!pr && text === D.beispiel.text && D.beispiel[sp]) { nr++; return zeige(text, sp, pr, D.beispiel[sp]) }
     starten()
     if (geladen) lage.textContent = 'Prüft …'
-    offenerText = { text, sp }
-    worker.postMessage({ nr: ++nr, text, sprache: sp })
+    offenerText = { text, sp, pr }
+    worker.postMessage({ nr: ++nr, text, sprache: sp, profil: pr })
   }
   // Ist der Prüfer da, prüft jede Änderung mit; vorher nur auf Knopfdruck
   const geaendert = () => {
-    if (geprueft && (feld.value !== geprueft.text || sprache.value !== geprueft.sp)) ergebnis.classList.add('veraltet')
+    if (geprueft && (feld.value !== geprueft.text || sprache.value !== geprueft.sp || profil() !== geprueft.pr)) ergebnis.classList.add('veraltet')
     clearTimeout(uhr)
     if (geladen) uhr = setTimeout(pruefen, 400)
     else if (!ergebnis.hidden) lage.textContent = 'Text geändert: nochmals ‹Prüfen›.'
@@ -212,6 +214,11 @@
   })
   feld.addEventListener('input', geaendert)
   sprache.addEventListener('change', () => { if (feld.value.trim() && (geladen || !ergebnis.hidden)) pruefen() })
+  haus.addEventListener('change', () => {
+    if (haus.checked) sprache.value = window.feinsatzHausstil.sprache()
+    if (feld.value.trim() && (geladen || !ergebnis.hidden)) pruefen()
+  })
+  document.addEventListener('hausstil', () => { if (haus.checked) geaendert() })
   kopieren.addEventListener('click', async () => {
     if (ergebnis.classList.contains('veraltet')) { kopiert.textContent = 'Text geändert: zuerst prüfen.'; return }
     try {

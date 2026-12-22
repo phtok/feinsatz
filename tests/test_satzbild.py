@@ -58,6 +58,25 @@ def auszeichnung():
     return fehler
 
 
+def profil():
+    """Der Hausstil im Satzbild: max gilt, Schalter gehen vor, ‹an: false› misst nicht."""
+    fehler = 0
+    with tempfile.TemporaryDirectory() as d:
+        def mit(satzbild, *mehr):
+            p = os.path.join(d, "p.json")
+            with open(p, "w", encoding="utf-8") as f:
+                json.dump({"id": "x", "titel": "x", "regeln": "1.6.0", "satzbild": satzbild}, f)
+            return lauf("richtig", "--ohne", "MA02,MA05,MA11", "--profil", p, *mehr)
+        for name, (code, aus), soll, wort in (
+                ("max 30", mit({"max": 30, "grund": "x"}), 1, "MA01"),
+                ("Schalter vor Profil", mit({"max": 30, "grund": "x"}, "--max", "75"), 0, ""),
+                ("nicht messen", mit({"an": False, "grund": "x"}), 0, "Profil")):
+            if code != soll or wort not in aus:
+                fehler += 1
+                print(f"--profil, {name}: Exit {code} statt {soll}\n{aus}")
+    return fehler
+
+
 def run():
     pflicht = os.environ.get("FEINSATZ_SATZBILD") == "pflicht"
     if not shutil.which("node"):
@@ -85,6 +104,7 @@ def run():
     print(f"Satzbild: {len(ids) - len(set(ids) - gefunden)}/{len(ids)} Regeln gemeldet, richtig ohne Fund"
           if not fehler else aus)
     fehler += auszeichnung()
+    fehler += profil()
     return 1 if fehler else 0
 
 

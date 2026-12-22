@@ -82,6 +82,7 @@ Was Profilwahl bleibt, nicht Regel: Vor- und Nachname im Fliesstext binden (Haus
 | Mehr als 3 Zeilen hintereinander mit Trennstrich | „Trennstriche“ ≤ 2; Satzbild MA07 | W |
 | Gleiche Wörter oder Silben übereinander am Zeilenanfang bzw. -ende („Stapel“) | Satzbild MA11 (Wörter) | H |
 | **Cliffhanger**: kleines Wort (Artikel, Präposition, Konjunktion) am Zeilenende, die nächste Zeile endet links davon | Satzbild MA09; Abhilfe `browser/umbruch.js`, nicht binden | W |
+| **Nase**: Im Flattersatz ragt eine Zeile deutlich über die davor und die danach hinaus | Satzbild MA16 (über 4,5 % der Spalte); Abhilfe `browser/umbruch.js` | H |
 | Headlines ausgeglichen umbrechen, nach Sinneinheiten | `text-wrap: balance` | H |
 | Kein Umbruch zwischen den Bestandteilen aus dem Lexikon (`LEXIKON.md`) | Leerzeichenart | W |
 
@@ -128,7 +129,7 @@ Was nur am gesetzten Ergebnis messbar ist, lässt sich im Browser mit Playwright
 3. **Wortabstände je Zeile** im Blocksatz: Zeilenbreite minus Wortbreiten geteilt durch die Lückenzahl; Verhältnis zum Normalabstand > 1,5 → „Loch“.
 4. **Gießbäche**: Lücken in aufeinanderfolgenden Zeilen, deren x-Positionen innerhalb eines Wortabstands übereinanderliegen, über ≥ 3 Zeilen → Hinweis.
 5. **Trennstriche in Folge**: ein Wort, dessen Kästen (`Range.getClientRects()`) über zwei Zeilen laufen, ist getrennt; mehr als drei in Folge → MA07. Im Titel schon eines → MA10.
-6. **Cliffhanger und Stapel**: erstes und letztes Wort je Zeile aus den Wortkästen → MA09, MA11.
+6. **Cliffhanger und Stapel**: erstes und letztes Wort je Zeile aus den Wortkästen → MA09, MA11. **Nase**: rechte Ränder dreier Zeilen vergleichen → MA16.
 7. **Ausgangszeile**: Breite der letzten Zeile < 10 % der Satzbreite oder < 1 Wort mit ≤ 4 Zeichen.
 8. **Hurenkinder** bei Spalten oder Paginierung (`columns`, Print-CSS): erste Zeile einer Spalte ist die letzte des Absatzes.
 Für PDFs gilt dasselbe Prinzip mit `pdfplumber` (Wortpositionen je Zeile).

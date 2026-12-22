@@ -7,9 +7,9 @@ braucht:
   geschrieben), Markdown, LaTeX, Text.
 - Profil: was aus ist, was nie gemeldet wird, wie eine Sprache läuft
   (profil.schema.json). Ein Profil ändert keine Regel.
-- Tor und Bericht: Funde der Stufe ‹tor› (Standard A, sicher automatisch)
-  sind rot; Funde der Stufe ‹bericht› (Standard H) sind Hinweise, alle
-  übrigen (Standard M) Meldungen. Hinweis und Meldung ändern nie den Text
+- Tor und Bericht: Funde bis zur Stufe ‹tor› (Standard A, sicher automatisch;
+  H nimmt A mit) sind rot; danach bis zur Stufe ‹bericht› (Standard H)
+  Hinweise, alle übrigen (Standard M) Meldungen. Hinweis und Meldung ändern nie den Text
   und halten nie das Tor auf.
 - Reparatur: ändert nur Leerzeichen, Striche und Punkte und lässt alles
   andere Byte für Byte stehen; die Stelle eines abgewählten Fundes bleibt
@@ -132,17 +132,30 @@ class Satz:
     def _checker(self, lang, fmt, fix):
         sp = self.profil.sprachen.get(lang, {})
         als = normiert(sp.get("als", lang))
+        haus = {k: sp.get(k) for k in ("anfuehrung", "uhrzeit")}
         if mt.unterstuetzt(als) is None:
             self.nicht_unterstuetzt.add(als)
         ohne = self.profil.aus | set(sp.get("ohne", []))
-        schluessel = (als, fmt, frozenset(ohne), fix)
+        schluessel = (als, fmt, frozenset(ohne), fix, *haus.values())
         if schluessel not in self._cache:
             self._cache[schluessel] = SatzChecker(als, fmt, narrow=self.profil.schmal,
                                                   fix_levels=("A",) if fix else (), skip=ohne,
-                                                  profil=self.profil)
+                                                  profil=self.profil, **haus)
         ck = self._cache[schluessel]
         ck.findings = []
         return ck
+
+    def anfuehrung(self, lang) -> list:
+        """Die Anführungszeichen, die das Profil in dieser Sprache setzt."""
+        sp = self.profil.sprachen.get(lang, {})
+        return mt.satzsprache(normiert(sp.get("als", lang)), anfuehrung=sp.get("anfuehrung"))["anfuehrung"]
+
+    def stufe(self, auto) -> str:
+        """‹tor›, ‹bericht› oder ‹meldung›: Wer Vorschläge (H) rot stellt, meint
+        das sicher Korrigierbare (A) mit."""
+        rang = "AHM".index
+        return ("tor" if rang(auto) <= rang(self.profil.tor) else
+                "bericht" if rang(auto) <= rang(self.profil.bericht) else "meldung")
 
     def gilt(self, f, stufe) -> bool:
         """Gehört der Fund zur Stufe — und ist er nicht abgewählt?"""
@@ -197,8 +210,7 @@ class Satz:
                     continue
                 if self.nie(f):
                     continue
-                f.stufe = ("tor" if f.auto == self.profil.tor else
-                           "bericht" if f.auto == self.profil.bericht else "meldung")
+                f.stufe = self.stufe(f.auto)
                 f.sprache = sp
                 f.anfang = ort[pa][0] if ort else pa
                 f.ende = (ort[pb - 1][1] if pb > pa else f.anfang) if ort else pb

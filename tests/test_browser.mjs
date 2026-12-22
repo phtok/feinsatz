@@ -5,11 +5,13 @@
 // vercel.json auf das CDN umschreibt, und mit den Kopfzeilen von dort. Belegt:
 // Der Browser setzt denselben Text wie `feinsatz fix`; keine Anfrage verlässt
 // die eigene Adresse (ausser der Schrift, hier gesperrt), keine nach dem Laden;
-// Übernehmen, Lassen und Kopieren tun, was sie sagen.
+// Übernehmen, Lassen und Kopieren tun, was sie sagen; ‹Hausstil› schreibt dieselbe
+// Datei wie `feinsatz profil`; umbruch.js räumt die Mängel des Vergleichs weg.
 //
 //   npm install --no-save playwright-core@1.63.0 pyodide@<Version aus vercel.json>
 
 import { readFileSync, existsSync, statSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { createServer } from 'node:http'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
@@ -108,6 +110,60 @@ try {
   soll('keine Anfrage beim Prüfen', anfragen.length === vorher, anfragen.slice(vorher))
   const fremd = anfragen.filter((u) => !u.startsWith(hier) && !/^(data|blob):/.test(u) && !u.startsWith('https://rsa.saetzerei.com/schrift/'))
   soll('nur eigene Adresse', !fremd.length, fremd)
+
+  // Hausstil: dieselbe Datei wie die Kommandozeile, geladen wie angezeigt
+  const cli = (sprache, titel, antworten) => execFileSync('python3', ['-m', 'feinsatz', 'profil', '--ausgabe', '-', '--sprache', sprache,
+    ...(titel ? ['--titel', titel] : []), ...Object.entries(antworten).flatMap(([f, w]) => ['--antwort', `${f}=${w}`])], { cwd: WURZEL, encoding: 'utf8' })
+  const HAEUSER = [
+    ['de', '', { tor: 'sicher' }],
+    ['de-CH', "Müller's Söhne", { anfuehrung: 'innen', ss: 'ß', uhrzeit: 'doppelpunkt', satzbild: '65' }],
+    ['de', 'Édition Zoé', { anfuehrung: 'aussen', ss: 'ss', gedankenstrich: 'beide', uhrzeit: 'punkt', namen: 'nie', je: 'binden', tor: 'vorschlaege', satzbild: 'aus' }]
+  ]
+  for (const [sprache, titel, antworten] of HAEUSER) {
+    await seite.selectOption('#haus-sprache', sprache)
+    await seite.fill('#haus-titel', titel)
+    for (const [f, w] of Object.entries(antworten)) await seite.check(`input[name="haus-${f}"][value="${w}"]`)
+    const [ladung] = await Promise.all([seite.waitForEvent('download'), seite.click('#haus-laden')])
+    const da = readFileSync(await ladung.path(), 'utf8'); const dort = cli(sprache, titel, antworten)
+    soll(`Hausstil wie feinsatz profil (${sprache}, ${titel})`, da === dort, `${da} statt ${dort}`)
+    soll('Dateiname', ladung.suggestedFilename() === 'typo-profil.json', ladung.suggestedFilename())
+    soll('Anzeige gleich Datei', await seite.textContent('#haus-datei') === da)
+    const befehl = (await seite.textContent('#haus-befehl')).replace(/^feinsatz profil/, 'python3 -m feinsatz profil --ausgabe -')
+    if (titel) soll('Befehl ergibt die Datei', execFileSync('sh', ['-c', befehl], { cwd: tmpdir(), env: { ...process.env, PYTHONPATH: WURZEL }, encoding: 'utf8' }) === da, befehl)
+  }
+  await seite.check('#mit-hausstil')
+  await pruefe('"Faust" beginnt um 19:30 Uhr.', 'de')
+  soll('Prüfen mit Hausstil', await kopiert() === `«Faust» beginnt um 19.30${NN}Uhr.`, await kopiert())
+  await seite.uncheck('#mit-hausstil')
+  await pruefe('"Faust" beginnt um 19:30 Uhr. ', 'de')
+  soll('Prüfen ohne Hausstil', (await kopiert()).startsWith(`„Faust“ beginnt um 19:30${NN}Uhr.`), await kopiert())
+  soll('Hausstil ohne Anfrage', anfragen.slice(vorher).every((u) => /^(data|blob):/.test(u)), anfragen.slice(vorher))
+
+  // Umbruch im Vergleich: gleicher Text, der Browser mit Mängeln, umbruch.js ohne
+  await seite.click('#zeilenfall > summary')
+  const maengel = async (wer) => {
+    await seite.check(`#zeilenfall input[value="${wer}"]`)
+    await seite.waitForFunction((m) => document.querySelector('#zeilenfall').dataset.maengel === '0' === m, wer === 'umbruch', { timeout: 3000 }).catch(() => {})
+    return seite.evaluate(() => ({ zahl: +document.querySelector('#zeilenfall').dataset.maengel, text: document.querySelector('#zeilenfall .satz').textContent,
+      marken: document.querySelectorAll('#zeilenfall .marken span').length, stand: document.querySelector('#zeilenfall .stand').textContent }))
+  }
+  // Ohne die Schrift der Seite (hier gesperrt) bricht der Absatz anders: über alle Breiten zählen
+  const summe = { browser: 0, umbruch: 0 }
+  for (const wer of ['browser', 'umbruch']) {
+    await seite.check(`#zeilenfall input[value="${wer}"]`)
+    summe[wer] = await seite.evaluate(() => {
+      const zug = document.querySelector('#breite-zeilenfall'); let n = 0
+      for (let b = 14; b <= 21; b += 0.25) {
+        zug.value = b; zug.dispatchEvent(new Event('input'))
+        n += +document.querySelector('#zeilenfall').dataset.maengel
+      }
+      return n
+    })
+  }
+  soll('umbruch.js räumt auf', summe.browser > 20 && summe.umbruch < summe.browser / 2, summe)
+  const a = await maengel('browser'); const u = await maengel('umbruch')
+  soll('gleicher Text', a.text === u.text)
+  soll('Marke je Mangel', (a.zahl > 0) === (a.marken > 0) && (u.zahl === 0) === (u.stand === 'Kein Mangel.'), { a, u })
 
   // Die Stelle in der Vorschau führt zur Regel, auch per Tastatur
   await seite.locator('#vorschau a', { hasText: '„' }).press('Enter')

@@ -15,7 +15,6 @@ from __future__ import annotations
 
 from typing import Optional
 
-from . import kern as mt
 from .satz import Profil, Satz, _flicken, normiert
 
 
@@ -30,14 +29,14 @@ def _knapp(alt: str, a: int, neu: str):
     return a + i, a + la - j, neu[i:ln - j]
 
 
-def _paare(text: str, liste: list, sprache_aussen: str) -> list:
+def _paare(text: str, liste: list, sprache_aussen: str, satz: Satz) -> list:
     """Öffnende und schliessende Anführung eines Absatzes zu einem Eingriff."""
     offen, weg = [], set()
     for k, e in enumerate(liste):
         a, b, neu = e["teile"][0] if e["teile"] else (0, 0, "")
         if text[a:b] not in ('"', "'") or not neu:
             continue
-        q = mt.sprache(e["sprache"] or sprache_aussen)["anfuehrung"]
+        q = satz.anfuehrung(e["sprache"] or sprache_aussen)
         if neu in (q[0], q[2]):
             offen.append(k)
         elif neu in (q[1], q[3]):
@@ -106,7 +105,7 @@ def eingriffe(text: str, sprache: Optional[str] = None, fmt: str = "md",
             if "AHM".index(art) < "AHM".index(e["art"]):
                 e["art"], e["meldung"] = art, f.message
     liste = sorted(je.values(), key=lambda e: (e["teile"][0][0], e["teile"][0][1]))
-    liste = _paare(text, liste, normiert(sprache))
+    liste = _paare(text, liste, normiert(sprache), satz)
     liste = _wie_fix(text, liste, satz.reparieren(text, fmt)[0])
     return {"sprache": normiert(sprache), "nicht_unterstuetzt": sorted(satz.nicht_unterstuetzt),
             "eingriffe": liste}

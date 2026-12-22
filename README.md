@@ -48,7 +48,7 @@ Dazu das abwählbare **Satzbild**: die Familie MA (Zeilenmass, Umbruch, Rand, Du
 - uses: phtok/feinsatz@v0
 ```
 
-`feinsatz init` legt genau diesen Workflow an. Eingaben: `pfade`, `hinweise: true`, `satzbild: true`, `satzbild-ordner`.
+`feinsatz init` legt genau diesen Workflow an. Eingaben: `pfade`, `hinweise: true`, `satzbild: true`, `satzbild-ordner`, `satzbild-profil`.
 
 **Claude Code**, als Plugin:
 
@@ -106,17 +106,35 @@ Sprachen: `de`, `de-CH`, `de-AT`, `en`, `en-GB`, `fr`, `fr-CH`.
 
 Ein Profil hält die Entscheide eines Hauses oder Projekts fest; es ändert keine Regel (Schema: `feinsatz/regeln/profil.schema.json`).
 
+```sh
+feinsatz profil                    # acht Fragen, schreibt typo-profil.json und trägt es in feinsatz.json ein
+feinsatz profil --fragen           # nur zeigen: Satzproben, Gründe, was sich ändert
+feinsatz profil --sprache de-CH --titel "Mein Haus" --antwort anfuehrung=innen --antwort uhrzeit=doppelpunkt
+```
+
+Dieselben Fragen stellt die Website unter [Hausstil](https://fein.saetzerei.com/#hausstil), mit derselben Datei als Ergebnis: Anführung, ss oder ß, Gedankenstrich, Uhrzeit, Namen binden, ‹je Folge›, was rot ist, Satzbild. Wer den Standard behält, bekommt keinen Eintrag. `--ueberschreiben` erneuert ein Profil und lässt stehen, was von Hand darin steht. ss oder ß und ‹je Folge› hält das Profil nur fest (`entscheide`); geprüft werden sie nicht.
+
 ```json
 {
   "id": "mein-haus",
   "titel": "Hausprofil",
-  "regeln": "1.1.0",
+  "version": "1.0.0",
+  "regeln": "1.6.0",
   "schmal": {"zeichen": "nbsp", "grund": "Schrift ohne U+202F"},
   "aus": {"regeln": ["SZ09"], "grund": "Namen nie binden"},
   "nie_melden": [{"regel": "ZE01", "stelle": "\\d(?:px|rem)$", "grund": "CSS-Einheiten"}],
-  "sprachen": {"de": {"als": "de-CH", "grund": "Guillemets nach aussen"}}
+  "sprachen": {"de": {"anfuehrung": "innen", "uhrzeit": "punkt", "grund": "Buchsatz"}},
+  "tor": "H",
+  "satzbild": {"max": 65, "grund": "lange Texte"}
 }
 ```
+
+| Feld | Was |
+|---|---|
+| `version`, `regeln` | Fassung des Profils, Fassung der Regeldatei |
+| `sprachen` | nur Deutsch: `anfuehrung` (`unten` „…“, `innen` »…«, `aussen` «…») und `uhrzeit` (`doppelpunkt`, `punkt`), unabhängig vom Land |
+| `tor` | `H` macht auch Vorschläge rot |
+| `satzbild` | `an`, `max`, `rand` für `browser/satzbild.mjs --profil typo-profil.json`; Schalter gehen vor |
 
 Jede Ausnahme in `nie_melden` nennt ihren `grund`; `meldung` hält den Link zum Issue, wenn sie als Fehlalarm gemeldet ist. `stelle` ist ein Muster auf die Fundstelle, `umfeld` eines auf die Stelle samt einem Zeichen davor und drei danach.
 
@@ -146,11 +164,11 @@ Was aus einer Meldung wird: [RUECKMELDUNG.md](RUECKMELDUNG.md).
 ## Regeln
 
 <!-- zahlen: erzeugt mit `feinsatz lexikon` -->
-103 Regeln für Zeichen, Abstände und Satzbild. Zu jeder Regel siehst du, was /feinsatz prüfen kann und wo dein Urteil gefragt ist.
+104 Regeln für Zeichen, Abstände und Satzbild. Zu jeder Regel siehst du, was /feinsatz prüfen kann und wo dein Urteil gefragt ist.
 
-- Prüfung: 70 prüft der Kern im Text, 10 das Satzbild im Browser, 23 bleiben Urteil.
-- Belege, je Regel nach stärkster Art: 33 gelesen, 1 aus Sekundärquelle, 13 nur zitiert, 56 ohne Beleg.
-- Regeldatei 1.5.0, Stand 2026-12-20.
+- Prüfung: 70 prüft der Kern im Text, 11 das Satzbild im Browser, 23 bleiben Urteil.
+- Belege, je Regel nach stärkster Art: 33 gelesen, 1 aus Sekundärquelle, 13 nur zitiert, 57 ohne Beleg.
+- Regeldatei 1.6.0, Stand 2026-12-22.
 <!-- /zahlen -->
 
 Die Regeln stehen in `feinsatz/regeln/regeln.json`: je ID, Ring, Sprachen (BCP 47), Beleg, Beispiele falsch/richtig, prüfbar, empfohlene Korrektur (`reparierbar`) und, wo der Prüfer heute anders handelt, was er tut (`heute`). Jedes Beispiel ist ein Test. Jede Regel-ID ist im Profil allein abwählbar; wo eine nur mit einer anderen geht, nennt das Lexikon sie.
@@ -168,6 +186,7 @@ python3 tests/test_regeln.py   # Regeldatei und Beispiele
 python3 tests/test_check.py    # Regressionen
 python3 tests/test_tor.py      # leeres Projekt, Verstoss, Korrektur, Bericht
 python3 tests/test_schaden.py  # Schadensprobe: kein Eingriff erzeugt einen Fehler
+python3 tests/test_hausstil.py # Hausstil: jede Kombination nach Schema, feinsatz profil
 python3 tests/test_vorschau.py # Eingriffe der Vorschau: angewandt gleich fix
 python3 tests/test_plugin.py   # Plugin: Manifest, Starter, Hook, init --claude
 python3 tests/test_rueckmeldung.py  # melden und ausnahme, JSON, Fehlerfälle
@@ -176,7 +195,7 @@ feinsatz lexikon --pruefen
 python3 werkzeuge/seite.py --pruefen
 python3 tests/test_satzbild.py # Satzbild: Prüflinge falsch und richtig (Node, playwright-core)
 node browser/satzbild.mjs seite --netz --check   # Website: Familie MA im eigenen Satzbild
-node tests/test_browser.mjs     # ‹Prüfen› auf der Website (playwright-core, pyodide)
+node tests/test_browser.mjs     # ‹Prüfen›, ‹Hausstil› und Umbruchvergleich auf der Website (playwright-core, pyodide)
 ```
 
 **Versionen:** Wer veröffentlicht, erhöht die Version in `feinsatz/__init__.py`, `.claude-plugin/plugin.json` und `browser/package.json`. Nach dem Merge und grünen Prüfungen setzt `.github/workflows/version.yml` den Tag `v<version>` und schiebt `v0` nach; `@v0` ist damit immer der neueste geprüfte Stand.
