@@ -151,6 +151,67 @@ h1 { font-size: clamp(2.3rem, 8.5vw, 3.3rem); line-height: 1.05; font-weight: 64
 #haus-datei { max-height: 20rem; overflow-y: auto; }
 #haus-meldung:empty { display: none; }
 
+/* Versuche */
+@font-face { font-family: "Ligaturprobe"; src: url("schrift/eb-garamond-ligatur.woff2") format("woff2"); font-display: block; }
+.versuch { border: 1px solid var(--linie); border-radius: .75rem; padding: 1rem 1.1rem 1.1rem; margin: 1rem 0 1.25rem; display: grid; gap: .8rem; grid-template-columns: minmax(0, 1fr); }
+.versuch[hidden] { display: none; }
+.versuch:target { background: linear-gradient(var(--warm), var(--warm)) no-repeat; background-size: 100% .35rem; }
+.versuch h4 { font-size: 1.2rem; line-height: 1.3; font-weight: 600; margin: 0; }
+.versuch p { margin: 0; }
+.versuch .schalter legend, .wahlfeld label, .regler label { font-size: .85rem; color: var(--grau); padding: 0; margin-bottom: .2rem; }
+.versuch .schalter label { padding: .2rem .65rem; }
+.wahlfeld { display: grid; gap: .2rem; }
+.probe .wahlfeld { margin-bottom: .7rem; }
+.wahlfeld select { font: inherit; color: inherit; background: var(--flaeche); border: 1px solid var(--rahmen); border-radius: .5rem; padding: .4rem .5rem; width: 100%; min-width: 0; text-overflow: ellipsis; }
+.regler { display: grid; grid-template-columns: 1fr auto; gap: 0 .75rem; align-items: baseline; }
+.regler input { grid-column: 1 / -1; width: 100%; margin: .3rem 0 0; accent-color: var(--petrol); }
+.regler output { font-size: .85rem; font-variant-numeric: tabular-nums; }
+.haken { display: flex; align-items: baseline; gap: .5rem; font-size: .95rem; }
+.haken input { accent-color: var(--petrol); margin: 0; flex: none; }
+.versuch .satz { font-size: 1.35rem; line-height: 1.45; background: var(--flaeche); border-radius: .5rem; padding: .6rem .8rem; overflow-wrap: anywhere; text-wrap: wrap; }
+#versuch-leerzeichen .satz { width: var(--breite, 11rem); max-width: 100%; border-radius: .5rem 0 0 .5rem; border-right: 3px solid var(--petrol); padding-right: 0; }
+.versuch .stand, .befund { min-height: 3.1em; font-size: .95rem; }
+.versuch .stand > span { display: block; text-wrap: balance; }
+.befund { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; align-content: start; }
+.versuch .id { margin-right: .35em; }
+.fund::before { content: "✗\00a0"; color: var(--rot); }
+.gut::before { content: "✓\00a0"; color: var(--petrol); }
+.offen-lage::before { content: "–\00a0"; color: var(--grau); }
+.stelle-hier { background: var(--warm); }
+.nebeneinander { display: flex; justify-content: space-around; font-size: 2.2rem; line-height: 1.2; color: var(--grau); }
+.zeichenliste { margin: 0; font-size: .95rem; display: grid; gap: .3rem; }
+.zeichenliste div { display: grid; grid-template-columns: 4rem minmax(0, 1fr); }
+.zeichenliste dt { color: var(--grau); }
+.zeichenliste dd { margin: 0; }
+.sperrprobe { background: var(--flaeche); border-radius: .5rem; padding: .7rem 0; overflow: hidden; text-align: center; font-size: 1.2rem; }
+.sperrprobe .versal { text-transform: uppercase; }
+.sperrprobe span { display: inline-block; white-space: nowrap; box-shadow: -1px 0 var(--petrol), 1px 0 var(--petrol); }
+#versuch-ligatur .satz { font-family: "Ligaturprobe", serif; font-size: 2.6rem; line-height: 1.2; font-variant-ligatures: common-ligatures; }
+.bogen { width: var(--bogen, 100%); max-width: 100%; border: 1px solid var(--rahmen); border-radius: .5rem; overflow: hidden; }
+.versuch .bogen .satz { background: none; border-radius: 0; padding: 0; overflow-wrap: normal; hyphens: manual; }
+.ausprobieren { margin: .5rem 0; font-size: .95rem; }
+html:not(.mit-versuchen) .ausprobieren { display: none; }
+.mehr { margin: -.25rem 0 .75rem; font-size: .9rem; }
+.mehr summary { cursor: pointer; color: var(--grau); }
+.mehr summary:hover { color: var(--petrol); }
+.mehr .beispiele { font-size: 1.0625rem; margin: .5rem 0 0; }
+
+/* Sichtmodus: Zeichen über den Marken, ausserhalb des Satzes. Die Marke bleibt
+   inline und so breit wie das Zeichen, der Umbruch ändert sich nicht */
+.sicht-knopf { font: inherit; line-height: 1; color: inherit; background: none; border: 1px solid var(--rahmen); border-radius: .5rem; padding: .55rem .7rem; cursor: pointer; }
+.sicht-knopf[aria-pressed="true"] { background: var(--petrol-hell); border-color: var(--petrol); }
+.legende { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin: 0; padding: 0 0 .6rem; list-style: none; font-size: .85rem; }
+.legende[hidden] { display: none; }
+.legende .z { margin-right: .3em; }
+.sicht .z { position: relative; }
+.sicht .z-sp { border-bottom: 0; }
+.sicht .z::before { position: absolute; left: 0; right: 0; color: var(--petrol); text-align: center; pointer-events: none; }
+.sicht .z-sp::before { content: ""; width: .18em; height: .18em; margin: auto; top: 0; bottom: 0; border-radius: 50%; background: currentColor; }
+.sicht .z-nb::before, .sicht .z-nn::before { content: ""; bottom: 0; height: .35em; border: 1.5px solid; border-top: 0; }
+.sicht .z-nn::before { height: .7em; }
+.sicht .z-th::before, .sicht .z-ha::before { content: ""; bottom: 0; height: .35em; border: 1.5px dotted var(--rot); border-top: 0; }
+.sicht .z-wj::before, .sicht .z-zw::before, .sicht .z-z0::before, .sicht .z-sy::before { content: ""; left: -1px; right: auto; width: 0; top: -.1em; bottom: -.1em; border-left: 2px solid var(--rot); }
+
 /* Umbruch im Vergleich */
 .zeilenfall .schalter { margin-bottom: .7rem; }
 .zeilenfall .schalter label { font-size: 1rem; color: inherit; }
@@ -329,7 +390,9 @@ mark .z-sp, .stelle .z-sp { border-bottom: 0; }
         <kbd class="taste" title="Taste / springt ins Suchfeld">/</kbd>
       </span>
       <output id="treffer" for="suche" aria-live="polite">%%zahl%% Regeln</output>
+      <button type="button" class="sicht-knopf" id="sicht" aria-pressed="false" aria-label="Unsichtbare Zeichen zeigen" title="Unsichtbare Zeichen zeigen" hidden>¶</button>
     </div>
+    <ul class="legende" id="legende" aria-label="Unsichtbare Zeichen" data-feinsatz="aus" data-umbruch="frei" hidden></ul>
     <ol class="beste" id="beste" aria-label="Beste Treffer" hidden></ol>
   </div>
 
@@ -428,15 +491,18 @@ feinsatz check</code></li>
 
 <script type="application/json" id="pruefen-daten">%%pruefdaten%%</script>
 <script type="application/json" id="hausstil-daten">%%hausdaten%%</script>
+<script type="application/json" id="versuche-daten">%%versuchsdaten%%</script>
 <script src="pruefen.js" defer></script>
 <script src="hausstil.js" defer></script>
 <script src="zeilenfall.js" defer></script>
+<script src="versuche.js" defer></script>
 <script src="umbruch.js" defer data-absaetze="main p, li, .fuss p"></script>
 <script>
 (() => {
   const feld = document.getElementById("suche"), aus = document.getElementById("treffer");
   const beste = document.getElementById("beste");
   const regeln = [...document.querySelectorAll(".regel")], familien = [...document.querySelectorAll(".familie")];
+  const versuche = [...document.querySelectorAll(".versuch")];
   const alle = regeln.length;
   const NAMEN = %%namen%%;
   const SYNONYME = %%synonyme%%;
@@ -464,6 +530,7 @@ feinsatz check</code></li>
       r.classList.toggle("verborgen", rang < 0);
       if (rang >= 0) treffer.push([rang, r]);
     }
+    for (const x of versuche) x.classList.toggle("verborgen", !!q);
     for (const f of familien) f.classList.toggle("verborgen", !f.querySelector(".regel:not(.verborgen)"));
     const n = treffer.length;
     // ein eingefügtes Zeichen (oder U+…) mit Codepunkt und Namen
@@ -514,16 +581,19 @@ feinsatz check</code></li>
     if (ziel && document.getElementById(ziel)?.closest(".verborgen")) { feld.value = ""; zeigen(); }
   });
   // Kapitel: die Spalte ziehen; gemeldet wird, welche Fügung über zwei Zeilen reisst
+  const gerissen = window.feinsatzGerissen = (s) => {
+    const risse = [];
+    for (const f of s.querySelectorAll(".fuegung")) {
+      const oben = [...f.getClientRects()].filter((r) => r.width > 0).map((r) => r.top);
+      const reisst = Math.max(...oben) - Math.min(...oben) > 10;
+      f.classList.toggle("gerissen", reisst);
+      if (reisst) risse.push("‹" + f.textContent.replace(/[,.]$/, "") + "›");
+    }
+    return risse.length ? "Gerissen: " + risse.join(", ") : "Nichts reisst.";
+  };
   const messen = (k) => {
     for (const s of k.querySelectorAll(".spalte")) {
-      const risse = [];
-      for (const f of s.querySelectorAll(".fuegung")) {
-        const oben = [...f.getClientRects()].filter((r) => r.width > 0).map((r) => r.top);
-        const reisst = Math.max(...oben) - Math.min(...oben) > 10;
-        f.classList.toggle("gerissen", reisst);
-        if (reisst) risse.push("‹" + f.textContent.replace(/[,.]$/, "") + "›");
-      }
-      const neu = risse.length ? "Gerissen: " + risse.join(", ") : "Nichts reisst.";
+      const neu = gerissen(s);
       const stand = s.querySelector(".stand");
       if (stand.textContent !== neu) stand.textContent = neu;
     }

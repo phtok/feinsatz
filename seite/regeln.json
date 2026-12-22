@@ -1,6 +1,6 @@
 {
   "$schema": "./regeln.schema.json",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "stand": "2026-12-22",
   "lizenz": {
     "lexikon": "CC-BY-4.0",
@@ -388,7 +388,10 @@
       "Laufi",
       "aufi",
       "Auffi",
-      "Kopfi"
+      "Kopfi",
+      "Hoffm",
+      "Hoffn",
+      "Schaffn"
     ],
     "nummern_kontext": [
       "Nr",
@@ -1022,6 +1025,16 @@
           "sprache": "de",
           "falsch": "Ende.  Neu",
           "richtig": "Ende. Neu"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Zwei  Wörter",
+          "richtig": "Zwei Wörter"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Kapitel 3,  Vers 4",
+          "richtig": "Kapitel 3, Vers 4"
         }
       ]
     },
@@ -1055,6 +1068,11 @@
         {
           "sprache": "*",
           "richtig": "Ein Emoticon :)"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Kommst du , oder nicht ?",
+          "richtig": "Kommst du, oder nicht?"
         }
       ]
     },
@@ -1083,6 +1101,16 @@
         {
           "sprache": "de",
           "richtig": "3,14 und 14:30"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Erst lesen;dann setzen.",
+          "richtig": "Erst lesen; dann setzen."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Das Heft ist fertig.Morgen geht es weiter.",
+          "richtig": "Das Heft ist fertig. Morgen geht es weiter."
         }
       ]
     },
@@ -1111,6 +1139,16 @@
         {
           "sprache": "*",
           "richtig": "- [ ] offen"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Das Heft [ vergriffen ] fehlt.",
+          "richtig": "Das Heft [vergriffen] fehlt."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Mehr dazu ( siehe unten).",
+          "richtig": "Mehr dazu (siehe unten)."
         }
       ]
     },
@@ -1135,6 +1173,16 @@
           "sprache": "de",
           "falsch": "Ende. \nNeu",
           "richtig": "Ende.\nNeu"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Titel \nText",
+          "richtig": "Titel\nText"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Erste Zeile \nzweite Zeile \ndritte Zeile",
+          "richtig": "Erste Zeile\nzweite Zeile\ndritte Zeile"
         }
       ]
     },
@@ -1158,6 +1206,21 @@
         {
           "sprache": "de",
           "falsch": "Satz.\n    Absatz"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Titel\n  Unterzeile",
+          "richtig": "Titel\nUnterzeile"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Anna\n      Berta",
+          "richtig": "Anna\nBerta"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Eins.\n   Zwei.",
+          "richtig": "Eins.\nZwei."
         }
       ]
     },
@@ -1181,6 +1244,21 @@
         {
           "sprache": "de",
           "falsch": "Wort\tWort"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Anna\tBasel",
+          "richtig": "Anna, Basel"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Montag\tRuhetag",
+          "richtig": "Montag: Ruhetag"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Satz\tund Druck",
+          "richtig": "Satz und Druck"
         }
       ]
     },
@@ -1205,6 +1283,16 @@
           "sprache": "de",
           "falsch": "Wort ¹",
           "richtig": "Wort¹"
+        },
+        {
+          "sprache": "de",
+          "falsch": "So endet der Satz. ¹",
+          "richtig": "So endet der Satz.¹"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Das Wort ² steht im Duden.",
+          "richtig": "Das Wort² steht im Duden."
         }
       ]
     },
@@ -1236,6 +1324,16 @@
           "sprache": "de",
           "falsch": "Text\u200bmehr",
           "richtig": "Textmehr"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Haus\u200btür",
+          "richtig": "Haustür"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Erste\ufeff Datei",
+          "richtig": "Erste Datei"
         }
       ],
       "hinweis": "Gemischte Leerzeichenarten prüft der Prüfer nicht; U+200B repariert er nur heuristisch."
@@ -1303,6 +1401,11 @@
         {
           "sprache": "de",
           "richtig": "je\u00a0Folge"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Sie fährt mit\u00a0dem Rad in\u00a0die Stadt.",
+          "richtig": "Sie fährt mit dem Rad in die Stadt."
         }
       ],
       "hinweis": "Wortliste `kleine_woerter_<sprache>`. ‹je› fehlt darin mit Absicht: ‹je Folge› zu binden bleibt Wahl des Profils, ebenso Vor- und Nachname im Fliesstext. Gegen Cliffhanger (MA09) hilft neu rechnen, nicht binden."
@@ -1349,6 +1452,11 @@
           "sprache": "de",
           "falsch": "d.h. morgen",
           "richtig": "d.\u202fh. morgen"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Anna, Berta u.a. kamen.",
+          "richtig": "Anna, Berta u.\u202fa. kamen."
         }
       ]
     },
@@ -1394,6 +1502,16 @@
           "sprache": "de",
           "falsch": "z. B. heute",
           "richtig": "z.\u202fB. heute"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Mitbringen, was man braucht, z. B. ein Lineal.",
+          "richtig": "Mitbringen, was man braucht, z.\u202fB. ein Lineal."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Das gilt i. d. R. auch sonntags.",
+          "richtig": "Das gilt i.\u202fd.\u202fR. auch sonntags."
         }
       ]
     },
@@ -1430,6 +1548,11 @@
           "sprache": "de",
           "falsch": "S. 12 lesen",
           "richtig": "S.\u00a012 lesen"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Mehr dazu in Abb. 4.",
+          "richtig": "Mehr dazu in Abb.\u00a04."
         }
       ],
       "hinweis": "Titel vor Namen nur heuristisch (Stufe H); per Profil abwählbar, wo Namen nie gebunden werden."
@@ -1477,6 +1600,16 @@
           "sprache": "de",
           "falsch": "Äpfel, Birnen usw..",
           "richtig": "Äpfel, Birnen usw."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Nägel, Schrauben etc..",
+          "richtig": "Nägel, Schrauben etc."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Brot, Käse, Wein usf..",
+          "richtig": "Brot, Käse, Wein usf."
         }
       ]
     },
@@ -1504,6 +1637,16 @@
           "sprache": "de",
           "falsch": "u. a. auch",
           "richtig": "u.\u202fa. auch"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Brot, Käse u. v. m. gibt es hier.",
+          "richtig": "Brot, Käse u.\u202fv.\u202fm. gibt es hier."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Die Strasse ist z. T. gesperrt.",
+          "richtig": "Die Strasse ist z.\u202fT. gesperrt."
         }
       ]
     },
@@ -1534,6 +1677,16 @@
           "sprache": "de",
           "falsch": "Z. B. gilt das.",
           "richtig": "Zum Beispiel gilt das."
+        },
+        {
+          "sprache": "de",
+          "falsch": "D. h., es gilt.",
+          "richtig": "Das heisst, es gilt."
+        },
+        {
+          "sprache": "de",
+          "falsch": "U. a. kam Anna.",
+          "richtig": "Unter anderem kam Anna."
         }
       ]
     },
@@ -1582,6 +1735,16 @@
           "sprache": "de",
           "falsch": "Er wiegt 10kg.",
           "richtig": "Er wiegt 10\u202fkg."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Die Strecke ist 118km lang.",
+          "richtig": "Die Strecke ist 118\u202fkm lang."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Der Saal misst 240m².",
+          "richtig": "Der Saal misst 240\u202fm²."
         }
       ]
     },
@@ -1625,6 +1788,16 @@
           "sprache": "de",
           "falsch": "Er wiegt 10 kg.",
           "richtig": "Er wiegt 10\u202fkg."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Der Koffer wiegt 23 kg, der Rucksack 9 kg.",
+          "richtig": "Der Koffer wiegt 23\u202fkg, der Rucksack 9\u202fkg."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Bis Bern sind es 118 km.",
+          "richtig": "Bis Bern sind es 118\u202fkm."
         }
       ]
     },
@@ -1694,6 +1867,16 @@
         {
           "sprache": "de",
           "richtig": "5%ige Lösung"
+        },
+        {
+          "sprache": "de",
+          "falsch": "20% Rabatt",
+          "richtig": "20\u202f% Rabatt"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Nur 3 ‰ Gefälle",
+          "richtig": "Nur 3\u202f‰ Gefälle"
         }
       ]
     },
@@ -1734,6 +1917,16 @@
           "sprache": "de",
           "falsch": "Es hat 20° C",
           "richtig": "Es hat 20\u202f°C"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Backen bei 180 °C",
+          "richtig": "Backen bei 180\u202f°C"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Nachts -4° C",
+          "richtig": "Nachts −4\u202f°C"
         }
       ]
     },
@@ -1758,6 +1951,16 @@
           "sprache": "de",
           "falsch": "Winkel 90 °",
           "richtig": "Winkel 90°"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Drehung um 45 °.",
+          "richtig": "Drehung um 45°."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Ein Winkel von 30 ° genügt.",
+          "richtig": "Ein Winkel von 30° genügt."
         }
       ],
       "hinweis": "Geprüft wird nur der Grad, nicht Minute und Sekunde."
@@ -1800,6 +2003,11 @@
           "sprache": "de",
           "falsch": "Kostet CHF 10",
           "richtig": "Kostet CHF\u202f10"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Der Eintritt kostet 25 CHF.",
+          "richtig": "Der Eintritt kostet 25\u202fCHF."
         }
       ],
       "hinweis": "Ohne Abstand Fehler, mit ungeschütztem Abstand Warnung."
@@ -1848,6 +2056,11 @@
           "sprache": "de-CH",
           "falsch": "Preis Fr. 10.-",
           "richtig": "Preis Fr.\u202f10.–"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Eintritt 12,- €",
+          "richtig": "Eintritt 12,–\u202f€"
         }
       ]
     },
@@ -1900,6 +2113,11 @@
           "sprache": "de",
           "falsch": "um 14:30 Uhr",
           "richtig": "um 14:30\u202fUhr"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Die Lesung beginnt um 19:30 Uhr.",
+          "richtig": "Die Lesung beginnt um 19:30\u202fUhr."
         }
       ]
     },
@@ -1929,6 +2147,11 @@
           "sprache": "de",
           "falsch": "5 x 4 x 3",
           "richtig": "5\u202f×\u202f4\u202f×\u202f3"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Fläche 12 x 8 m",
+          "richtig": "Fläche 12\u202f×\u202f8\u202fm"
         }
       ]
     },
@@ -1959,6 +2182,16 @@
           "sprache": "de",
           "falsch": "bei -5 Grad",
           "richtig": "bei −5 Grad"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Es hat -12 °C.",
+          "richtig": "Es hat −12\u202f°C."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Werte von -3 bis 4",
+          "richtig": "Werte von −3 bis 4"
         }
       ],
       "hinweis": "Geprüft wird nur das Vorzeichen. Die Bundeskanzlei (SW 235) setzt den Halbgeviertstrich als Minus; in de-CH-Amtstexten kein Fehler."
@@ -1984,6 +2217,16 @@
           "sprache": "de",
           "falsch": "2+2=4",
           "richtig": "2\u202f+\u202f2\u202f=\u202f4"
+        },
+        {
+          "sprache": "de",
+          "falsch": "7+5=12",
+          "richtig": "7\u202f+\u202f5\u202f=\u202f12"
+        },
+        {
+          "sprache": "de",
+          "falsch": "10+2 Punkte",
+          "richtig": "10\u202f+\u202f2 Punkte"
         }
       ],
       "hinweis": "Geprüft werden nur + und =."
@@ -2030,6 +2273,16 @@
           "sprache": "de",
           "falsch": "ein 1/2 Liter",
           "richtig": "ein ½ Liter"
+        },
+        {
+          "sprache": "de",
+          "falsch": "nach 3/4 Stunden",
+          "richtig": "nach ¾ Stunden"
+        },
+        {
+          "sprache": "de",
+          "falsch": "etwa 1/3 der Stimmen",
+          "richtig": "etwa ⅓ der Stimmen"
         }
       ]
     },
@@ -2059,6 +2312,16 @@
           "sprache": "de",
           "falsch": "ein 27\" Bildschirm",
           "richtig": "ein 27″ Bildschirm"
+        },
+        {
+          "sprache": "de",
+          "falsch": "ein 5\" Rohr",
+          "richtig": "ein 5″ Rohr"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Er misst 6' genau.",
+          "richtig": "Er misst 6′ genau."
         }
       ]
     },
@@ -2100,6 +2363,16 @@
           "sprache": "de",
           "falsch": "1234567 Einwohner",
           "richtig": "1\u202f234\u202f567 Einwohner"
+        },
+        {
+          "sprache": "de",
+          "falsch": "25000 Besucher",
+          "richtig": "25\u202f000 Besucher"
+        },
+        {
+          "sprache": "de",
+          "falsch": "rund 120000 Exemplare",
+          "richtig": "rund 120\u202f000 Exemplare"
         }
       ],
       "hinweis": "‹Auch nach dem Komma› ist unbelegt."
@@ -2131,6 +2404,16 @@
           "sprache": "de",
           "falsch": "10 000 Einwohner",
           "richtig": "10\u202f000 Einwohner"
+        },
+        {
+          "sprache": "de",
+          "falsch": "1 250 000 Franken",
+          "richtig": "1\u202f250\u202f000\u202fFranken"
+        },
+        {
+          "sprache": "de",
+          "falsch": "etwa 45 000 Menschen",
+          "richtig": "etwa 45\u202f000 Menschen"
         }
       ],
       "hinweis": "Der Prüfer erkennt die Zahl nur vor Einheit oder Zählwort und repariert heuristisch (Stufe H)."
@@ -2174,6 +2457,16 @@
           "sprache": "de-CH",
           "falsch": "1'000'000 Franken",
           "richtig": "1\u202f000\u202f000\u202fFranken"
+        },
+        {
+          "sprache": "de-CH",
+          "falsch": "25'000 Besucher",
+          "richtig": "25\u202f000 Besucher"
+        },
+        {
+          "sprache": "de",
+          "falsch": "12.500 und 30\u202f000",
+          "richtig": "12\u202f500 und 30\u202f000"
         }
       ],
       "hinweis": "Geprüft: Mischung (de), Apostroph (de-CH, heuristisch)."
@@ -2244,6 +2537,16 @@
           "sprache": "de",
           "falsch": "IBAN CH9300762011623852957",
           "richtig": "IBAN CH93 0076 2011 6238 5295 7"
+        },
+        {
+          "sprache": "de",
+          "falsch": "IBAN DE89370400440532013000",
+          "richtig": "IBAN DE89 3704 0044 0532 0130 00"
+        },
+        {
+          "sprache": "de",
+          "falsch": "IBAN AT611904300234573201",
+          "richtig": "IBAN AT61 1904 3002 3457 3201"
         }
       ],
       "hinweis": "Der Prüfer gliedert heuristisch (Stufe H) mit gewöhnlichem Leerzeichen; den Schutz übernimmt der Satz."
@@ -2307,6 +2610,16 @@
         {
           "sprache": "de",
           "richtig": "2026-12-07"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Die Lesung vom 7. Mai ist auf den 12. Juni verlegt.",
+          "richtig": "Die Lesung vom 7.\u00a0Mai ist auf den 12.\u00a0Juni verlegt."
+        },
+        {
+          "sprache": "de",
+          "falsch": "seit dem 1. August",
+          "richtig": "seit dem 1.\u00a0August"
         }
       ]
     },
@@ -2331,6 +2644,16 @@
           "sprache": "de",
           "falsch": "im 20. Jahrhundert",
           "richtig": "im 20.\u00a0Jahrhundert"
+        },
+        {
+          "sprache": "de",
+          "falsch": "die 9. Sinfonie",
+          "richtig": "die 9.\u00a0Sinfonie"
+        },
+        {
+          "sprache": "de",
+          "falsch": "auf dem 2. Platz",
+          "richtig": "auf dem 2.\u00a0Platz"
         }
       ],
       "hinweis": "Geprüft vor einer Liste von Substantiven (Auflage, Jahrhundert, Platz u.\u202fa.), nicht bei römischen Zahlen."
@@ -2367,6 +2690,11 @@
           "sprache": "de",
           "falsch": "nach §§ 5–7",
           "richtig": "nach §§\u202f5–7"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Das regelt § 12.",
+          "richtig": "Das regelt §\u202f12."
         }
       ],
       "hinweis": "Stufe W: DIN-Regel unbelegt, Detailtypografie stützt nur die Empfehlung."
@@ -2415,6 +2743,16 @@
           "sprache": "de",
           "falsch": "Kosten 4\u202f500",
           "richtig": "Kosten 4500"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Es kamen 1’200 Gäste.",
+          "richtig": "Es kamen 1200 Gäste."
+        },
+        {
+          "sprache": "de",
+          "falsch": "im Jahr 2\u202f026",
+          "richtig": "im Jahr 2026"
         }
       ]
     },
@@ -2457,6 +2795,11 @@
           "sprache": "en",
           "falsch": "word - word",
           "richtig": "word—word"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Das Stück - ein Fragment - dauert lange.",
+          "richtig": "Das Stück\u00a0– ein Fragment\u00a0– dauert lange."
         }
       ]
     },
@@ -2490,6 +2833,16 @@
           "sprache": "de",
           "falsch": "Wort—Wort",
           "richtig": "Wort\u00a0– Wort"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Er ging—endlich.",
+          "richtig": "Er ging\u00a0– endlich."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Er kam—zu spät.",
+          "richtig": "Er kam\u00a0– zu spät."
         }
       ]
     },
@@ -2542,6 +2895,11 @@
           "sprache": "de",
           "falsch": "Mo-Fr offen",
           "richtig": "Mo–Fr offen"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Kapitel 3-5 lesen",
+          "richtig": "Kapitel 3–5 lesen"
         }
       ]
     },
@@ -2629,6 +2987,16 @@
           "sprache": "de",
           "falsch": "FCZ - FCB",
           "richtig": "FCZ\u00a0– FCB"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Schweiz - Italien",
+          "richtig": "Schweiz\u00a0– Italien"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Lehre - Praxis",
+          "richtig": "Lehre\u00a0– Praxis"
         }
       ]
     },
@@ -2657,6 +3025,16 @@
         {
           "sprache": "de",
           "richtig": "Ein- und Ausgang"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Vor - und Nachteile",
+          "richtig": "Vor- und Nachteile"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Hin - oder Rückfahrt",
+          "richtig": "Hin- oder Rückfahrt"
         }
       ]
     },
@@ -2681,6 +3059,16 @@
           "sprache": "de",
           "falsch": "Seiten 10--12",
           "richtig": "Seiten 10–12"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Er kam -- endlich.",
+          "richtig": "Er kam\u00a0– endlich."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Kapitel 2--4",
+          "richtig": "Kapitel 2–4"
         }
       ]
     },
@@ -2698,7 +3086,20 @@
       "pruefbar": "nein",
       "geprueft_von": [],
       "beleg": [],
-      "beispiele": []
+      "beispiele": [
+        {
+          "sprache": "de",
+          "richtig": "die S‑Bahn"
+        },
+        {
+          "sprache": "de",
+          "richtig": "per E‑Mail"
+        },
+        {
+          "sprache": "de",
+          "richtig": "ein T‑Shirt"
+        }
+      ]
     },
     {
       "id": "ST10",
@@ -2731,6 +3132,16 @@
           "sprache": "de",
           "falsch": "Preis 10,-",
           "richtig": "Preis 10,–"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Eintritt 5,- pro Person",
+          "richtig": "Eintritt 5,– pro Person"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Suppe 8,-",
+          "richtig": "Suppe 8,–"
         }
       ]
     },
@@ -2764,6 +3175,16 @@
           "sprache": "de",
           "falsch": "Wort – Wort",
           "richtig": "Wort\u00a0– Wort"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Er kam – zu spät.",
+          "richtig": "Er kam\u00a0– zu spät."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Basel – Stadt am Rhein",
+          "richtig": "Basel\u00a0– Stadt am Rhein"
         }
       ]
     },
@@ -2771,7 +3192,7 @@
       "id": "ST12",
       "familie": "ST",
       "titel": "Kein Bis-Strich nach von, vom, zwischen",
-      "regel": "Kein Bis-Strich nach ‹von›/‹vom›/‹zwischen›: entweder ‹von\u00a0… bis› oder Strich allein.",
+      "regel": "Kein Bis-Strich nach ‹von›/‹vom›/‹zwischen›: entweder ‹von\u00a0… bis›, ‹zwischen\u00a0… und› oder Strich allein.",
       "ring": 1,
       "sprachen": [
         "de"
@@ -2794,6 +3215,21 @@
           "sprache": "de",
           "falsch": "von 1939–1945",
           "richtig": "von 1939 bis 1945"
+        },
+        {
+          "sprache": "de",
+          "falsch": "von 10-12 Uhr",
+          "richtig": "von 10 bis 12\u202fUhr"
+        },
+        {
+          "sprache": "de",
+          "falsch": "von 2019–2024",
+          "richtig": "von 2019 bis 2024"
+        },
+        {
+          "sprache": "de",
+          "falsch": "zwischen 10–12 Uhr",
+          "richtig": "zwischen 10 und 12\u202fUhr"
         }
       ]
     },
@@ -2871,6 +3307,16 @@
           "sprache": "de",
           "falsch": "Das ist “falsch”.",
           "richtig": "Das ist „falsch“."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Sie las “Faust”.",
+          "richtig": "Sie las „Faust“."
+        },
+        {
+          "sprache": "de",
+          "falsch": "„Morgen”, sagte er.",
+          "richtig": "„Morgen“, sagte er."
         }
       ]
     },
@@ -2909,6 +3355,16 @@
           "sprache": "de",
           "falsch": "Er sagte 'ja' laut",
           "richtig": "Er sagte ‚ja‘ laut"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Das Wort 'Satz' fehlt.",
+          "richtig": "Das Wort ‚Satz‘ fehlt."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Sie rief: \"Er sagte 'ja' und ging.\"",
+          "richtig": "Sie rief: „Er sagte ‚ja‘ und ging.“"
         }
       ],
       "hinweis": "Gerade einfache Anführung repariert der Prüfer nur heuristisch (Stufe H)."
@@ -2957,6 +3413,16 @@
           "sprache": "de-CH",
           "falsch": "Er sagte „Grüezi“.",
           "richtig": "Er sagte «Grüezi»."
+        },
+        {
+          "sprache": "de-CH",
+          "falsch": "Das Stück heisst „Faust“.",
+          "richtig": "Das Stück heisst «Faust»."
+        },
+        {
+          "sprache": "de",
+          "falsch": "«Ja», sagte sie.",
+          "richtig": "»Ja«, sagte sie."
         }
       ]
     },
@@ -2984,6 +3450,16 @@
           "sprache": "de",
           "falsch": "„ Text “",
           "richtig": "„Text“"
+        },
+        {
+          "sprache": "de",
+          "falsch": "„ Faust “ beginnt.",
+          "richtig": "„Faust“ beginnt."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Er las „ Faust“.",
+          "richtig": "Er las „Faust“."
         }
       ]
     },
@@ -3013,6 +3489,16 @@
           "sprache": "de",
           "falsch": "geht´s",
           "richtig": "geht’s"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Sie hat´s gesehen.",
+          "richtig": "Sie hat’s gesehen."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Ist´s recht?",
+          "richtig": "Ist’s recht?"
         }
       ]
     },
@@ -3047,6 +3533,16 @@
         {
           "sprache": "de",
           "richtig": "Buess’ Rücktritt"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Anna's Buch",
+          "richtig": "Annas Buch"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Goethe's Faust",
+          "richtig": "Goethes Faust"
         }
       ]
     },
@@ -3093,6 +3589,16 @@
           "sprache": "de",
           "falsch": "Warte...",
           "richtig": "Warte…"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Und dann...",
+          "richtig": "Und dann…"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Fortsetzung folgt...",
+          "richtig": "Fortsetzung folgt…"
         }
       ]
     },
@@ -3132,6 +3638,16 @@
         {
           "sprache": "de",
           "richtig": "Was…?"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Es war einmal....",
+          "richtig": "Es war einmal…"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Er kam ….",
+          "richtig": "Er kam\u00a0…"
         }
       ]
     },
@@ -3163,6 +3679,16 @@
           "sprache": "de",
           "falsch": "Er sagte …",
           "richtig": "Er sagte\u00a0…"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Sie kam und …",
+          "richtig": "Sie kam und\u00a0…"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Das ist doch …",
+          "richtig": "Das ist doch\u00a0…"
         }
       ]
     },
@@ -3196,6 +3722,16 @@
           "sprache": "de",
           "falsch": "Zitat [ … ] Ende",
           "richtig": "Zitat […] Ende"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Sie schreibt [ … ] weiter.",
+          "richtig": "Sie schreibt […] weiter."
+        },
+        {
+          "sprache": "de",
+          "falsch": "„Er kam [ … ] spät.“",
+          "richtig": "„Er kam […] spät.“"
         }
       ]
     },
@@ -3246,6 +3782,16 @@
           "sprache": "de",
           "falsch": "Sie kommen und / oder gehen.",
           "richtig": "Sie kommen und/oder gehen."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Ob er / sie kommt?",
+          "richtig": "Ob er/sie kommt?"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Bitte Ort / Datum angeben.",
+          "richtig": "Bitte Ort/Datum angeben."
         }
       ]
     },
@@ -3324,6 +3870,16 @@
           "sprache": "de",
           "falsch": "Müller&Co.",
           "richtig": "Müller & Co."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Meier&Söhne",
+          "richtig": "Meier & Söhne"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Satz&Druck",
+          "richtig": "Satz & Druck"
         }
       ]
     },
@@ -3341,7 +3897,20 @@
       "pruefbar": "nein",
       "geprueft_von": [],
       "beleg": [],
-      "beispiele": [],
+      "beispiele": [
+        {
+          "sprache": "de",
+          "richtig": "@beispiel fragen"
+        },
+        {
+          "sprache": "de",
+          "richtig": "Mehr unter #Typografie"
+        },
+        {
+          "sprache": "de",
+          "richtig": "#Satz und #Umbruch"
+        }
+      ],
       "hinweis": "Kein Prüfer; der Prüfer schützt Handles und Hashtags vor allen Regeln."
     },
     {
@@ -3368,6 +3937,16 @@
           "sprache": "de",
           "falsch": "Punkt ( 1 ) gilt",
           "richtig": "Punkt (1) gilt"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Abbildung ( 2 ) zeigt es.",
+          "richtig": "Abbildung (2) zeigt es."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Siehe ( 14 ).",
+          "richtig": "Siehe (14)."
         }
       ]
     },
@@ -3392,6 +3971,16 @@
           "sprache": "de",
           "falsch": "Es hat 20º.",
           "richtig": "Es hat 20°."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Heute 25ºC",
+          "richtig": "Heute 25\u202f°C"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Ein Winkel von 45º genügt.",
+          "richtig": "Ein Winkel von 45° genügt."
         }
       ]
     },
@@ -3409,7 +3998,20 @@
       "pruefbar": "nein",
       "geprueft_von": [],
       "beleg": [],
-      "beispiele": []
+      "beispiele": [
+        {
+          "sprache": "de",
+          "richtig": "3\u202f·\u202f4\u202f=\u202f12"
+        },
+        {
+          "sprache": "de",
+          "richtig": "Kraft\u202f·\u202fWeg"
+        },
+        {
+          "sprache": "de",
+          "richtig": "2\u202f⋅\u202f10³"
+        }
+      ]
     },
     {
       "id": "SZ09",
@@ -3443,6 +4045,16 @@
           "sprache": "de",
           "falsch": "J.R.R. Tolkien",
           "richtig": "J.\u202fR.\u202fR. Tolkien"
+        },
+        {
+          "sprache": "de",
+          "falsch": "E.T.A. Hoffmann",
+          "richtig": "E.\u202fT.\u202fA. Hoffmann"
+        },
+        {
+          "sprache": "de",
+          "falsch": "C.F. Meyer",
+          "richtig": "C.\u202fF. Meyer"
         }
       ],
       "hinweis": "Per Profil abwählbar, wo Namen nie gebunden werden."
@@ -3468,6 +4080,16 @@
           "sprache": "de",
           "falsch": ",,Text''",
           "richtig": "„Text“"
+        },
+        {
+          "sprache": "de",
+          "falsch": ",,Faust'' lesen",
+          "richtig": "„Faust“ lesen"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Er sagt ,,Ja''.",
+          "richtig": "Er sagt „Ja“."
         }
       ]
     },
@@ -3492,6 +4114,16 @@
           "sprache": "de",
           "falsch": "† 1980",
           "richtig": "†\u202f1980"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Goethe († 1832)",
+          "richtig": "Goethe (†\u202f1832)"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Anna Muster, † 2004",
+          "richtig": "Anna Muster, †\u202f2004"
         }
       ],
       "hinweis": "Geprüft wird nur das Kreuz."
@@ -3583,6 +4215,16 @@
           "sprache": "de",
           "falsch": "Titel S P E R R U N G hier",
           "richtig": "Titel SPERRUNG hier"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Der S E T Z E R kommt.",
+          "richtig": "Der SETZER kommt."
+        },
+        {
+          "sprache": "de",
+          "falsch": "Das ist W I C H T I G genug.",
+          "richtig": "Das ist WICHTIG genug."
         }
       ]
     },
@@ -3618,6 +4260,20 @@
           "sprache": "de",
           "falsch": "Die Auflage",
           "richtig": "Die Auf\u200clage"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Der Dorfladen",
+          "richtig": "Der Dorf\u200claden"
+        },
+        {
+          "sprache": "de",
+          "falsch": "Die Auflösung",
+          "richtig": "Die Auf\u200clösung"
+        },
+        {
+          "sprache": "de",
+          "richtig": "Hoffnung"
         }
       ],
       "hinweis": "Geprüft über eine Liste von Präfixen, nicht über Nachsilben. Duden-Primärregel unbelegt; DT und selnolig widersprechen sich bei -ig/-isch."
@@ -3640,6 +4296,14 @@
         {
           "sprache": "de",
           "richtig": "Offizier"
+        },
+        {
+          "sprache": "de",
+          "richtig": "Grafik"
+        },
+        {
+          "sprache": "de",
+          "richtig": "Pfiff"
         }
       ]
     },
@@ -3692,6 +4356,16 @@
           "sprache": "fr",
           "falsch": "Bonjour !",
           "richtig": "Bonjour\u202f!"
+        },
+        {
+          "sprache": "fr",
+          "falsch": "Quoi ?",
+          "richtig": "Quoi\u202f?"
+        },
+        {
+          "sprache": "fr",
+          "falsch": "Il vient ; elle part.",
+          "richtig": "Il vient\u202f; elle part."
         }
       ]
     },
@@ -3722,6 +4396,16 @@
           "sprache": "fr",
           "falsch": "Note : ceci",
           "richtig": "Note\u00a0: ceci"
+        },
+        {
+          "sprache": "fr",
+          "falsch": "Exemple : le plomb",
+          "richtig": "Exemple\u00a0: le plomb"
+        },
+        {
+          "sprache": "fr",
+          "falsch": "Titre: sous-titre",
+          "richtig": "Titre\u00a0: sous-titre"
         }
       ]
     },
@@ -3752,6 +4436,16 @@
           "sprache": "fr",
           "falsch": "« texte »",
           "richtig": "«\u202ftexte\u202f»"
+        },
+        {
+          "sprache": "fr",
+          "falsch": "«Oui»",
+          "richtig": "«\u202fOui\u202f»"
+        },
+        {
+          "sprache": "fr",
+          "falsch": "Il dit « bonjour ».",
+          "richtig": "Il dit «\u202fbonjour\u202f»."
         }
       ]
     },
@@ -4754,8 +5448,8 @@
       "regel": "ST12",
       "schwere": "F",
       "auto": "H",
-      "meldung": "Kein Bis-Strich nach von/vom/zwischen: ‹von … bis› oder Strich allein",
-      "muster": "(?<![⟨L⟩])([Vv]on|[Vv]om|[Zz]wischen)([ ⟨NBSP⟩]+)(\\d{1,4}\\.?)[⟨NDASH⟩-](\\d{1,4}\\.?)",
+      "meldung": "Kein Bis-Strich nach von/vom: ‹von … bis› oder Strich allein",
+      "muster": "(?<![⟨L⟩])([Vv]on|[Vv]om)([ ⟨NBSP⟩]+)(\\d{1,4}\\.?)[⟨NDASH⟩-](\\d{1,4}\\.?)",
       "ersatz": "\\1\\2\\3 bis \\4",
       "nr": 49
     },
@@ -5101,6 +5795,15 @@
         "fr"
       ],
       "nr": 80
+    },
+    {
+      "regel": "ST12",
+      "schwere": "F",
+      "auto": "H",
+      "meldung": "Kein Bis-Strich nach zwischen: ‹zwischen … und›",
+      "muster": "(?<![⟨L⟩])([Zz]wischen)([ ⟨NBSP⟩]+)(\\d{1,4}\\.?)[⟨NDASH⟩-](\\d{1,4}\\.?)",
+      "ersatz": "\\1\\2\\3 und \\4",
+      "nr": 81
     }
   ],
   "anhang": [

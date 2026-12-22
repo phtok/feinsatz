@@ -19,6 +19,7 @@ from urllib.parse import urlencode
 
 WURZEL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WURZEL))
+sys.path.insert(0, str(WURZEL / "werkzeuge"))
 
 from feinsatz import __version__  # noqa: E402
 from feinsatz import hausstil as hs  # noqa: E402
@@ -26,9 +27,11 @@ from feinsatz import rueckmeldung as rm  # noqa: E402
 from feinsatz import zahlen as zl  # noqa: E402
 from feinsatz.satz import Satz, _unterschiede  # noqa: E402
 from feinsatz.vorschau import anwenden, eingriffe  # noqa: E402
+import versuche as vs  # noqa: E402
 
 REGELN = WURZEL / "feinsatz" / "regeln" / "regeln.json"
 UMBRUCH = WURZEL / "browser" / "umbruch.js"
+SATZBILD = WURZEL / "browser" / "satzbild.mjs"
 ZIEL = WURZEL / "seite"
 # Was die Seite ausliefert, Byte für Byte aus der Quelle: Ziel in seite/ → Quelle.
 # kern/ ist der Kern der Kommandozeile; pruefer.js führt ihn im Browser aus.
@@ -39,6 +42,9 @@ KOPIEN = {
     "pruefer.js": WURZEL / "werkzeuge" / "pruefer.js",
     "hausstil.js": WURZEL / "werkzeuge" / "hausstil.js",
     "zeilenfall.js": WURZEL / "werkzeuge" / "zeilenfall.js",
+    "versuche.js": WURZEL / "werkzeuge" / "versuche.js",
+    # EB Garamond (OFL), Auszug mit den Ligaturen ff, fi, fl, ffi, ffl: Die Schrift der Seite hat keine
+    **{f"schrift/{n}": WURZEL / "werkzeuge" / "schrift" / n for n in ("eb-garamond-ligatur.woff2", "OFL.txt")},
     **{f"kern/{n}": WURZEL / "feinsatz" / n for n in ("__init__.py", "kern.py", "satz.py", "vorschau.py")},
 }
 ADRESSE = "https://fein.saetzerei.com"
@@ -84,11 +90,20 @@ KAPITEL = [
     ("Der Strich bleibt am Zeilenende", ["ST01", "ST11"],
      "Das Stück - ein Fragment - dauert lange – doch niemand geht - so gut – so genau ist es gesetzt."),
 ]
-# Derselbe Absatz, vom Browser gebrochen und von umbruch.js gerechnet
-ZEILENFALL = ("Umbruch im Vergleich", ["MA09", "MA16", "MA03"],
-              "Der Browser füllt Zeile um Zeile und schaut nie zurück. So bleibt ein kleines Wort am Rand hängen, oder "
-              "eine Zeile ragt weit über ihre Nachbarn hinaus. Wer den ganzen Absatz kennt, schiebt das Wort in die "
-              "nächste Zeile und lässt den Rand ruhig laufen.")
+# Derselbe Absatz, vom Browser gebrochen und von umbruch.js gerechnet: (Name, Text, Spalte in rem)
+SHY = "\u00ad"
+ZEILENFALL = ("Umbruch im Vergleich", ["MA09", "MA16", "MA03", "MA11", "MA07"], [
+    ("Kleine Wörter, Nase, Ausgang",
+     "Der Browser füllt Zeile um Zeile und schaut nie zurück. So bleibt ein kleines Wort am Rand hängen, oder "
+     "eine Zeile ragt weit über ihre Nachbarn hinaus. Wer den ganzen Absatz kennt, schiebt das Wort in die "
+     "nächste Zeile und lässt den Rand ruhig laufen.", 20),
+    ("Stapel",
+     "Zuerst kommt der Text, dann kommt der Satz, dann kommt der Umbruch, dann kommt der Blick auf den Rand "
+     "und auf alles, was dort hängen bleibt.", 15.5),
+    ("Trennstriche in Folge",
+     "Schrift~setzer~lehrlinge beherrschen Wort~zwischen~räume, Silben~trennungs~regeln, Zeilen~abstands~masse, "
+     "Seiten~umbruchs~fehler und Rand~ausgleichs~kniffe.".replace("~", SHY), 14),
+])
 START = 'Am 7. Mai um 19:30 Uhr beginnt "Faust" - Eintritt 25 CHF.'
 # Wörter, unter denen man eine Regel sucht, ohne ihren Titel zu kennen
 SYNONYME = [
@@ -271,13 +286,19 @@ def melden(r):
             f'<ul>{links}</ul></details>')
 
 
-def regel(r, d, pr):
-    bsp = "".join(beispiel(r, b, pr) for b in r["beispiele"])
-    if bsp:
-        bsp = f'<ul class="beispiele">{bsp}</ul>'
+def regel(r, d, pr, v):
+    alle = [beispiel(r, b, pr) for b in r["beispiele"]]
+    ausprobieren = v.verweis(r["id"])
+    if alle:
+        mehr = len(alle) - 1
+        bsp = f'<ul class="beispiele">{alle[0]}</ul>'
+        if mehr:
+            name = "weiteres Beispiel" if mehr == 1 else "weitere Beispiele"
+            bsp += (f'<details class="mehr"><summary>{mehr}{NB}{name}</summary>'
+                    f'<ul class="beispiele">{"".join(alle[1:])}</ul></details>')
     elif r.get("messung"):
         bsp = f'<div class="messung"><p class="messung-titel">Satzbild misst</p><p>{text(r["messung"])}</p></div>'
-    elif r["ring"] == 3:
+    elif r["ring"] == 3 or ausprobieren:
         bsp = ""
     else:
         bsp = '<p class="leer">Noch ohne Beispiel.</p>'
@@ -306,6 +327,7 @@ def regel(r, d, pr):
   <p class="text">{text(r['regel'])}</p>
   {hinweis}
   {bsp}
+  {ausprobieren}
   <details class="daten"><summary>{kurz}</summary><dl>
     <div><dt>Ring</dt><dd>{r['ring']}{NB}·{NB}{RING[r['ring']]}</dd></div>
     <div><dt>Stufe</dt><dd>{stufe}</dd></div>
@@ -366,21 +388,23 @@ def kapitel(d, pr):
     return "".join(aus)
 
 
-def zeilenfall(d):
-    name, ids, probe = ZEILENFALL
+def zeilenfall(d, leiter):
+    name, ids, proben = ZEILENFALL
+    absaetze = "".join(f'<option value="{k}" data-text="{e(t)}" data-breite="{b}">{e(n)}</option>' for k, (n, t, b) in enumerate(proben))
     titel = {r["id"]: r["titel"] for r in d["regeln"]}
     regeln = "".join(f'<li><a class="id" href="#{i}">{i}</a> {text(titel[i])}</li>' for i in ids)
     return f"""
-<details class="kapitel zeilenfall" id="zeilenfall" name="kapitel"><summary>{e(name)}</summary>
+<details class="kapitel zeilenfall" id="zeilenfall" name="kapitel" data-leiter="{leiter}"><summary>{e(name)}</summary>
   <ul class="kapitel-regeln">{regeln}</ul>
   <div class="probe">
+    <div class="wahlfeld"><label for="zeilenfall-absatz">Absatz</label><select id="zeilenfall-absatz">{absaetze}</select></div>
     <fieldset class="schalter"><legend class="nur-laut">Umbruch</legend>
       <label><input type="radio" name="zeilenfall" value="browser" checked>Browser</label>
       <label><input type="radio" name="zeilenfall" value="umbruch">umbruch.js</label>
     </fieldset>
     <label for="breite-zeilenfall">Spalte ziehen</label>
-    <input id="breite-zeilenfall" type="range" min="14" max="21" step="0.25" value="20">
-    <div class="blatt"><div class="marken" aria-hidden="true"></div><p class="satz" data-umbruch="frei">{e(probe)}</p></div>
+    <input id="breite-zeilenfall" type="range" min="12" max="21" step="0.25" value="{proben[0][2]}">
+    <div class="blatt"><div class="marken" aria-hidden="true"></div><p class="satz" data-umbruch="frei">{e(proben[0][1])}</p></div>
     <p class="stand" role="status" data-umbruch="frei"></p>
   </div>
 </details>"""
@@ -432,6 +456,9 @@ def erzeugen(d, pr):
     regeln = d["regeln"]
     zahl = len(regeln)
     z = zl.zahlen(d)
+    v = vs.Versuche(d, SATZBILD.read_text(encoding="utf-8"), sichtbar, text)
+    versuchsdaten = v.daten(SPRACHE, benannt)
+    versuche = vs.abschnitte(v, versuchsdaten, ZEILENFALL[2][0][1])
     nav = "".join(f'<li><a href="#{f["id"]}-familie">{text(f["titel"])}</a></li>' for f in d["familien"])
     teile = []
     for fam in d["familien"]:
@@ -450,7 +477,8 @@ def erzeugen(d, pr):
 <section class="familie" id="{fam['id']}-familie">
   <h3>{text(fam['titel'])} <span class="kuerzel">{fam['id']}</span></h3>
   {text_f}
-  {''.join(regel(r, d, pr) for r in rs)}
+  {versuche.get(fam["id"], "")}
+  {''.join(regel(r, d, pr, v) for r in rs)}
   {extra}
 </section>""")
     anhang = "".join(f'<section class="anhang"><h3>{e(a["titel"])}</h3>{absatz_md(a["text"])}</section>'
@@ -465,7 +493,8 @@ def erzeugen(d, pr):
         satz=e(zl.satz(d)), satz_meta=e(zl.satz(d).replace(NB, " ")),
         pruefung=e(zl.pruefung_text(z)), belege=e(zl.belege_text(z)),
         feinsatz=__version__, nav=nav,
-        kapitel=kapitel(d, pr), zeilenfall=zeilenfall(d),
+        kapitel=kapitel(d, pr), zeilenfall=zeilenfall(d, v.masse["leiter"]),
+        versuchsdaten=json.dumps(versuchsdaten, ensure_ascii=True).replace("<", "\\u003c"),
         hausdaten=json.dumps(hausdaten(pr), ensure_ascii=True).replace("<", "\\u003c"),
         haussprachen="".join(f'<option value="{c}">{e(n)}</option>' for c, n in hs.SPRACHEN.items()),
         sprachen="".join(
