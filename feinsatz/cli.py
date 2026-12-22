@@ -7,6 +7,7 @@
   feinsatz melden <datei>:<z>  Fund melden: vorausgefüllter Issue-Link, sendet nichts
   feinsatz ausnahme <datei>:<z> Fund ausnehmen: Eintrag in nie_melden, mit Grund
   feinsatz regel <ID>          eine Regel erklären
+  feinsatz stand [pfad …]      Funde je 1000 Zeichen, Anteil behebbar und ausgenommen, Dauer
   feinsatz schrift <datei>     Ring 2: Kerning und Zurichtung einer Schrift
   feinsatz lexikon [--pruefen] LEXIKON.md aus der Regeldatei
 """
@@ -129,6 +130,21 @@ def fix(a) -> int:
     if a.pfade != ["-"]:
         print(f"{gesamt} Korrektur{'en' if gesamt != 1 else ''}" if gesamt else "nichts zu reparieren")
     _sprachhinweis(satz, sys.stdout if a.pfade != ["-"] else sys.stderr)
+    return 0
+
+
+# ------------------------------------------------------------------ stand
+def stand(a) -> int:
+    from . import stand as st
+    k = _konfig(a)
+    d = st.messen(_texte(a, k), k.profil, a.sprache or k.sprache)
+    if a.ci:
+        try:
+            d.update(st.ci_dauer(sys.stdin.read() if a.ci == "-" else Path(a.ci).read_text(encoding="utf-8")))
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            print(f"--ci {a.ci}: keine Läufe von GitHub Actions ({type(e).__name__})", file=sys.stderr)
+            return 2
+    print(json.dumps(d, ensure_ascii=False) if a.json else "\n".join(st.zeilen(d)))
     return 0
 
 
@@ -410,6 +426,12 @@ def main(argv=None) -> int:
     gemeinsam(p)
     p.add_argument("--heuristisch", action="store_true", help="auch heuristische Korrekturen")
     p.set_defaults(f=fix)
+
+    p = sub.add_parser("stand", help="Funde je 1000 Zeichen, Anteil behebbar und ausgenommen, Dauer")
+    gemeinsam(p)
+    p.add_argument("--ci", metavar="DATEI", help="Läufe des Workflows als JSON von gh api; ‹-› liest stdin")
+    p.add_argument("--json", action="store_true", help="eine Zeile, zum Sammeln über die Zeit")
+    p.set_defaults(f=stand)
 
     p = sub.add_parser("init", help="feinsatz.json und CI-Vorlage anlegen")
     p.add_argument("--sprache")

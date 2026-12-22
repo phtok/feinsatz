@@ -1,0 +1,28 @@
+{
+  "art": "pruefling",
+  "titel": "Fälle, die der Kern bekanntermassen nicht sieht, neben solchen, die er lassen muss",
+  "quelle": "selbst geschrieben, Personen, Häuser und Werke erfunden",
+  "lizenz": "CC0-1.0",
+  "sprache": "de",
+  "original": "original.md",
+  "richtig": "richtig.md",
+  "korrektur": {
+    "wer": "beim Bau des Gerüsts gesetzt, nicht unabhängig",
+    "am": "2026-12-22",
+    "hilfsmittel": "Sprachmodell"
+  },
+  "stellen": [
+    {
+      "text": "Vor-und",
+      "regel": "ST07"
+    },
+    {
+      "text": "3—5",
+      "regel": "ST03"
+    },
+    {
+      "text": "Stück-ein",
+      "regel": "ST01"
+    }
+  ]
+}

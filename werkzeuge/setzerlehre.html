@@ -33,6 +33,16 @@ body.mit-skript .ohne-skript { display: none; }
 .kasten { background: var(--flaeche); border-radius: .75rem; padding: 1rem 1.1rem; margin: 0 0 1.5rem; display: grid; gap: .7rem; justify-items: start; }
 .kasten > * { margin: 0; }
 .kasten > p { justify-self: stretch; }
+.ergebnis { display: grid; gap: .7rem; justify-items: start; }
+.ergebnis > * { margin: 0; }
+.ergebnis:empty { display: none; }
+.vergleich { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.vergleich th { font-weight: 400; text-align: left; }
+.vergleich td { white-space: nowrap; }
+.vergleich thead th { color: var(--grau); }
+.vergleich :is(th, td) { padding: .3rem 1.2rem .3rem 0; vertical-align: baseline; }
+.vergleich tbody :is(th, td) { border-top: 1px solid var(--rahmen); }
+.verpasst { list-style: none; padding: 0; display: grid; gap: .3rem; }
 .kasten h2 { font-size: 1.2rem; line-height: 1.3; font-weight: 600; }
 .faecher { list-style: none; margin: 0; padding: 0; }
 .fach { border-top: 1px solid var(--linie); padding: .9rem 0 1.1rem; }
@@ -142,6 +152,7 @@ body.mit-skript .ohne-skript { display: none; }
       <section class="kasten" id="testkasten" aria-labelledby="testkasten-titel" hidden>
         <h2 id="testkasten-titel"></h2>
         <p id="testkasten-text"></p>
+        <div class="ergebnis" id="testkasten-ergebnis"></div>
         <div class="abschluss"><button type="button" class="knopf" id="testkasten-knopf"></button>
           <button type="button" class="knopf" id="test-sichern" hidden>Antworten herunterladen</button></div>
       </section>

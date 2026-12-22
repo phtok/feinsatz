@@ -1,0 +1,14 @@
+{
+  "art": "pruefling",
+  "titel": "Theaterprogramm, aus einem deutschen Heft für die Schweiz übernommen, schmale Spalte",
+  "quelle": "selbst geschrieben, Personen, Häuser und Werke erfunden",
+  "lizenz": "CC0-1.0",
+  "sprache": "de-CH",
+  "original": "original.html",
+  "richtig": "richtig.html",
+  "korrektur": {
+    "wer": "beim Bau des Gerüsts gesetzt, nicht unabhängig",
+    "am": "2026-12-22",
+    "hilfsmittel": "Sprachmodell"
+  }
+}

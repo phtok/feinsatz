@@ -11,14 +11,14 @@ const anders = [], zerstoert = []
 for (const r of R.regeln) for (const b of r.beispiele) {
   const l = loc(b.sprache); if (!l) { z.ohne++; continue }
   if (b.falsch && b.richtig) {
-    const t = fixTypos(b.falsch, l, { keepMarkdownCodeBlocks: true })
+    const t = fixTypos(b.falsch, l)
     if (t === b.richtig) z.falsch_gleich++
     else if (norm(t) === norm(b.richtig)) z.falsch_gleich_breit++
     else if (t === b.falsch) { z.falsch_unveraendert++; anders.push([r.id, 'lässt', b.falsch, t, b.richtig]) }
     else { z.falsch_anders++; anders.push([r.id, 'anders', b.falsch, t, b.richtig]) }
   }
   if (b.richtig) {
-    const t = fixTypos(b.richtig, l, { keepMarkdownCodeBlocks: true })
+    const t = fixTypos(b.richtig, l)
     if (norm(t) === norm(b.richtig)) z.richtig_bleibt++
     else { z.richtig_geaendert++; zerstoert.push([r.id, b.richtig, t]) }
   }

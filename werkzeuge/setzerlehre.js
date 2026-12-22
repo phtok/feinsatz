@@ -88,6 +88,25 @@
     b.setAttribute('aria-label', `${STUFEN[s]}, ${f.titel}: ${da ? `geschafft, ${BLEI[s]}` : `${n} von ${soll}`}`)
   }
   const gespielt = () => Z.ok.length > 0 || Object.keys(Z.wieder).length > 0
+  /* Vor- und Nachtest nebeneinander, erst wenn beide gemacht sind. Treffer und
+     Fehlalarme getrennt, ohne Prozente: Zwölf Sätze tragen keine. */
+  const zaehle = ({ antworten }) => {
+    const mit = antworten.filter((x) => x.fund); const ohne = antworten.filter((x) => !x.fund)
+    return { gefunden: [mit.filter((x) => x.richtig).length, mit.length], alarm: [ohne.filter((x) => !x.richtig).length, ohne.length] }
+  }
+  const auswertung = () => {
+    const v = zaehle(Z.test.vor); const n = zaehle(Z.test.nach)
+    const zeile = (name, k) => el('tr', {}, el('th', { scope: 'row' }, name), ...[v, n].map((x) => el('td', {}, `${x[k][0]} von${NB}${x[k][1]}`)))
+    const tafel = el('table', { class: 'vergleich' },
+      el('thead', {}, el('tr', {}, el('td'), el('th', { scope: 'col' }, 'Vortest'), el('th', { scope: 'col' }, 'Nachtest'))),
+      el('tbody', {}, zeile('Fehler gefunden', 'gefunden'), zeile('Fehlalarme', 'alarm')))
+    const verpasst = [...new Set(Z.test.nach.antworten.filter((x) => x.fund && !x.richtig && D.regeln[x.regel]).map((x) => x.regel))]
+    const teile = [tafel, el('p', { class: 'leise' }, 'Fehlalarm: ein richtiger Satz, in dem du einen Fehler sahst. Die Tests haben verschiedene Sätze und sind kurz; ein kleiner Unterschied kann Zufall sein.')]
+    if (verpasst.length) {
+      teile.push(el('p', {}, 'Im Nachtest verpasst:'), el('ul', { class: 'verpasst' }, ...verpasst.map((r) => el('li', {}, el('a', { class: 'id', href: `./#${r}` }, r), ' ', html('span', {}, D.regeln[r].titel)))))
+    }
+    return teile
+  }
   const zeigeTestkasten = () => {
     const { vor, nach } = Z.test; const n = D.test.A.length
     const zeige = vor?.bis || !gespielt()
@@ -99,9 +118,10 @@
     const welcher = vor?.bis ? 'Nachtest' : 'Vortest'
     $('testkasten-titel').textContent = nach?.bis ? 'Vor- und Nachtest' : welcher
     b.textContent = `${(vor?.bis ? nach : vor)?.antworten?.length ? 'Weiter im' : 'Zum'} ${welcher}`
-    $('testkasten-text').textContent = nach?.bis ? `Gemacht am ${datum(vor.bis)} und am ${datum(nach.bis)}. Ausgewertet wird noch nicht.`
-      : !vor?.bis ? `${n}${NB}Sätze, bevor du die erste Aufgabe löst. Ohne Auflösung, ausgewertet wird noch nicht.`
+    $('testkasten-text').textContent = nach?.bis ? `Gemacht am ${datum(vor.bis)} und am ${datum(nach.bis)}.`
+      : !vor?.bis ? `${n}${NB}Sätze, bevor du die erste Aufgabe löst. Ohne Auflösung; das Ergebnis steht nach dem Nachtest hier.`
         : stufe ? `${n}${NB}neue Sätze, ohne Auflösung.` : `Vortest gemacht am ${datum(vor.bis)}. Der Nachtest kommt nach dem ersten Abzeichen.`
+    $('testkasten-ergebnis').replaceChildren(...(nach?.bis ? auswertung() : []))
   }
   const zeigeUebersicht = (ziel) => {
     runde = null
@@ -219,7 +239,8 @@
     if (runde.art === 'test') {
       runde.t.bis = Date.now(); sichern()
       kopf(runde.wann === 'vor' ? 'Vortest' : 'Nachtest')
-      return hinsehen(buehne('Fertig', el('p', {}, runde.wann === 'vor' ? 'Jetzt die Fächer. Der Nachtest kommt nach dem ersten Abzeichen.' : 'Danke. Ausgewertet wird noch nicht; die Antworten kannst du in der Übersicht herunterladen.'),
+      return hinsehen(buehne('Fertig', ...(runde.wann === 'vor' ? [el('p', {}, 'Jetzt die Fächer. Der Nachtest kommt nach dem ersten Abzeichen.')]
+        : [el('div', { class: 'ergebnis' }, ...auswertung()), el('p', {}, 'Das Ergebnis steht auch in der Übersicht. Dort kannst du die Antworten herunterladen; gesendet wird nichts.')]),
         el('div', { class: 'tun' }, knopf('Zu den Fächern', () => zeigeUebersicht(document.querySelector('.stufe')), { class: 'knopf haupt-knopf' }))))
     }
     const { f, s, neu, daneben } = runde

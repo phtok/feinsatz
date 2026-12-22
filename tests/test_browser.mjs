@@ -214,9 +214,21 @@ async function setzerlehre () {
   await s.click('#hinaus')
 
   // Nachtest mit dem andern Bogen, Antworten als Datei
+  soll('Ergebnis erst nach dem Nachtest', !await s.locator('.vergleich').count() && /das Ergebnis|nachtest/i.test(await s.textContent('#testkasten')))
   await s.click('text=Zum Nachtest')
-  await saetze('nach', 0, n)
+  // Einen Fehler übersehen, einmal falscher Alarm: Treffer und Fehlalarme stehen getrennt
+  const t = (await stand()).test.nach; let verpasst = null; let alarm = false
+  for (let i = 0; i < n; i++) {
+    const x = D.test[t.bogen][t.reihe[i]]; const stimmt = s.getByRole('button', { name: 'Stimmt so' })
+    if (x.t.length && !verpasst) { verpasst = x.r; await stimmt.press('Enter') } else if (!x.t.length && !alarm) { alarm = true; await s.locator('.stueck').first().press('Enter') } else await (x.t.length ? s.locator('.stueck').nth(x.t[0]) : stimmt).press('Enter')
+  }
+  const tafel = () => s.locator('.vergleich:visible tbody tr').allInnerTexts().then((z) => z.map((x) => x.replace(/\s+/g, ' ').trim()))
+  const fehlerSaetze = D.test.A.filter((x) => x.t.length).length; const ohneFehler = n - fehlerSaetze
+  const tafelSoll = [`Fehler gefunden ${fehlerSaetze} von ${fehlerSaetze} ${fehlerSaetze - 1} von ${fehlerSaetze}`, `Fehlalarme 0 von ${ohneFehler} 1 von ${ohneFehler}`]
+  soll('Ergebnis am Ende', (await tafel()).join('|') === tafelSoll.join('|'), await tafel())
+  soll('verpasste Regel verlinkt', await s.locator('.verpasst a:visible').getAttribute('href') === `./#${verpasst}`)
   await s.click('text=Zu den Fächern')
+  soll('Ergebnis in der Übersicht', (await tafel()).join('|') === tafelSoll.join('|'), await tafel())
   const [liste] = await Promise.all([s.waitForEvent('download'), s.click('#test-sichern')])
   const test = JSON.parse(readFileSync(await liste.path(), 'utf8')).test
   soll('Antworten beider Tests', test.nach.bis && test.vor.bogen !== test.nach.bogen && test.nach.antworten.length === n, test)

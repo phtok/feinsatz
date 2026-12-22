@@ -20,6 +20,9 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           fetch-depth: 0
+      - name: Versionswechsel
+        # Ändert die neue Fassung Geschütztes, das die letzte in Ruhe liess: kein Tag
+        run: python3 wirksamkeit/versionswechsel.py --pflicht
       - name: Tags setzen
         # Je Version der erste Commit auf main (erste Elternlinie), der sie
         # trägt; fehlende Tags werden nachgesetzt, v<haupt> zeigt auf die neueste.
