@@ -123,7 +123,11 @@ async function setzerlehre () {
 
   // Lehrling: Falsches kommt nach zwei anderen wieder und bleibt vorgemerkt
   await stufe('ST', 0).press('Enter')
-  const satz = () => s.locator('.fassung[data-ok="true"] [aria-hidden]').textContent().then((t) => D.aufgaben.find((a) => a.ri === t)?.r)
+  // Beide Fassungen: ST02 und ST11 haben dieselbe richtige
+  const satz = async () => {
+    const [ri, f] = await Promise.all(['true', 'false'].map((ok) => s.locator(`.fassung[data-ok="${ok}"] [aria-hidden]`).textContent()))
+    return D.aufgaben.find((a) => a.ri === ri && a.f === f)?.r
+  }
   const [, vorher] = await zahl(); const regel = await satz()
   await waehlen(false)
   soll('eine Aufgabe mehr', (await zahl())[1] === vorher + 1)
@@ -208,8 +212,9 @@ async function setzerlehre () {
     await s.mouse.up()
     soll('Ziehen verschiebt', (await lage()).b[z] === ziel[z], { z, ziel, da: (await lage()).b })
   })
-  // Kürzer: das erste Wort der nächsten Zeile antippen; länger: das letzte, das hinaufsoll
-  await loesen((z, b, ziel) => s.locator(`.wort[data-wort="${ziel[z] < b[z] ? ziel[z] : ziel[z] - 1}"]`).click())
+  // Kürzer: das erste Wort der nächsten Zeile antippen; länger: das letzte, das hinaufsoll,
+  // höchstens aus der Zeile darunter, denn ein Wort rückt nur um eine Zeile hinauf
+  await loesen((z, b, ziel) => s.locator(`.wort[data-wort="${ziel[z] < b[z] ? ziel[z] : Math.min(ziel[z], b[z + 1]) - 1}"]`).click())
   soll('Zeilenfall geschafft', !!(await stand()).stufen.MA0)
   await s.click('#hinaus')
 
