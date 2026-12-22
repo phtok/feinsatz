@@ -21,7 +21,7 @@
    kopiert oder vorliest, bekommt ihn unverändert. Ohne Skript bricht der
    Browser um wie bisher. Gemessen wird am echten Satz (Range über einer
    einzeiligen Probe des Absatzes), nicht mit Canvas. Bei jeder
-   Breitenänderung wird neu gerechnet.
+   Breitenänderung und beim Aufklappen von <details> wird neu gerechnet.
 
      <script src="umbruch.js" defer data-absaetze="main p"></script>
 
@@ -124,6 +124,9 @@
       links.push(k.length ? Math.min(...k.map((q) => q.left)) : NaN)
       rechts.push(k.length ? Math.max(...k.map((q) => q.right)) : NaN)
     }
+    // Die erste Zeile beginnt am Rand des Absatzes, nicht erst beim Text: Innenabstand
+    // und Rahmen einer Marke am Anfang zählen mit
+    links[0] = Math.min(links[0], probe.getBoundingClientRect().left + parseFloat(st.paddingLeft))
     probe.remove()
     if (links.some(isNaN)) return
     const n = w.length
@@ -213,6 +216,10 @@
   const start = () => {
     absaetze = [...document.querySelectorAll(ABSAETZE)]
     neu()
+    // Zugeklapptes lässt sich nicht messen: gerechnet wird beim Aufklappen
+    document.addEventListener('toggle', (e) => {
+      if (e.target.open) for (const p of absaetze) if (e.target.contains(p)) setze(p)
+    }, true)
     addEventListener('resize', () => { cancelAnimationFrame(takt); takt = requestAnimationFrame(neu) })
   }
   const bereit = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()

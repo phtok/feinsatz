@@ -26,6 +26,8 @@
 // Übersprungene Messungen (MA02, MA03 bei text-wrap: balance oder pretty)
 // nennt der Bericht am Ende mit ihrer Zahl.
 //
+// Zugeklappte <details> misst das Satzbild aufgeklappt.
+//
 // Ausnahmen: data-feinsatz="aus" oder data-umbruch="frei" auf dem Element
 // oder einem Vorfahren (alle ausser MA04, MA08); data-rand="frei" und
 // seitlich scrollbare Bereiche (MA04). Einzelne Regeln abwählen: --ohne MA05.
@@ -381,6 +383,11 @@ for (const rel of liste) {
       await seite.goto(`${hier}/${rel}`, { waitUntil: 'load', timeout: 30000 })
       await seite.evaluate(() => document.fonts.ready.then(() =>
         new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))))
+      // Zugeklapptes aufklappen: gemessen wird, was Leser nach dem Klick sehen
+      await seite.evaluate(() => {
+        for (const d of document.querySelectorAll('details')) { d.removeAttribute('name'); d.open = true }
+        return new Promise(r => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 50))
+      })
       const messung = await seite.evaluate(MESSEN, { max: MAX, rand: RAND, ohne: OHNE, durchschuss: DURCHSCHUSS,
                                                      leiter: TRENNLEITER, klein: KLEIN })
       const funde = messung.funde
