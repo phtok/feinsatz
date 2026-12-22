@@ -8,7 +8,9 @@
 // Übernehmen, Lassen und Kopieren tun, was sie sagen; ‹Hausstil› schreibt dieselbe
 // Datei wie `feinsatz profil`; umbruch.js räumt die Mängel des Vergleichs weg;
 // die Versuche zeigen, was der Kern urteilt, auch per Tastatur, und der Sichtmodus
-// ändert weder Text noch Umbruch.
+// ändert weder Text noch Umbruch. Setzerlehre: alle vier Übungen, auch per
+// Tastatur, mit Ziehen und mit Antippen; Falsches kommt wieder; Abzeichen,
+// Gautschbrief, Vor- und Nachtest; dasselbe ohne localStorage.
 //
 //   npm install --no-save playwright-core@1.63.0 pyodide@<Version aus vercel.json>
 
@@ -39,8 +41,9 @@ soll('Weiterleitung', VERCEL.rewrites[0].destination === `https://cdn.jsdelivr.n
 const server = createServer((req, res) => {
   const weg = decodeURIComponent(req.url.split('?')[0])
   const pyodide = weg.startsWith(`/pyodide/${FASSUNG}/`)
-  const datei = pyodide ? join(WURZEL, 'node_modules/pyodide', weg.split('/').pop())
+  let datei = pyodide ? join(WURZEL, 'node_modules/pyodide', weg.split('/').pop())
     : join(WURZEL, 'seite', weg === '/' ? 'index.html' : weg)
+  if (VERCEL.cleanUrls && !extname(weg) && existsSync(`${datei}.html`)) datei += '.html'
   if (!existsSync(datei) || statSync(datei).isDirectory()) return res.writeHead(404).end()
   res.writeHead(200, { ...KOPF, 'content-type': TYPEN[extname(datei)] || 'application/octet-stream' })
   res.end(readFileSync(datei))
@@ -71,6 +74,178 @@ const pruefe = async (text, sprache) => {
   await seite.fill('#text', text)
   await seite.click('#pruefen-knopf')
   await seite.waitForFunction(() => !document.getElementById('ergebnis').hidden && !document.querySelector('.veraltet') && !document.getElementById('lage').textContent, null, { timeout: 60000 })
+}
+
+/* Setzerlehre: spielt sie durch, wie jemand es täte */
+async function setzerlehre () {
+  const oeffnen = async (vorab) => {
+    const u = await browser.newContext({ locale: 'de-CH', viewport: { width: 1000, height: 900 }, reducedMotion: 'reduce' })
+    u.on('request', (r) => anfragen.push(r.url()))
+    await u.route((x) => !x.href.startsWith(hier), (r) => r.abort())
+    if (vorab) await u.addInitScript(vorab)
+    const s = await u.newPage()
+    s.setDefaultTimeout(8000)
+    s.on('pageerror', (e) => fehler.push(`Skriptfehler im Spiel: ${e.message}`))
+    await s.goto(`${hier}setzerlehre`, { waitUntil: 'load' })
+    return s
+  }
+  const s = await oeffnen()
+  const D = JSON.parse(await s.locator('#lehre-daten').textContent())
+  const fach = Object.fromEntries(D.familien.map((f) => [f.id, f]))
+  const stufe = (f, n, wo = s) => wo.locator(`[data-familie="${f}"][data-stufe="${n}"]`)
+  const stand = () => s.evaluate(() => JSON.parse(localStorage.getItem('feinsatz-setzerlehre')))
+  const aendern = async (tun) => { await s.evaluate(`(() => { const Z = JSON.parse(localStorage.getItem('feinsatz-setzerlehre')); (${tun})(Z); localStorage.setItem('feinsatz-setzerlehre', JSON.stringify(Z)) })()`); await s.reload({ waitUntil: 'load' }) }
+  const urteil = (ok, wo = s) => wo.locator('.urteil', { hasText: ok ? 'Richtig.' : 'Falsch, kommt wieder.' }).waitFor()
+  const weiter = async (wo = s) => {
+    soll('Fokus auf Weiter', await wo.evaluate(() => document.activeElement.textContent) === 'Weiter')
+    await wo.keyboard.press('Enter')
+  }
+  const waehlen = async (ok, wo = s) => { await wo.locator(`.fassung[data-ok="${ok}"]`).press('Enter'); await urteil(ok, wo); await weiter(wo) }
+  const zahl = async (wo = s) => (await wo.textContent('#spiel-zahl')).split(' von ').map(Number)
+
+  // Vortest: keine Auflösung, unterbrochen und fortgesetzt
+  const saetze = async (wann, von, bis) => {
+    for (let i = von; i < bis; i++) {
+      const t = (await stand()).test[wann]; const { t: stellen } = D.test[t.bogen][t.reihe[i]]
+      soll('Test ohne Auflösung', t.antworten.length === i && !await s.locator('.aufloesung, .da, .daneben').count(), t)
+      await (stellen.length ? s.locator('.stueck').nth(stellen[0]) : s.getByRole('button', { name: 'Stimmt so' })).press('Enter')
+    }
+  }
+  const n = D.test.A.length
+  await s.click('#testkasten-knopf')
+  await saetze('vor', 0, 3)
+  await s.reload({ waitUntil: 'load' })
+  await s.click('text=Weiter im Vortest')
+  await saetze('vor', 3, n)
+  await s.click('text=Zu den Fächern')
+  const vor = (await stand()).test.vor
+  soll('Vortest', vor.bis && vor.antworten.length === n && vor.antworten.every((x) => x.richtig), vor)
+
+  // Lehrling: Falsches kommt nach zwei anderen wieder und bleibt vorgemerkt
+  await stufe('ST', 0).press('Enter')
+  const satz = () => s.locator('.fassung[data-ok="true"] [aria-hidden]').textContent().then((t) => D.aufgaben.find((a) => a.ri === t)?.r)
+  const [, vorher] = await zahl(); const regel = await satz()
+  await waehlen(false)
+  soll('eine Aufgabe mehr', (await zahl())[1] === vorher + 1)
+  await waehlen(true); await waehlen(true)
+  soll('Falsches kommt wieder', await satz() === regel, `${await satz()} statt ${regel}`)
+  const vorgemerkt = (await stand()).wieder[`0:${regel}`]
+  soll('vorgemerkt auf morgen', Math.abs(vorgemerkt.am - Date.now() - 864e5) < 6e4, vorgemerkt)
+  await s.click('#hinaus')
+  soll('Fokus zurück im Fach', await s.evaluate(() => document.activeElement.dataset.familie) === 'ST')
+  soll('heute nichts zu wiederholen', await s.isHidden('#wiederkasten'))
+  await aendern('(Z) => { for (const w of Object.values(Z.wieder)) w.am = 1 }')
+  await s.click('#wieder-knopf')
+  await waehlen(true)
+  const w2 = (await stand()).wieder[`0:${regel}`]
+  soll('dann in drei Tagen', w2.fach === 1 && Math.abs(w2.am - Date.now() - 3 * 864e5) < 6e4, w2)
+  await s.click('#hinaus')
+
+  // Eine ganze Stufe bis zum Abzeichen
+  const schaffen = async (f, wo = s) => {
+    await stufe(f, 0, wo).press('Enter')
+    while (await wo.locator('.fassung').count()) await waehlen(true, wo)
+  }
+  await schaffen('LI')
+  soll('Abzeichen', /Spatium/.test(await s.textContent('#aufgabe h2')) && (await stand()).stufen.LI0, await s.textContent('#aufgabe'))
+  await s.click('#hinaus')
+  soll('Abzeichen in Worten', await stufe('LI', 0).getAttribute('aria-label') === `Lehrling, ${fach.LI.titel}: geschafft, Spatium`, await stufe('LI', 0).getAttribute('aria-label'))
+
+  // Geselle: die Stelle, die der Kern beim Bau gefunden hat; daneben zeigt sie
+  await stufe('ST', 1).click()
+  const suche = async () => { const t = (await s.locator('.stueck > [aria-hidden]').allTextContents()).join('').replaceAll('⏎', ''); return D.aufgaben.find((a) => a.t && a.f.replaceAll('\n', '') === t) }
+  let a = await suche()
+  await s.locator('.stueck').nth(a.t[0]).press('Enter')
+  await urteil(true); await weiter()
+  a = await suche()
+  await s.click('text=Lösung zeigen')
+  await urteil(false)
+  soll('Lösung am Ort', await s.locator('.stueck.da').count() === a.t.length && !await s.getByText('Lösung zeigen').count())
+  await s.click('#hinaus')
+
+  // Meister: der Kern meldet, was falsch ist; still reicht nicht, wenn die Regel es anders setzt
+  await stufe('AZ', 2).click()
+  a = D.aufgaben[(await s.inputValue('#setzfeld').then((f) => fach.AZ.stufen[2].find((i) => D.aufgaben[i].f === f)))]
+  const kern = async (text) => {
+    if (text != null) await s.fill('#setzfeld', text)
+    await s.locator('#setzfeld').press('Control+Enter')
+    await s.waitForFunction(() => { const k = document.querySelector('#kernstand'); return !k || /Kern/.test(k.textContent) }, null, { timeout: 60000 })
+  }
+  await kern()
+  soll('Kern meldet die Regel', (await s.textContent('#kernstand')).includes('Der Kern meldet:'), await s.textContent('#kernstand'))
+  await kern('Gut.')
+  soll('grün, aber anders', await s.textContent('#kernstand') === 'Der Kern meldet nichts, die Regel setzt es anders.')
+  await s.fill('#setzfeld', ''); await s.getByRole('button', { name: 'geschütztes Leerzeichen', exact: true }).click()
+  soll('Zeichen aus dem Kasten', await s.inputValue('#setzfeld') === NB)
+  await s.fill('#setzfeld', a.ri); await s.locator('#setzfeld').press('Control+Enter')
+  await urteil(true); await weiter()
+  await s.click('#hinaus')
+
+  // Zeilenfall: Pfeiltasten, Ziehen, Antippen; der Text bleibt derselbe
+  const lage = () => s.evaluate(() => { const k = document.querySelector('.kolumne'); return { b: k.raetsel.enden(), ziel: k.raetsel.bestes, zu: !!document.querySelector('.urteil') } })
+  const kolumne = () => s.evaluate(() => [...document.querySelectorAll('.kolumne .worte')].map((z) => z.textContent).join(' '))
+  const loesen = async (schritt) => {
+    const text = await kolumne()
+    soll('Rätsel hat Mängel', await s.locator('.meldungen li:not(.gut)').count() > 0)
+    for (let i = 0; i < 30; i++) {
+      const { b, ziel, zu } = await lage()
+      const z = b.findIndex((x, k) => x !== ziel[k])
+      if (zu || z < 0) break
+      await schritt(z, b, ziel)
+    }
+    await urteil(true)
+    soll('Text bleibt', await kolumne() === text)
+    await weiter()
+  }
+  const griff = (z) => s.locator('.griff').nth(z)
+  await stufe('MA', 0).click()
+  await loesen((z, b, ziel) => griff(z).press(ziel[z] < b[z] ? 'ArrowLeft' : 'ArrowRight'))
+  await loesen(async (z, b, ziel) => {
+    const k = await griff(z).boundingBox(); const y = k.y + k.height / 2
+    const hin = ziel[z] < b[z] ? -1 : 1
+    await s.mouse.move(k.x + 6, y); await s.mouse.down()
+    for (let d = 6; d < 500 && (await lage()).b[z] !== ziel[z]; d += 6) await s.mouse.move(k.x + 6 + hin * d, y)
+    await s.mouse.up()
+    soll('Ziehen verschiebt', (await lage()).b[z] === ziel[z], { z, ziel, da: (await lage()).b })
+  })
+  // Kürzer: das erste Wort der nächsten Zeile antippen; länger: das letzte, das hinaufsoll
+  await loesen((z, b, ziel) => s.locator(`.wort[data-wort="${ziel[z] < b[z] ? ziel[z] : ziel[z] - 1}"]`).click())
+  soll('Zeilenfall geschafft', !!(await stand()).stufen.MA0)
+  await s.click('#hinaus')
+
+  // Nachtest mit dem andern Bogen, Antworten als Datei
+  await s.click('text=Zum Nachtest')
+  await saetze('nach', 0, n)
+  await s.click('text=Zu den Fächern')
+  const [liste] = await Promise.all([s.waitForEvent('download'), s.click('#test-sichern')])
+  const test = JSON.parse(readFileSync(await liste.path(), 'utf8')).test
+  soll('Antworten beider Tests', test.nach.bis && test.vor.bogen !== test.nach.bogen && test.nach.antworten.length === n, test)
+
+  // Gautschbrief: erst, wenn in jedem Fach das Spatium steht
+  soll('Brief noch zu', await s.isHidden('#brief'))
+  await aendern(`(Z) => { for (const f of ${JSON.stringify(Object.keys(fach))}) if (f !== 'LI') Z.stufen[f + 0] = 1; delete Z.stufen.LI0; Z.ok = [] }`)
+  await schaffen('LI')
+  await s.click('text=Zum Gautschbrief')
+  soll('Fokus auf dem Namen', await s.evaluate(() => document.activeElement.id) === 'brief-name')
+  await s.keyboard.type('Zoé Muster')
+  const [brief] = await Promise.all([s.waitForEvent('download'), s.click('#brief-laden')])
+  const bild = readFileSync(await brief.path())
+  soll('Brief als Bild', brief.suggestedFilename() === 'gautschbrief.png' && bild.subarray(1, 4).toString() === 'PNG' && bild.readUInt32BE(16) === 1080 && bild.length > 20000, bild.length)
+  soll('Brief in Worten', /Zoé Muster hat die Setzerlehre bestanden/.test(await s.getAttribute('#brief-bild', 'aria-label')))
+  await s.click('#loeschen')
+  soll('Löschen fragt nach', Object.keys((await stand()).stufen).length > 0)
+  await s.click('#loeschen')
+  soll('gelöscht', !Object.keys((await stand()).stufen).length && await s.isHidden('#brief'))
+
+  // Ohne localStorage: gleich spielbar, und die Seite sagt, was gilt
+  const o = await oeffnen(() => Object.defineProperty(window, 'localStorage', { get () { throw new DOMException('zu', 'SecurityError') } }))
+  soll('sagt, dass nichts bleibt', /speichert nichts/.test(await o.textContent('#speicher')))
+  await schaffen('LI', o)
+  await o.click('#hinaus')
+  soll('ohne Speicher gemerkt', await stufe('LI', 0, o).evaluate((b) => b.classList.contains('voll')))
+
+  const draussen = anfragen.filter((u) => !u.startsWith(hier) && !/^(data|blob):/.test(u) && !u.startsWith('https://rsa.saetzerei.com/schrift/'))
+  soll('Spiel ohne Anfrage nach draussen', !draussen.length, draussen)
 }
 
 try {
@@ -256,6 +431,8 @@ try {
   // Die Stelle in der Vorschau führt zur Regel, auch per Tastatur
   await seite.locator('#vorschau a', { hasText: '„' }).press('Enter')
   soll('Klick zur Regel', seite.url().endsWith('#AZ01'), seite.url())
+
+  await setzerlehre()
 } catch (e) {
   fehler.push(String(e.message || e).split('\n').slice(0, 12).join(' | '))
 } finally {

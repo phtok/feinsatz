@@ -174,8 +174,9 @@ Was aus einer Meldung wird: [RUECKMELDUNG.md](RUECKMELDUNG.md).
 Die Regeln stehen in `feinsatz/regeln/regeln.json`: je ID, Ring, Sprachen (BCP 47), Beleg, Beispiele falsch/richtig, prüfbar, empfohlene Korrektur (`reparierbar`) und, wo der Prüfer heute anders handelt, was er tut (`heute`). Jedes Beispiel ist ein Test; zu jeder Regel, die der Kern prüft, stehen mindestens drei falsche und drei richtige Fassungen. Jede Regel-ID ist im Profil allein abwählbar; wo eine nur mit einer anderen geht, nennt das Lexikon sie.
 
 - `LEXIKON.md`: alle Regeln lesbar, erzeugt mit `feinsatz lexikon`
-- [fein.saetzerei.com](https://fein.saetzerei.com): dasselbe als Website, durchsuchbar nach ID, Titel, Beispiel und Zeichen (`10kg`, `U+202F`, ein eingefügtes Zeichen); `seite/`, erzeugt mit `python3 werkzeuge/seite.py` (Vorlage `werkzeuge/seite.html`). Die Seite prüft sich selbst: Fliesstext und richtige Beispiele ohne Fund, jedes falsche Beispiel mit Fund; Zeilenmass, Umbruch, Rand und Durchschuss im eigenen Satzbild. Vercel liefert `seite/` aus, jeder Merge auf `main` geht live
+- [fein.saetzerei.com](https://fein.saetzerei.com): dasselbe als Website, durchsuchbar nach ID, Titel, Beispiel und Zeichen (`10kg`, `U+202F`, ein eingefügtes Zeichen); `seite/`, erzeugt mit `python3 werkzeuge/seite.py` (Vorlagen `werkzeuge/seite.html` und `werkzeuge/setzerlehre.html`, gemeinsamer Stil `werkzeuge/grund.css`). Die Seite prüft sich selbst: Fliesstext und richtige Beispiele ohne Fund, jedes falsche Beispiel mit Fund; Zeilenmass, Umbruch, Rand und Durchschuss im eigenen Satzbild. Vercel liefert `seite/` aus, jeder Merge auf `main` geht live
 - **Ausprobieren**: sechs Versuche im Lexikon (Leerzeichen, Striche, Anführung, Laufweite, Ligatur, magisches Viereck) und der Umbruch im Vergleich. Fassungen und Urteile kommen aus der Regeldatei und vom Kern (`werkzeuge/versuche.py`), nichts ist von Hand bewertet; ‹¶› zeigt die unsichtbaren Zeichen
+- **[Setzerlehre](https://fein.saetzerei.com/setzerlehre)**: das Lernspiel. Fassung wählen, Fehler finden, selbst setzen, Zeilen umbrechen; je Fach drei Stufen, Falsches kommt nach 1, 3 und 7 Tagen wieder, am Ende der Gautschbrief als Bild. Die Aufgaben kommen aus den Beispielen der Regeldatei (`werkzeuge/lehre.py`; der Bau bricht ab, wenn der Kern eines nicht belegt), die Bewertung vom Kern und von `umbruch.js`. Vor- und Nachtest ohne Auflösung. Kein Konto; der Stand bleibt im Browser
 - **Prüfen im Browser**: `seite/kern/` ist der Kern der Kommandozeile, Byte für Byte, ausgeführt mit Pyodide (`werkzeuge/pruefer.js`). Der Text bleibt im Browser; die Kopfzeilen in `seite/vercel.json` lassen Verbindungen nur zur eigenen Adresse zu. Pyodide kommt über eine Weiterleitung dieser Adresse; neue Fassung: `seite/vercel.json`, `werkzeuge/pruefer.js` und `.github/workflows/pruefen.yml`
 - `feinsatz regel ST01`: eine Regel erklären
 - `docs/typopo.md`: Abgleich mit [typopo](https://github.com/surfinzap/typopo)
@@ -196,7 +197,7 @@ feinsatz lexikon --pruefen
 python3 werkzeuge/seite.py --pruefen
 python3 tests/test_satzbild.py # Satzbild: Prüflinge falsch und richtig (Node, playwright-core)
 node browser/satzbild.mjs seite --netz --check   # Website: Familie MA im eigenen Satzbild
-node tests/test_browser.mjs     # ‹Prüfen›, ‹Hausstil› und Umbruchvergleich auf der Website (playwright-core, pyodide)
+node tests/test_browser.mjs     # ‹Prüfen›, ‹Hausstil›, Umbruchvergleich und Setzerlehre auf der Website (playwright-core, pyodide)
 ```
 
 **Versionen:** Wer veröffentlicht, erhöht die Version in `feinsatz/__init__.py`, `.claude-plugin/plugin.json` und `browser/package.json`. Nach dem Merge und grünen Prüfungen setzt `.github/workflows/version.yml` den Tag `v<version>` und schiebt `v0` nach; `@v0` ist damit immer der neueste geprüfte Stand.

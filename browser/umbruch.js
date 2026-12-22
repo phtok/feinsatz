@@ -12,7 +12,8 @@
 
      Cliffhanger  kleines Wort am Zeilenende, die nächste Zeile endet
                   links davon (Wortliste wie im Satzbild, MA09)
-     Nase         eine Zeile steht nach beiden Seiten deutlich hinaus
+     Nase         eine Zeile ragt deutlich über beide Nachbarinnen hinaus (MA16)
+     Kerbe        eine Zeile springt deutlich hinter beide zurück
      Stapel       dasselbe Wort an drei Zeilenanfängen oder -enden
                   übereinander (MA11)
      Ausgang      Schlusszeile kürzer als ein Drittel der Spalte
@@ -28,6 +29,8 @@
      <script src="umbruch.js" defer data-absaetze="main p"></script>
 
    Wer einen Absatz selbst ändert, rechnet ihn mit feinsatzUmbruch.setze(p) neu.
+   feinsatzUmbruch.spalte(messen(p), Breite).bewerten(Enden) sagt zu jedem anderen
+   Umbruch desselben Absatzes, was er kostet und welche Mängel er hat.
 
    Ausgenommen: Absätze mit text-wrap: balance, data-umbruch="frei",
    contenteditable, mit Blöcken oder gesetztem <br> darin. Leerzeichen in nowrap/pre und geschützte bleiben im Wort. */
@@ -92,23 +95,11 @@
     p.normalize()
   }
 
-  function setze (p) {
-    aufheben(p)
-    if (p.isContentEditable || p.closest('[data-umbruch="frei"]')) return
+  /* Linke und rechte Kante jedes Worts, gemessen auf einer Zeile: eine unsichtbare
+     Probe des Absatzes ohne Umbruch. So zählen Innenabstände und Wortzwischenräume,
+     wie der Browser sie setzt. */
+  function messen (p, w = woerter(p)) {
     const st = getComputedStyle(p)
-    if ((st.textWrap || '').includes('balance') || !p.offsetParent) return
-    // Nur fliessender Text: keine Blöcke und kein gesetztes <br> im Absatz
-    if (p.querySelector('br') || [...p.querySelectorAll('*')].some((k) => {
-      const d = getComputedStyle(k).display
-      return !(d.startsWith('inline') || d === 'contents' || d === 'none')
-    })) return
-    const w = woerter(p)
-    if (w.length < 3) return
-    // Eine Spur Luft für Innenabstände an Zeilenanfang und -ende (Code-Spannen)
-    const L = p.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight) - 0.3 * parseFloat(st.fontSize)
-    if (L <= 0) return
-    // Gemessen auf einer Zeile: eine unsichtbare Probe des Absatzes ohne Umbruch.
-    // So zählen Innenabstände und Wortzwischenräume, wie der Browser sie setzt.
     const probe = p.cloneNode(true)
     probe.removeAttribute('id')
     probe.setAttribute('aria-hidden', 'true')
@@ -136,19 +127,19 @@
     // und Rahmen einer Marke am Anfang zählen mit
     links[0] = Math.min(links[0], probe.getBoundingClientRect().left + parseFloat(st.paddingLeft))
     probe.remove()
-    if (links.some(isNaN)) return
-    const n = w.length
-    const breiteW = w.map((x, k) => rechts[k] - links[k])
-    const breite = (i, j) => rechts[j - 1] - links[i]
-    if (breite(0, n) <= L || breiteW.some((b) => b > L)) return
-    const kleinW = w.map((x) => istKlein(p, x.text))
+    if (links.some(isNaN)) return null
+    return { klein: w.map((x) => istKlein(p, x.text)), rein: w.map((x) => rein(x.text)), links, rechts }
+  }
 
-    const reinW = w.map((x) => rein(x.text))
-    // Drei Zeilen q–a, a–b, b–c: gleiches Wort an allen Anfängen oder Enden
-    const stapel = (q, a, b, c) => {
-      const gleich = (x, y, z) => reinW[x] && reinW[x] === reinW[y] && reinW[x] === reinW[z]
-      return gleich(q, a, b) || gleich(a - 1, b - 1, c - 1)
-    }
+  /* Der gemessene Absatz in einer Spalte der Breite L. Zeilen stehen als Folge
+     ihrer Enden: [4, 9, 12] heisst Wörter 0–3, 4–8, 9–11. null, wenn nichts
+     umbricht oder ein Wort nicht in die Spalte passt. */
+  function spalte (m, L) {
+    const { links, rechts } = m
+    const n = links.length
+    const breiteW = links.map((x, k) => rechts[k] - x)
+    const breite = (i, j) => rechts[j - 1] - links[i]
+    if (breite(0, n) <= L || breiteW.some((b) => b > L)) return null
 
     const enden = []
     for (let a = 0; a < n; a++) {
@@ -157,9 +148,14 @@
       enden.push(e.reverse()) // längste zuerst: gierig vorn
     }
     const s = SCHWELLE * L
+    // Drei Zeilen q–a, a–b, b–c: gleiches Wort an allen Anfängen oder Enden
+    const stapel = (q, a, b, c) => {
+      const gleich = (x, y, z) => m.rein[x] && m.rein[x] === m.rein[y] && m.rein[x] === m.rein[z]
+      return gleich(q, a, b) || gleich(a - 1, b - 1, c - 1)
+    }
     // Cliffhanger: Grundpreis plus Überhang über die nächste Zeile
     const klippe = (a, b, c) => {
-      if (!kleinW[b - 1] || breite(b, c) >= breite(a, b) - breiteW[b - 1]) return 0
+      if (!m.klein[b - 1] || breite(b, c) >= breite(a, b) - breiteW[b - 1]) return 0
       return KLIPPE + LOCH * (breite(a, b) - breite(b, c)) / L
     }
     const nase = (q, a, b, c) => {
@@ -167,49 +163,107 @@
       const db = breite(a, b) - breite(b, c)
       return Math.sign(da) === Math.sign(db) && Math.abs(da) > s && Math.abs(db) > s
     }
+    // Loch: Die Zeile bricht früher als der gierige Umbruch. Es kostet,
+    // was sie gegenüber ihm verschenkt, ein grosses überproportional:
+    // lieber ein kleines Wort weiterschieben als eine halbe Zeile leeren.
+    const loch = (a, b) => {
+      if (b >= enden[a][0]) return 0
+      const f = (breite(a, enden[a][0]) - breite(a, b)) / L
+      return LOCH * f * (1 + 4 * f)
+    }
+    const hauch = (a, b, t) => 1e-3 * (L - breite(a, b)) / L * Math.pow(0.5, t)
+    // Zeile t (a–b) ist zu, die nächste reicht bis c; q ist der Anfang der Zeile davor, sonst −1
+    const schritt = (q, a, b, c, t) => {
+      let kosten = ZEILE + hauch(a, b, t) + klippe(a, b, c) + loch(a, b)
+      if (q >= 0 && c < n && nase(q, a, b, c)) kosten += 1
+      if (q >= 0 && stapel(q, a, b, c)) kosten += STAPEL
+      return kosten
+    }
+    const ausgang = (a) => a > 0 && breite(a, n) < AUSGANG * L ? 2 : 0
+
     // Kosten sind nur die Mängel, keine Glättung. Bei Gleichstand gewinnt,
     // was dem gierigen Umbruch am nächsten liegt (ein Hauch je Lücke, vorn mehr).
-    const best = new Map()
-    const key = (q, a, b) => (q + 1) * 1e8 + a * 1e4 + b
-    let stufe = []
-    for (const b of enden[0]) { const k = key(-1, 0, b); best.set(k, { kosten: ZEILE, p: -1, a: 0, b, von: null }); stufe.push(k) }
-    const hauch = (a, b, t) => 1e-3 * (L - breite(a, b)) / L * Math.pow(0.5, t)
-    let ziel = null
-    let t = 0
-    while (stufe.length) {
-      const naechste = []
-      for (const k of stufe) {
-        const z = best.get(k)
-        if (z.b === n) {
-          const kosten = z.kosten + (z.a > 0 && breite(z.a, n) < AUSGANG * L ? 2 : 0)
-          if (!ziel || kosten < ziel.kosten) ziel = { kosten, z }
-          continue
-        }
-        for (const c of enden[z.b]) {
-          let kosten = z.kosten + ZEILE + hauch(z.a, z.b, t) + klippe(z.a, z.b, c)
-          // Loch: Die Zeile bricht früher als der gierige Umbruch. Es kostet,
-          // was sie gegenüber ihm verschenkt, ein grosses überproportional:
-          // lieber ein kleines Wort weiterschieben als eine halbe Zeile leeren.
-          if (z.b < enden[z.a][0]) {
-            const f = (breite(z.a, enden[z.a][0]) - breite(z.a, z.b)) / L
-            kosten += LOCH * f * (1 + 4 * f)
+    const bestes = () => {
+      const best = new Map()
+      const key = (q, a, b) => (q + 1) * 1e8 + a * 1e4 + b
+      let stufe = []
+      for (const b of enden[0]) { const k = key(-1, 0, b); best.set(k, { kosten: ZEILE, p: -1, a: 0, b, von: null }); stufe.push(k) }
+      let ziel = null
+      let t = 0
+      while (stufe.length) {
+        const naechste = []
+        for (const k of stufe) {
+          const z = best.get(k)
+          if (z.b === n) {
+            const kosten = z.kosten + ausgang(z.a)
+            if (!ziel || kosten < ziel.kosten) ziel = { kosten, z }
+            continue
           }
-          if (z.p >= 0 && c < n && nase(z.p, z.a, z.b, c)) kosten += 1
-          if (z.p >= 0 && stapel(z.p, z.a, z.b, c)) kosten += STAPEL
-          const k2 = key(z.a, z.b, c)
-          const alt = best.get(k2)
-          if (!alt || kosten < alt.kosten) {
-            if (!alt) naechste.push(k2)
-            best.set(k2, { kosten, p: z.a, a: z.b, b: c, von: z })
+          for (const c of enden[z.b]) {
+            const kosten = z.kosten + schritt(z.p, z.a, z.b, c, t)
+            const k2 = key(z.a, z.b, c)
+            const alt = best.get(k2)
+            if (!alt || kosten < alt.kosten) {
+              if (!alt) naechste.push(k2)
+              best.set(k2, { kosten, p: z.a, a: z.b, b: c, von: z })
+            }
           }
         }
+        stufe = naechste
+        t++
       }
-      stufe = naechste
-      t++
+      if (!ziel) return null
+      const b = []
+      for (let z = ziel.z; z; z = z.von) b.unshift(z.b)
+      return b
     }
-    if (!ziel) return
-    const b = []
-    for (let z = ziel.z; z; z = z.von) b.unshift(z.b)
+    const gierig = () => {
+      const b = []
+      for (let a = 0; a < n; a = enden[a][0]) b.push(enden[a][0])
+      return b
+    }
+    /* Dieselbe Rechnung für einen fremden Umbruch: Kosten und Mängel je Zeile */
+    const bewerten = (b) => {
+      const maengel = []
+      let kosten = ZEILE
+      b.forEach((ende, t) => {
+        const a = t ? b[t - 1] : 0
+        const q = t > 1 ? b[t - 2] : t ? 0 : -1
+        if (ende === n) {
+          kosten += ausgang(a)
+          if (ausgang(a)) maengel.push({ zeile: t, art: 'ausgang' })
+          return
+        }
+        const c = b[t + 1]
+        kosten += schritt(q, a, ende, c, t)
+        if (klippe(a, ende, c)) maengel.push({ zeile: t, art: 'klippe', wort: ende - 1 })
+        if (q >= 0 && c < n && nase(q, a, ende, c)) maengel.push({ zeile: t, art: breite(a, ende) > breite(q, a) ? 'nase' : 'kerbe' })
+        if (q >= 0 && stapel(q, a, ende, c)) maengel.push({ zeile: t, art: 'stapel' })
+        if (loch(a, ende) > ZEILE) maengel.push({ zeile: t, art: 'loch' })
+      })
+      return { kosten, maengel }
+    }
+    return { n, breite, enden, bestes, gierig, bewerten }
+  }
+
+  function setze (p) {
+    aufheben(p)
+    if (p.isContentEditable || p.closest('[data-umbruch="frei"]')) return
+    const st = getComputedStyle(p)
+    if ((st.textWrap || '').includes('balance') || !p.offsetParent) return
+    // Nur fliessender Text: keine Blöcke und kein gesetztes <br> im Absatz
+    if (p.querySelector('br') || [...p.querySelectorAll('*')].some((k) => {
+      const d = getComputedStyle(k).display
+      return !(d.startsWith('inline') || d === 'contents' || d === 'none')
+    })) return
+    const w = woerter(p)
+    if (w.length < 3) return
+    // Eine Spur Luft für Innenabstände an Zeilenanfang und -ende (Code-Spannen)
+    const L = p.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight) - 0.3 * parseFloat(st.fontSize)
+    if (L <= 0) return
+    const m = messen(p, w)
+    const b = m && spalte(m, L)?.bestes()
+    if (!b) return
     // Von hinten, damit die Stellen in einem Textknoten gültig bleiben
     for (let i = b.length - 2; i >= 0; i--) {
       const vor = w[b[i] - 1]
@@ -221,7 +275,7 @@
     }
   }
 
-  window.feinsatzUmbruch = { setze, woerter, istKlein, rein, SCHWELLE }
+  window.feinsatzUmbruch = { setze, woerter, messen, spalte, istKlein, rein, SCHWELLE }
 
   let absaetze = []
   let breiteVorher = 0
