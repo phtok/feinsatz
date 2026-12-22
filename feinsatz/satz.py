@@ -446,31 +446,30 @@ def _kodieren(s, fmt):
 
 
 # ------------------------------------------------------------------ Flicken
-_ANKER, _FENSTER = 6, 12
+_ANKER, _FENSTER = (6, 4, 3), 12   # kürzere Anker nur, wo Eingriffe dicht stehen
 
 
 def _unterschiede(a, b):
     """Geänderte Stellen zwischen a und b als (i1, i2, j1, j2); linear in der
     Zeilenlänge, difflib nur als Rückfall für ein Stück ohne Anker."""
+    def anker(i, j, laenge):
+        for summe in range(1, 2 * _FENSTER + 1):
+            for da in range(max(0, summe - _FENSTER), min(summe, _FENSTER) + 1):
+                ka, kb = i + da, j + summe - da
+                if ka > la or kb > lb:
+                    continue
+                if (a[ka:ka + laenge] == b[kb:kb + laenge]
+                        and (min(la - ka, lb - kb) >= laenge or la - ka == lb - kb)):
+                    return da, summe - da
+        return None
+
     aus, i, j, la, lb = [], 0, 0, len(a), len(b)
     while i < la and j < lb:
         if a[i] == b[j]:
             i += 1
             j += 1
             continue
-        treffer = None
-        for summe in range(1, 2 * _FENSTER + 1):
-            for da in range(max(0, summe - _FENSTER), min(summe, _FENSTER) + 1):
-                db = summe - da
-                ka, kb = i + da, j + db
-                if ka > la or kb > lb:
-                    continue
-                if (a[ka:ka + _ANKER] == b[kb:kb + _ANKER]
-                        and (min(la - ka, lb - kb) >= _ANKER or la - ka == lb - kb)):
-                    treffer = (da, db)
-                    break
-            if treffer:
-                break
+        treffer = next((t for t in (anker(i, j, n) for n in _ANKER) if t), None)
         if treffer is None:
             for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a[i:], b[j:], autojunk=False).get_opcodes():
                 if op != "equal":

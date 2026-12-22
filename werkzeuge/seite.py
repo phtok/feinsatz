@@ -22,11 +22,21 @@ sys.path.insert(0, str(WURZEL))
 
 from feinsatz import __version__  # noqa: E402
 from feinsatz import zahlen as zl  # noqa: E402
-from feinsatz.satz import Satz  # noqa: E402
+from feinsatz.satz import Satz, _unterschiede  # noqa: E402
+from feinsatz.vorschau import anwenden, eingriffe  # noqa: E402
 
 REGELN = WURZEL / "feinsatz" / "regeln" / "regeln.json"
 UMBRUCH = WURZEL / "browser" / "umbruch.js"
 ZIEL = WURZEL / "seite"
+# Was die Seite ausliefert, Byte für Byte aus der Quelle: Ziel in seite/ → Quelle.
+# kern/ ist der Kern der Kommandozeile; pruefer.js führt ihn im Browser aus.
+KOPIEN = {
+    "regeln.json": REGELN,
+    "umbruch.js": UMBRUCH,
+    "pruefen.js": WURZEL / "werkzeuge" / "pruefen.js",
+    "pruefer.js": WURZEL / "werkzeuge" / "pruefer.js",
+    **{f"kern/{n}": WURZEL / "feinsatz" / n for n in ("__init__.py", "kern.py", "satz.py", "vorschau.py")},
+}
 ADRESSE = "https://fein.saetzerei.com"
 QUELLE = "https://github.com/phtok/feinsatz"
 
@@ -55,6 +65,22 @@ NAMEN.update({
     "\u00d7": "Malzeichen", "\u00b0": "Grad", "\u2030": "Promille", "%": "Prozent", "\u00a7": "Paragraf",
     "/": "Schrägstrich", "\u20ac": "Euro",
 })
+# Leserkapitel: mehrere Regeln, eine Frage. Die Probe zeigt sie in einer
+# Spalte zum Ziehen, links wie getippt, rechts wie der Kern sie setzt; die
+# Funde der Probe müssen zu den genannten Regeln gehören.
+KAPITEL = [
+    ("Zahl und Einheit zusammenhalten", ["ZE01", "ZE02"],
+     "Der Koffer wiegt 23 kg und der Rucksack 9kg, bis Bern sind es 118 km, davon 40 km zu Fuss."),
+    ("Abkürzungen zusammenhalten", ["AB01", "AB02", "AB06"],
+     "Mitbringen, was man braucht, z. B. ein Lineal, d. h. ein Typometer, u.a. auch eine Lupe."),
+    ("Nummer und Zahl zusammenhalten", ["AB03", "ZA09"],
+     "Mehr dazu auf S. 12 und in Abb. 4, die Ausnahme regelt § 5 und für Vereine Art. 60 im Anhang."),
+    ("Datum und Uhrzeit zusammenhalten", ["ZA07", "ZE08"],
+     "Die Lesung vom 7. Mai ist auf den 12. Juni verlegt, sie beginnt um 19:30 Uhr im grossen Saal."),
+    ("Der Strich bleibt am Zeilenende", ["ST01", "ST11"],
+     "Das Stück - ein Fragment - dauert lange – doch niemand geht - so gut – so genau ist es gesetzt."),
+]
+START = 'Am 7. Mai um 19:30 Uhr beginnt "Faust" - Eintritt 25 CHF.'
 # Wörter, unter denen man eine Regel sucht, ohne ihren Titel zu kennen
 SYNONYME = [
     ["anführung", "anführungszeichen", "gänsefüsschen", "gänsefüßchen", "quotes", "zitat", "guillemets"],
@@ -104,31 +130,19 @@ def datum(iso):
     return f"{t}.{NB}{MONATE[m - 1]} {j}"
 
 
-def sichtbar(s):
-    """Unsichtbares als Marke, für die Codeansicht unter einem Beispiel."""
+def sichtbar(s, alle=True):
+    """Unsichtbares als Marke in echter Breite; ohne ‹alle› bleibt der
+    gewöhnliche Wortzwischenraum unmarkiert."""
     aus = []
     for c in s:
-        if c in ZEICHEN:
+        if c == "\n":
+            aus.append('<span class="z z-nl">⏎</span><br>')
+        elif c in ZEICHEN and (alle or c != " "):
             k, t = ZEICHEN[c]
-            aus.append(f'<span class="z z-{k}" title="{t}">{e(c) if c != chr(9) else " "}</span>')
-        elif c == "\n":
-            aus.append('<span class="z z-nl" title="Zeilenende">⏎</span>')
+            aus.append(f'<span class="z z-{k}" title="{t}">{c if c != chr(9) else " "}</span>')
         else:
             aus.append(e(c))
     return "".join(aus)
-
-
-def unsichtbar_wichtig(*texte):
-    for s in texte:
-        if s is None:
-            continue
-        if any(c in ZEICHEN and c != " " for c in s) or "  " in s or "\n" in s or s != s.strip():
-            return True
-    return False
-
-
-def satz_html(s):
-    return e(s).replace("\n", "<br>")
 
 
 class Pruefung:
@@ -144,32 +158,72 @@ class Pruefung:
             self.fehler.append(f"{rid}: richtiges Beispiel {text!r} ({sprache}) meldet {f.rule}")
 
 
+def benannt(s):
+    """Eine geänderte Stelle in Worten: Zeichen mit Codepunkt und Namen."""
+    if not s:
+        return "nichts"
+    aus, wort = [], ""
+    for c in s + "\0":
+        name = ZEICHEN[c][1].replace(" U+", f"{NB}U+") if c in ZEICHEN else f"{NAMEN[c]}{NB}U+{ord(c):04X}" if c in NAMEN else None
+        if c == "\n":
+            name = "Zeilenende"
+        if name is None and c != "\0":
+            wort += c
+            continue
+        if wort:
+            aus.append(f"<code>{e(wort)}</code>")
+            wort = ""
+        if name:
+            zeichen = "" if c in ZEICHEN or c == "\n" or c in "\u00ad\ufeff" else f"<code>{e(c)}</code> "
+            aus.append(zeichen + e(name))
+    return ", ".join(dict.fromkeys(aus))
+
+
+def differenz(f, ri):
+    """(falsch, richtig, Wechsel): beide Fassungen mit markierter Differenz und
+    je geänderter Stelle, was da stand und was da steht."""
+    links, rechts, wechsel, i, j = [], [], [], 0, 0
+    for i1, i2, j1, j2 in _unterschiede(f, ri):
+        links.append(sichtbar(f[i:i1], False))
+        rechts.append(sichtbar(ri[j:j1], False))
+        links.append(f'<mark>{sichtbar(f[i1:i2]) or FEHLT}</mark>')
+        rechts.append(f'<mark>{sichtbar(ri[j1:j2]) or FEHLT}</mark>')
+        stelle = f[i1:i2] + ri[j1:j2]
+        # Benannt werden Zeichen; ersetzte Wörter (‹Zum Beispiel›) liest man selbst
+        if any(not c.isalnum() for c in stelle) and sum(c.isalnum() for c in stelle) < 2:
+            w = f"{benannt(f[i1:i2])} <span class=\"pfeil\">→</span> {benannt(ri[j1:j2])}"
+            if w not in wechsel:
+                wechsel.append(w)
+        i, j = i2, j2
+    links.append(sichtbar(f[i:], False))
+    rechts.append(sichtbar(ri[j:], False))
+    return "".join(links), "".join(rechts), wechsel
+
+
+FEHLT = '<span class="fehlt"></span>'
+
+
 def beispiel(r, b, pr):
+    """Falsch und richtig untereinander, die Differenz markiert und benannt."""
     sp = b["sprache"]
     eigen = sp not in ("de", "*")
     lang = f' lang="{e(sp)}"' if eigen else ""
-    teile = []
     f, ri = b.get("falsch"), b.get("richtig")
-    if f is not None:
-        teile.append(f'<del data-feinsatz="aus"{lang}>{satz_html(f)}</del>')
-    if f is not None and ri is not None:
-        teile.append('<span class="pfeil" aria-hidden="true">→</span>')
     if ri is not None:
-        if eigen:
-            pr.richtig(r["id"], ri, sp)
-            teile.append(f'<ins data-feinsatz="aus"{lang}>{satz_html(ri)}</ins>')
-        else:
-            teile.append(f"<ins>{satz_html(ri)}</ins>")
-    marke = f'<span class="land">{e(SPRACHE.get(sp, sp))}</span>' if eigen else ""
-    zeile = f'<div class="bsp-satz">{"".join(teile)}{marke}</div>'
-    if unsichtbar_wichtig(f, ri):
-        code = []
-        if f is not None:
-            code.append(f'<code class="falsch">{sichtbar(f)}</code>')
-        if ri is not None:
-            code.append(f'<code class="richtig">{sichtbar(ri)}</code>')
-        zeile += f'<div class="bsp-zeichen">{"".join(code)}</div>'
-    return f'<li class="bsp">{zeile}</li>'
+        pr.richtig(r["id"], ri, "de" if sp == "*" else sp)
+    wechsel = []
+    if f is not None and ri is not None:
+        links, rechts, wechsel = differenz(f, ri)
+    else:
+        links, rechts = sichtbar(f or "", False), sichtbar(ri or "", False)
+    teile = []
+    if f is not None:
+        teile.append(f'<div class="falsch"><dt>falsch</dt><dd data-feinsatz="aus"{lang}>{links}</dd></div>')
+    if ri is not None:
+        teile.append(f'<div class="richtig"><dt>richtig</dt><dd data-feinsatz="aus"{lang}>{rechts}</dd></div>')
+    marke = f'<p class="land">{e(SPRACHE.get(sp, sp))}</p>' if eigen else ""
+    namen = f'<ul class="wechsel">{"".join(f"<li>{w}</li>" for w in wechsel)}</ul>' if wechsel else ""
+    return f'<li class="bsp">{marke}<dl class="paar">{"".join(teile)}</dl>{namen}</li>'
 
 
 def belege(r, quellen):
@@ -228,24 +282,78 @@ def regel(r, d, pr):
     if r.get("nur_mit"):
         auto += ('<span class="heute">abwählbar nur mit '
                  + ", ".join(f'<a href="#{g}">{g}</a>' for g in r["nur_mit"]) + "</span>")
+    tun = AUTO_KURZ.get((h or {}).get("auto", [r["reparierbar"]])[0], "Urteil")
+    quellen = ", ".join(dict.fromkeys(b["quelle"] for b in r["beleg"]))
+    kurz = " · ".join(x for x in [RING[r["ring"]], stufe if stufe != "–" else "", tun if r["pruefbar"] != "nein" else "nicht prüfbar",
+                                  f"Beleg{NB}{e(quellen)}" if quellen else "unbelegt"] if x)
+    kapitel = [t for t, ids, _ in KAPITEL if r["id"] in ids]
     beispiele = [b[k] for b in r["beispiele"] for k in ("falsch", "richtig") if k in b]
     such = "\n".join([r["id"], r["titel"], r["regel"], r.get("hinweis") or "", r.get("messung") or "",
-                      *beispiele]).replace("`", "").lower()
+                      *kapitel, *beispiele]).replace("`", "").lower()
     return f"""
 <article class="regel" id="{r['id']}" data-ring="{r['ring']}" data-titel="{e(r['titel'].lower())}" data-such="{e(such)}">
-  <h3><a class="id" href="#{r['id']}">{r['id']}</a> <span class="titel">{text(r['titel'])}</span>{melden(r)}</h3>
+  <h4><a class="id" href="#{r['id']}">{r['id']}</a> <span class="titel">{text(r['titel'])}</span>{melden(r)}</h4>
   <p class="text">{text(r['regel'])}</p>
   {hinweis}
   {bsp}
-  <dl class="daten">
+  <details class="daten"><summary>{kurz}</summary><dl>
     <div><dt>Ring</dt><dd>{r['ring']}{NB}·{NB}{RING[r['ring']]}</dd></div>
     <div><dt>Stufe</dt><dd>{stufe}</dd></div>
     <div{' class="breit"' if '"heute"' in auto else ''}><dt>Korrektur</dt><dd>{auto}</dd></div>
     <div><dt>Prüfer</dt><dd>{pruefer(r)}</dd></div>
     <div><dt>Sprachen</dt><dd>{e(sprachen)}</dd></div>
     <div class="beleg"><dt>Beleg</dt><dd>{belege(r, d['quellen'])}</dd></div>
-  </dl>
+  </dl></details>
 </article>"""
+
+
+def spalte(probe, liste, neu):
+    """Die Probe als Spaltentext; jede betroffene Fügung (Wort vor und nach der
+    Stelle) in einer Spanne, damit die Seite sagen kann, welche reisst."""
+    aus, i = [], 0
+    versatz = 0
+    text = anwenden(probe, liste) if neu else probe
+    for a, b, ersatz in sorted(t for x in liste for t in x["teile"]):
+        if neu:
+            a, b, versatz = a + versatz, a + versatz + len(ersatz), versatz + len(ersatz) - (b - a)
+        while a > 0 and not text[a - 1].isspace():
+            a -= 1
+        while b < len(text) and not text[b].isspace():
+            b += 1
+        if a < i:
+            a = i
+        aus.append(e(text[i:a]))
+        aus.append(f'<span class="fuegung">{sichtbar(text[a:b], False) if neu else e(text[a:b])}</span>')
+        i = b
+    aus.append(e(text[i:]))
+    return "".join(aus)
+
+
+def kapitel(d, pr):
+    titel = {r["id"]: r["titel"] for r in d["regeln"]}
+    geprueft = {r["id"]: r["geprueft_von"] for r in d["regeln"]}
+    aus = []
+    for k, (name, ids, probe) in enumerate(KAPITEL):
+        liste = eingriffe(probe, "de")["eingriffe"]
+        gefunden = {f.rule for f in Satz(None, "de").pruefen(probe, "md")}
+        von = [{i, *geprueft[i]} for i in ids]   # manche Regel prüft eine andere mit (AB06 über AB02)
+        if not gefunden <= set().union(*von) or not all(gefunden & v for v in von):
+            pr.fehler.append(f"Kapitel ‹{name}›: die Probe meldet {sorted(gefunden)}, genannt sind {ids}")
+        pr.richtig(name, anwenden(probe, liste), "de")
+        regeln = "".join(f'<li><a class="id" href="#{i}">{i}</a> {text(titel[i])}</li>' for i in ids)
+        aus.append(f"""
+<details class="kapitel" name="kapitel"{" open" if k == 0 else ""}><summary>{e(name)}</summary>
+  <ul class="kapitel-regeln">{regeln}</ul>
+  <div class="probe">
+    <label for="breite-{k}">Spalte ziehen</label>
+    <input id="breite-{k}" type="range" min="7" max="14" step="0.25" value="11">
+    <div class="spalten">
+      <div class="spalte"><p class="spalte-titel">getippt</p><p class="satz" data-umbruch="frei" data-feinsatz="aus">{spalte(probe, liste, False)}</p><p class="stand" role="status"></p></div>
+      <div class="spalte"><p class="spalte-titel">gesetzt</p><p class="satz" data-umbruch="frei" data-feinsatz="aus">{spalte(probe, liste, True)}</p><p class="stand" role="status"></p></div>
+    </div>
+  </div>
+</details>""")
+    return "".join(aus)
 
 
 def absatz_md(quelle):
@@ -280,12 +388,12 @@ def erzeugen(d, pr):
                      + e(" · ".join(d["listen"]["einheiten_mehrdeutig"])) + "</p>")
         teile.append(f"""
 <section class="familie" id="{fam['id']}-familie">
-  <h2>{text(fam['titel'])} <span class="kuerzel">{fam['id']}</span></h2>
+  <h3>{text(fam['titel'])} <span class="kuerzel">{fam['id']}</span></h3>
   {text_f}
   {''.join(regel(r, d, pr) for r in rs)}
   {extra}
 </section>""")
-    anhang = "".join(f'<section class="anhang"><h2>{e(a["titel"])}</h2>{absatz_md(a["text"])}</section>'
+    anhang = "".join(f'<section class="anhang"><h3>{e(a["titel"])}</h3>{absatz_md(a["text"])}</section>'
                      for a in d.get("anhang", []))
     quellen = []
     for k, q in d["quellen"].items():
@@ -297,6 +405,15 @@ def erzeugen(d, pr):
         satz=e(zl.satz(d)), satz_meta=e(zl.satz(d).replace(NB, " ")),
         pruefung=e(zl.pruefung_text(z)), belege=e(zl.belege_text(z)),
         feinsatz=__version__, nav=nav,
+        kapitel=kapitel(d, pr), sprachen="".join(
+            f'<option value="{e(c)}"{" selected" if c == "de" else ""}>{e(SPRACHE[c])}</option>' for c in
+            ("de", "de-CH", "de-AT", "en", "en-GB", "fr", "fr-CH")),
+        pruefdaten=json.dumps({
+            "version": f"{__version__}-{d['version']}",
+            "marken": {c: k for c, (k, _) in ZEICHEN.items() if c != "\t"},
+            "namen": NAMEN,
+            "beispiel": {"text": START, **{sp: eingriffe(START, sp) for sp in ("de", "de-CH")}},
+        }, ensure_ascii=True).replace("<", "\\u003c"),
         namen=json.dumps({f"{ord(c):04X}": n for c, n in NAMEN.items()}, ensure_ascii=False),
         synonyme=json.dumps(SYNONYME, ensure_ascii=False), familien="".join(teile), anhang=anhang,
         quellen="".join(quellen), adresse=ADRESSE, quelle=QUELLE,
@@ -348,16 +465,15 @@ def main(argv=None):
         if not ziel.exists() or ziel.read_text(encoding="utf-8") != seite:
             print("seite/index.html ist veraltet: python3 werkzeuge/seite.py")
             rot = 1
-        if (ZIEL / "regeln.json").read_bytes() != REGELN.read_bytes():
-            print("seite/regeln.json ist veraltet: python3 werkzeuge/seite.py")
-            rot = 1
-        if not (ZIEL / "umbruch.js").exists() or (ZIEL / "umbruch.js").read_bytes() != UMBRUCH.read_bytes():
-            print("seite/umbruch.js ist veraltet: python3 werkzeuge/seite.py")
-            rot = 1
+        for name, quelle in KOPIEN.items():
+            if not (ZIEL / name).exists() or (ZIEL / name).read_bytes() != quelle.read_bytes():
+                print(f"seite/{name} ist veraltet: python3 werkzeuge/seite.py")
+                rot = 1
     else:
         ziel.write_text(seite, encoding="utf-8")
-        shutil.copyfile(REGELN, ZIEL / "regeln.json")
-        shutil.copyfile(UMBRUCH, ZIEL / "umbruch.js")
+        for name, quelle in KOPIEN.items():
+            (ZIEL / name).parent.mkdir(exist_ok=True)
+            shutil.copyfile(quelle, ZIEL / name)
         print(f"geschrieben: {ziel.relative_to(WURZEL)}")
         rot = 0
     for z in pr.fehler:

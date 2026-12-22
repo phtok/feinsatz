@@ -2,7 +2,7 @@
 
 **Typografie als Code.** Mikrotypografie prüfen und reparieren: Abstände, Striche, Anführung, Abkürzungen, Zahl und Einheit. Ohne Sprachmodell, mit einsehbaren Regeln und Belegen.
 
-Lexikon: **[fein.saetzerei.com](https://fein.saetzerei.com)**
+Im Browser prüfen und nachschlagen: **[fein.saetzerei.com](https://fein.saetzerei.com)**
 
 ```sh
 pip install git+https://github.com/phtok/feinsatz@v0
@@ -38,7 +38,7 @@ Was ein Fund bedeutet, beantworten vier Fragen, im Kern wie im Satzbild:
 
 Im Kern entscheidet, was der Prüfer darf: Was er sicher ändern kann, ist Tor. Im Satzbild, wo er nichts ändert, entscheidet die Stufe: Fehler und Warnung sind Tor, Hinweis nur Bericht.
 
-Dazu das abwählbare **Satzbild**: die Familie MA (Zeilenmass, Umbruch, Rand, Durchschuss, Sprache), im Browser gemessen (`browser/`). Gegen Cliffhanger rechnet `browser/umbruch.js` den Flattersatz, statt kleine Wörter zu binden.
+Dazu das abwählbare **Satzbild**: die Familie MA (Zeilenmass, Umbruch, Rand, Durchschuss, Sprache), im Browser gemessen (`browser/`). Gegen Cliffhanger rechnet `browser/umbruch.js` den Flattersatz, statt kleine Wörter zu binden. Zugeklappte `<details>` misst das Satzbild aufgeklappt.
 
 ## Einrichten
 
@@ -157,6 +157,7 @@ Die Regeln stehen in `feinsatz/regeln/regeln.json`: je ID, Ring, Sprachen (BCP 4
 
 - `LEXIKON.md`: alle Regeln lesbar, erzeugt mit `feinsatz lexikon`
 - [fein.saetzerei.com](https://fein.saetzerei.com): dasselbe als Website, durchsuchbar nach ID, Titel, Beispiel und Zeichen (`10kg`, `U+202F`, ein eingefügtes Zeichen); `seite/`, erzeugt mit `python3 werkzeuge/seite.py` (Vorlage `werkzeuge/seite.html`). Die Seite prüft sich selbst: Fliesstext und richtige Beispiele ohne Fund, jedes falsche Beispiel mit Fund; Zeilenmass, Umbruch, Rand und Durchschuss im eigenen Satzbild. Vercel liefert `seite/` aus, jeder Merge auf `main` geht live
+- **Prüfen im Browser**: `seite/kern/` ist der Kern der Kommandozeile, Byte für Byte, ausgeführt mit Pyodide (`werkzeuge/pruefer.js`). Der Text bleibt im Browser; die Kopfzeilen in `seite/vercel.json` lassen Verbindungen nur zur eigenen Adresse zu. Pyodide kommt über eine Weiterleitung dieser Adresse; neue Fassung: `seite/vercel.json`, `werkzeuge/pruefer.js` und `.github/workflows/pruefen.yml`
 - `feinsatz regel ST01`: eine Regel erklären
 - `docs/typopo.md`: Abgleich mit [typopo](https://github.com/surfinzap/typopo)
 
@@ -167,6 +168,7 @@ python3 tests/test_regeln.py   # Regeldatei und Beispiele
 python3 tests/test_check.py    # Regressionen
 python3 tests/test_tor.py      # leeres Projekt, Verstoss, Korrektur, Bericht
 python3 tests/test_schaden.py  # Schadensprobe: kein Eingriff erzeugt einen Fehler
+python3 tests/test_vorschau.py # Eingriffe der Vorschau: angewandt gleich fix
 python3 tests/test_plugin.py   # Plugin: Manifest, Starter, Hook, init --claude
 python3 tests/test_rueckmeldung.py  # melden und ausnahme, JSON, Fehlerfälle
 claude plugin validate .
@@ -174,6 +176,7 @@ feinsatz lexikon --pruefen
 python3 werkzeuge/seite.py --pruefen
 python3 tests/test_satzbild.py # Satzbild: Prüflinge falsch und richtig (Node, playwright-core)
 node browser/satzbild.mjs seite --netz --check   # Website: Familie MA im eigenen Satzbild
+node tests/test_browser.mjs     # ‹Prüfen› auf der Website (playwright-core, pyodide)
 ```
 
 **Versionen:** Wer veröffentlicht, erhöht die Version in `feinsatz/__init__.py`, `.claude-plugin/plugin.json` und `browser/package.json`. Nach dem Merge und grünen Prüfungen setzt `.github/workflows/version.yml` den Tag `v<version>` und schiebt `v0` nach; `@v0` ist damit immer der neueste geprüfte Stand.
