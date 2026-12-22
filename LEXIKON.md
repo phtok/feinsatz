@@ -2,10 +2,10 @@
 
 <!-- Erzeugt aus feinsatz/regeln/regeln.json mit `feinsatz lexikon`. Nicht von Hand ändern. -->
 
-Regeldatei 1.5.0, Stand 2026-12-20. Lexikon CC-BY-4.0, Prüfer MIT.
+Regeldatei 1.6.0, Stand 2026-12-22. Lexikon CC-BY-4.0, Prüfer MIT.
 
-103 Regeln für Zeichen, Abstände und Satzbild. Zu jeder Regel siehst du, was /feinsatz prüfen kann und wo dein Urteil gefragt ist.
-Prüfung: 70 prüft der Kern im Text, 10 das Satzbild im Browser, 23 bleiben Urteil. Belege, je Regel nach stärkster Art: 33 gelesen, 1 aus Sekundärquelle, 13 nur zitiert, 56 ohne Beleg.
+104 Regeln für Zeichen, Abstände und Satzbild. Zu jeder Regel siehst du, was /feinsatz prüfen kann und wo dein Urteil gefragt ist.
+Prüfung: 70 prüft der Kern im Text, 11 das Satzbild im Browser, 23 bleiben Urteil. Belege, je Regel nach stärkster Art: 33 gelesen, 1 aus Sekundärquelle, 13 nur zitiert, 57 ohne Beleg.
 
 Legende
 - **Stufe**: `F` Fehler · `W` Warnung · `H` Hinweis
@@ -190,6 +190,7 @@ Lesbarkeit ist nach Willberg und Forssman ein magisches Viereck aus Schrift, Zei
 | MA13 | Keine Trennung, die ein anderes Wort lesen lässt, auch wenn die Regeln sie erlauben: Ur-instinkt statt Urin-stinkt, Spar-gelder statt Spargel-der, be-inhalten statt bein-halten, Druck-erzeugnis statt Drucker-zeugnis. Im Zweifel an der Wortfuge trennen. *Solche Listen sind nie vollständig; sie wachsen mit dem, was auffällt.* | – | – | – | – | 3 | – | GFDS [Z] |
 | MA14 | In Spalten und auf Seiten steht die erste Zeile eines Absatzes nicht allein am Ende (Schusterjunge), die letzte nicht allein am Anfang der nächsten Spalte oder Seite (Hurenkind). In CSS: `orphans: 2; widows: 2`. *Im Fliesstext einer Webseite gibt es weder Spalte noch Seite; die Regel gilt für Druck, Spaltensatz und Paginierung.* | – | – | – | – | 3 | – | unbelegt |
 | MA15 | Titel, Zitate und kurze Zeilen brechen nach Sinneinheiten, nicht nur nach Platz: Was zusammen gelesen wird, steht auf einer Zeile. Ausgleichen (MA02) gibt die Form, den Sinn wählt das Auge. | – | – | – | – | 3 | – | unbelegt |
+| MA16 | Im Flattersatz ragt keine Zeile deutlich über die davor und die danach hinaus: Sie bildet eine Nase, und der Rand wird unruhig. *Ein leiser Wechsel von langen und kurzen Zeilen gehört zum Flattersatz, darum nur ein Hinweis. Abhilfe ist neu rechnen, nicht trennen.* Satzbild misst: Absätze im Flattersatz: eine Zeile, die um mehr als 4,5 % der Spalte länger ist als die davor und die danach. Die Schlusszeile zählt nicht als Nachbarin. Dasselbe Mass nimmt `umbruch.js`. | – | H | M | – | 1 | Satzbild | unbelegt |
 
 ## Umbruchschutz (UB)
 

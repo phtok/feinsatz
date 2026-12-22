@@ -83,7 +83,11 @@ im Repo (ohne `.gitignore`, `node_modules`, `dist`, `build`, `vendor`).
    Sprache, wenn sie aus dem Repo nicht hervorgeht (`<html lang>`, README).
 2. `feinsatz init --claude` trägt das Plugin zusätzlich in
    `.claude/settings.json` ein; wer das Repo öffnet, bekommt es angeboten.
-3. Danach einmal **Prüfen**. Mit `feinsatz.json` repariert der Hook des
+3. Hat das Haus eigene Entscheide (Anführung, Uhrzeit, was rot ist):
+   `feinsatz profil --fragen --sprache <Sprache>` zeigt acht Fragen mit
+   Satzproben. Nur fragen, was offen ist, dann `feinsatz profil --titel <Name>
+   --antwort frage=wahl` (`--antwort` je Frage); das Profil trägt sich in `feinsatz.json` ein.
+4. Danach einmal **Prüfen**. Mit `feinsatz.json` repariert der Hook des
    Plugins jede Datei, die Claude schreibt, still nach Ring 1.
 
 ### Fehlalarm

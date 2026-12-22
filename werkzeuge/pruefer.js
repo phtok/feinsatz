@@ -24,16 +24,17 @@ const bereit = (async () => {
 import json, sys
 sys.path.insert(0, "/kern")
 from feinsatz.vorschau import eingriffe
-lambda text, sprache: json.dumps(eingriffe(text, sprache))
+from feinsatz.satz import Profil
+lambda text, sprache, profil: json.dumps(eingriffe(text, sprache, profil=Profil.aus_daten(json.loads(profil)) if profil else None))
 `)
 })()
 bereit.then(() => postMessage({ bereit: true }), (e) => postMessage({ fehler: String(e.message || e) }))
 
-onmessage = async ({ data: { nr, text, sprache } }) => {
+onmessage = async ({ data: { nr, text, sprache, profil } }) => {
   let pruefen
   try { pruefen = await bereit } catch { return } // schon gemeldet
   try {
-    postMessage({ nr, ergebnis: JSON.parse(pruefen(text, sprache)) })
+    postMessage({ nr, ergebnis: JSON.parse(pruefen(text, sprache, profil || '')) })
   } catch (e) {
     postMessage({ nr, fehler: String(e.message || e).trim().split('\n').pop() })
   }

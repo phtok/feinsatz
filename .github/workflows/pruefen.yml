@@ -17,6 +17,7 @@ jobs:
       - run: python3 tests/test_check.py
       - run: python3 tests/test_tor.py
       - run: python3 tests/test_schaden.py
+      - run: python3 tests/test_hausstil.py
       - run: python3 tests/test_vorschau.py
       - run: python3 tests/test_plugin.py
       - run: python3 tests/test_rueckmeldung.py

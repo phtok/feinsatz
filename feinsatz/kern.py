@@ -149,6 +149,26 @@ def sprache(lang: str, quotes: str = "auto") -> dict:
     return {**d, **variante} if variante else d
 
 
+# Hausentscheide zum deutschen Satz (Profil, ‹sprachen›): Anführung und Uhrzeit
+# laufen wie in der genannten Sprache, alles übrige bleibt, wie es ist.
+ANFUEHRUNG = {"unten": ("de", "auto"), "innen": ("de", "guillemets"), "aussen": ("de-CH", "auto")}
+UHRZEIT = {"doppelpunkt": "de", "punkt": "de-CH"}
+_REGELN_ANFUEHRUNG = {"AZ01", "AZ02", "AZ04", "SZ10"}
+
+
+def _ist_deutsch(lang: str) -> bool:
+    return lang.split("-")[0] == "de"
+
+
+def satzsprache(lang: str, quotes: str = "auto", anfuehrung: Optional[str] = None) -> dict:
+    """Satzparameter einer Sprache, die Anführung (samt Klammern) nach Hausentscheid."""
+    sp = sprache(lang, quotes)
+    if not anfuehrung or not _ist_deutsch(lang):
+        return sp
+    wie = sprache(*ANFUEHRUNG[anfuehrung])
+    return {**sp, **{k: wie[k] for k in ("anfuehrung", "klammern_auf", "klammern_zu")}}
+
+
 # ---------------------------------------------------------------- Platzhalter
 _PH = re.compile(r"⟨([a-z_]+:)?([A-Za-z0-9_]+)⟩")
 
@@ -353,13 +373,22 @@ SONDER = {"gedankenstrich": "dash", "anfuehrung_doppelt": "dquotes", "anfuehrung
 
 
 # ---------------------------------------------------------------- Regelfabrik
-def make_rules(lang: str, narrow: str, quotes: str) -> list[Rule]:
+def make_rules(lang: str, narrow: str, quotes: str, anfuehrung: Optional[str] = None,
+               uhrzeit: Optional[str] = None) -> list[Rule]:
     """Die Prüfungen der Regeldatei für eine Sprache, in Laufreihenfolge.
-    Kennt die Regeldatei die Sprache nicht, nur die sprachneutralen."""
+    Kennt die Regeldatei die Sprache nicht, nur die sprachneutralen.
+    ‹anfuehrung› und ‹uhrzeit› (nur Deutsch) wählen die Prüfungen dazu wie in
+    der Sprache, deren Brauch sie folgen."""
     neutral = unterstuetzt(lang) is None
     NS = {"nnbsp": NNBSP, "nbsp": NBSP, "thin-wj": WJ + THIN + WJ}[narrow]
-    sp = sprache(lang, quotes)
+    sp = satzsprache(lang, quotes, anfuehrung)
     q = sp["anfuehrung"]
+    wie = {}
+    if _ist_deutsch(lang):
+        if anfuehrung:
+            wie.update(dict.fromkeys(_REGELN_ANFUEHRUNG, ANFUEHRUNG[anfuehrung][0]))
+        if uhrzeit:
+            wie["ZE08"] = UHRZEIT[uhrzeit]
     ctx = dict(REGELN["zeichen"])
     ctx.update(REGELN["bausteine"])
     ctx.update({"NS": NS, "Q1O": q[0], "Q1C": q[1], "Q2O": q[2], "Q2C": q[3],
@@ -367,7 +396,7 @@ def make_rules(lang: str, narrow: str, quotes: str) -> list[Rule]:
                 "PUNKT": sp["satzzeichen_ohne_abstand"]})
     R: list[Rule] = []
     for pr in REGELN["pruefungen"]:
-        if not gilt_fuer(lang, pr) or (neutral and sprachabhaengig(pr)):
+        if not gilt_fuer(wie.get(pr["regel"], lang), pr) or (neutral and sprachabhaengig(pr)):
             continue
         formats = set(pr["formate"]) if "formate" in pr else None
         verf = pr.get("verfahren")
@@ -408,9 +437,9 @@ def make_rules(lang: str, narrow: str, quotes: str) -> list[Rule]:
 # ---------------------------------------------------------------- Prüfmaschine
 class Checker:
     def __init__(self, lang="de", fmt="md", narrow="nnbsp", quotes="auto", fix_levels=("A",),
-                 only=None, skip=None):
+                 only=None, skip=None, anfuehrung=None, uhrzeit=None):
         self.lang, self.fmt = lang, fmt
-        self.rules = make_rules(lang, narrow, quotes)
+        self.rules = make_rules(lang, narrow, quotes, anfuehrung, uhrzeit)
         # Jede Regel-ID wirkt allein: eine Prüfung läuft, solange eine ihrer
         # IDs gilt; Funde einer abgewählten ID fallen weg und ändern nichts.
         self.only, self.skip = set(only or ()), set(skip or ())

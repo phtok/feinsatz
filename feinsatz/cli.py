@@ -3,6 +3,7 @@
   feinsatz check [pfad …]      Tor: Ring 1 prüfen, Exit 1 bei Fund (--hinweise, --alle: mehr zeigen)
   feinsatz fix [pfad …]        sichere Korrekturen schreiben
   feinsatz init [--claude]     feinsatz.json und CI-Vorlage anlegen; --claude: Plugin fürs Repo
+  feinsatz profil              Hausstil festlegen: acht Fragen, Ergebnis typo-profil.json
   feinsatz melden <datei>:<z>  Fund melden: vorausgefüllter Issue-Link, sendet nichts
   feinsatz ausnahme <datei>:<z> Fund ausnehmen: Eintrag in nie_melden, mit Grund
   feinsatz regel <ID>          eine Regel erklären
@@ -18,6 +19,7 @@ import sys
 from pathlib import Path
 
 from . import __version__
+from . import hausstil as hs
 from . import kern as mt
 from . import rueckmeldung as rm
 from .konfig import DATEI, VORLAGE, Konfig
@@ -186,6 +188,115 @@ def _claude_eintragen(datei: Path) -> None:
     print(f"eingetragen: Plugin feinsatz in {_rel(datei)}")
 
 
+# ------------------------------------------------------------------ profil
+def _wahl_zeigen(f, sprache, datei) -> None:
+    """Eine Frage mit ihren Fassungen: Nummer, Titel, Satzprobe, Grund, Wirkung."""
+    print(f"\n{f['titel']}", file=datei)
+    for i, w in enumerate(f["wahl"], 1):
+        x = hs.wirkung(f["id"], w["id"], sprache)
+        std = w["id"] == f["standard"][sprache]
+        print(f"  {i}  {w['titel']} ({f['id']}={w['id']}{', Standard' if std else ''})", file=datei)
+        print(f"     {mt.vis(x['neu'])}" + (f"  [{x['lage']['neu']}]" if "lage" in x else ""), file=datei)
+        print(f"     {w['grund']}", file=datei)
+        for r, alt, neu, folge in x["beispiele"][:3]:
+            was = "jetzt rot" if folge == "rot" else f"→ {mt.vis(neu)}" + (" (bleibt stehen)" if folge == "bleibt stehen" else "")
+            print(_farbe(f"     {r}: {mt.vis(alt)} {was}", GRAU), file=datei)
+        if len(x["beispiele"]) > 3:
+            print(_farbe(f"     … {len(x['beispiele'])} Beispiele der Regeldatei ändern sich", GRAU), file=datei)
+
+
+def _fragen(sprache, antworten) -> dict:
+    """Am Terminal fragen, was --antwort offen lässt; Enter nimmt den Standard."""
+    aus = dict(antworten)
+    for f in hs.FRAGEN:
+        if f["id"] in aus:
+            continue
+        _wahl_zeigen(f, sprache, sys.stderr)
+        ids = [w["id"] for w in f["wahl"]]
+        std = ids.index(f["standard"][sprache]) + 1
+        while True:
+            print(f"  Wahl [{std}]: ", end="", file=sys.stderr, flush=True)
+            zeile = sys.stdin.readline()
+            if not zeile:
+                raise hs.Fehler("abgebrochen; nichts geschrieben")
+            n = zeile.strip() or str(std)
+            if n in ids or n.isdecimal() and 1 <= int(n) <= len(ids):
+                aus[f["id"]] = n if n in ids else ids[int(n) - 1]
+                break
+            print(f"  1 bis {len(ids)}", file=sys.stderr)
+    return aus
+
+
+def _profil_eintragen(k, sprache, ziel: Path) -> None:
+    """Das Profil in eine vorhandene feinsatz.json eintragen, die noch keines nennt."""
+    if not k.quelle:
+        print(f"Noch keine {DATEI}: feinsatz init, dann \"profil\": \"{_rel(ziel)}\" eintragen")
+        return
+    d = json.loads(k.quelle.read_text(encoding="utf-8"))
+    pfad = Path(os.path.relpath(ziel, k.quelle.parent)).as_posix()
+    if "profil" in d:
+        if d["profil"] != pfad:
+            print(f"{_rel(k.quelle)} nennt schon ein anderes Profil; nicht geändert")
+        return
+    d["profil"] = pfad
+    d.setdefault("sprache", sprache)
+    k.quelle.write_text(rm.json_text(d), encoding="utf-8")
+    print(f"eingetragen: profil in {_rel(k.quelle)}")
+    if d["sprache"] != sprache:
+        print(f"{_rel(k.quelle)}: Sprache {d['sprache']}, der Hausstil gilt für {sprache}")
+
+
+def profil(a) -> int:
+    k = Konfig.finden(Path.cwd())
+    sprache = a.sprache or (k.sprache if k.sprache in hs.SPRACHEN else "de")
+    try:
+        hs.profil(sprache)
+        if a.fragen:
+            if a.json:
+                print(json.dumps([{"id": f["id"], "titel": f["titel"], "standard": f["standard"][sprache], "wahl": [
+                    {"id": w["id"], "titel": w["titel"], "grund": w["grund"], **hs.wirkung(f["id"], w["id"], sprache)}
+                    for w in f["wahl"]]} for f in hs.FRAGEN], ensure_ascii=False, indent=1))
+            else:
+                for f in hs.FRAGEN:
+                    _wahl_zeigen(f, sprache, sys.stdout)
+            return 0
+        antworten = {}
+        for x in a.antwort:
+            fid, gleich, wid = x.partition("=")
+            if not gleich:
+                raise hs.Fehler(f"--antwort braucht frage=wahl, nicht ‹{x}›")
+            hs.wahl(hs.frage(fid), wid)
+            antworten[fid] = wid
+        ziel = None if a.ausgabe == "-" else Path(a.ausgabe).resolve()
+        alt = None
+        if ziel and ziel.exists():
+            if not a.ueberschreiben:
+                raise hs.Fehler(f"{_rel(ziel)} gibt es schon; mit --ueberschreiben erneuern (Ausnahmen bleiben)")
+            alt = json.loads(ziel.read_text(encoding="utf-8"))
+        titel = a.titel
+        if sys.stdin.isatty() and not antworten:
+            titel = titel or rm.fragen("Name des Hauses: ")
+            antworten = _fragen(sprache, antworten)
+        elif not antworten:
+            raise hs.Fehler("Kein Terminal zum Fragen: feinsatz profil --fragen, dann --antwort frage=wahl")
+        neu = hs.profil(sprache, antworten, titel or (alt or {}).get("titel") or "Hausstil")
+        if alt is not None:
+            if not titel and "id" in alt:
+                neu["id"] = alt["id"]
+            neu = hs.erneuern(alt, neu, sprache)
+    except (hs.Fehler, json.JSONDecodeError) as e:
+        print(str(e), file=sys.stderr)
+        return 2
+    if ziel is None:
+        sys.stdout.write(rm.json_text(neu))
+        return 0
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    ziel.write_text(rm.json_text(neu), encoding="utf-8")
+    print(f"geschrieben: {_rel(ziel)} (Profil {neu['version']}, Regeldatei {neu['regeln']})")
+    _profil_eintragen(k, sprache, ziel)
+    return 0
+
+
 # ------------------------------------------------------------------ melden, ausnahme
 def _fehler(e, a) -> int:
     """Fehler beim Finden des Fundes: Text, bei mehreren Funden die Auswahl."""
@@ -306,6 +417,17 @@ def main(argv=None) -> int:
     p.add_argument("--ueberschreiben", action="store_true")
     p.add_argument("--claude", action="store_true", help="Plugin in .claude/settings.json eintragen")
     p.set_defaults(f=init)
+
+    p = sub.add_parser("profil", help="Hausstil festlegen: acht Fragen, Ergebnis typo-profil.json")
+    p.add_argument("--sprache", help="de, de-AT oder de-CH; sonst feinsatz.json oder de")
+    p.add_argument("--titel", help="Name des Hauses")
+    p.add_argument("--antwort", action="append", default=[], metavar="FRAGE=WAHL",
+                   help="eine Antwort, mehrfach; was fehlt, bleibt Standard, und es wird nicht gefragt")
+    p.add_argument("--ausgabe", default=hs.DATEINAME, help="Zieldatei; ‹-› schreibt auf die Standardausgabe")
+    p.add_argument("--fragen", action="store_true", help="nur die Fragen zeigen, mit Satzprobe und Wirkung")
+    p.add_argument("--json", action="store_true", help="mit --fragen: für Maschinen")
+    p.add_argument("--ueberschreiben", action="store_true", help="vorhandenes Profil erneuern; Ausnahmen bleiben")
+    p.set_defaults(f=profil)
 
     def fundziel(p):
         p.add_argument("ziel", help="<datei>:<zeile> oder <datei>:<zeile>:<spalte>")

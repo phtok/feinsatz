@@ -91,7 +91,15 @@ def bezuege():
         fehler.append(f"Satzbild meldet {g}, aber keine Regel nennt es in geprueft_von")
     # umbruch.js trägt die kleinen Wörter selbst (läuft ohne Regeldatei): gleich wie listen
     with open(UMBRUCH, encoding="utf-8") as f:
-        klein = dict(re.findall(r"^\s+([a-z]{2}): '([^']*)'", re.search(r"const KLEIN = \{(.*?)\n  \}", f.read(), re.S).group(1), re.M))
+        umbruch = f.read()
+    klein = dict(re.findall(r"^\s+([a-z]{2}): '([^']*)'", re.search(r"const KLEIN = \{(.*?)\n  \}", umbruch, re.S).group(1), re.M))
+    # ein Mass für die Nase (MA16): Satzbild, umbruch.js und Regeltext
+    with open(SATZBILD, encoding="utf-8") as f:
+        nase = re.search(r"const NASE = ([\d.]+)", f.read()).group(1)
+    schwelle = re.search(r"const SCHWELLE = ([\d.]+)", umbruch).group(1)
+    ma16 = next(r for r in REGELN["regeln"] if r["id"] == "MA16")
+    if nase != schwelle or f"{float(nase) * 100:g} %".replace(".", ",") not in ma16["messung"].replace("\u202f", " "):
+        fehler.append(f"MA16: Satzbild {nase}, umbruch.js {schwelle}, Regeltext {ma16['messung']!r}")
     listen = {k[len("kleine_woerter_"):]: v for k, v in REGELN["listen"].items() if k.startswith("kleine_woerter_")}
     if set(klein) != set(listen):
         fehler.append(f"umbruch.js kennt {sorted(klein)}, die Regeldatei {sorted(listen)}")

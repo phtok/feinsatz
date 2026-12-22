@@ -21,6 +21,8 @@
 //   MA10 Titel       Wort im Titel über zwei Zeilen getrennt
 //   MA11 Stapel      dasselbe Wort an drei Zeilenanfängen oder -enden
 //                    übereinander
+//   MA16 Nase        Zeile im Flattersatz, die um mehr als 4,5 % der Spalte über
+//                    die davor und die danach hinausragt (Mass wie umbruch.js)
 //
 // Stufen wie im Kern: F Fehler und W Warnung sind Tor, H Hinweis nur Bericht.
 // Übersprungene Messungen (MA02, MA03 bei text-wrap: balance oder pretty)
@@ -35,7 +37,10 @@
 // Zeilenwechsel im Absatz; jedes andere <br> nimmt den Absatz aus.
 //
 //   npx feinsatz-satzbild [ordner] [--max 75] [--rand 16] [--ohne MA02,MA05]
-//                         [--netz] [--check]
+//                         [--profil typo-profil.json] [--netz] [--check]
+//
+// --profil liest den Hausstil: ‹satzbild› (an, max, rand) und MA-Regeln in
+// ‹aus›; Schalter der Kommandozeile gehen vor.
 //
 // Ohne --check ein Bericht, mit --check ein Tor (Exit 1 bei Fund der Stufe F
 // oder W). Fremde Adressen (Schriften von einem CDN) bleiben gesperrt, ausser
@@ -57,10 +62,12 @@ const REGELN = {
   MA08: ['Sprache angegeben', 'F'],
   MA09: ['Cliffhanger', 'W'],
   MA10: ['Titel nicht trennen', 'W'],
-  MA11: ['Stapel', 'H']
+  MA11: ['Stapel', 'H'],
+  MA16: ['Nase', 'H']
 }
 const DURCHSCHUSS = [1.15, 1.7]
 const TRENNLEITER = 3
+const NASE = 0.045 // gleich SCHWELLE in umbruch.js (tests/test_regeln.py)
 // Kleine Wörter je Sprache (MA09) aus der Regeldatei: listen.kleine_woerter_<sprache>
 const KLEIN = (() => {
   const datei = new URL('../feinsatz/regeln/regeln.json', import.meta.url)
@@ -71,12 +78,26 @@ const KLEIN = (() => {
 })()
 
 const args = process.argv.slice(2)
-const MIT_WERT = ['--max', '--rand', '--ohne']
+const MIT_WERT = ['--max', '--rand', '--ohne', '--profil']
 const wert = (name, standard) => args.includes(name) ? args[args.indexOf(name) + 1] : standard
 const check = args.includes('--check')
 const netz = args.includes('--netz')
-const MAX = Number(wert('--max', 75))
-const RAND = Number(wert('--rand', 16))
+const PROFIL = (() => {
+  const datei = wert('--profil', '')
+  if (!datei) return {}
+  try {
+    return JSON.parse(readFileSync(datei, 'utf8'))
+  } catch (e) {
+    console.error(`--profil ${datei}: ${e.message}`)
+    process.exit(2)
+  }
+})()
+if (PROFIL.satzbild?.an === false) {
+  console.log(`○ Satzbild: im Profil ‹${PROFIL.id}› aus, nichts gemessen`)
+  process.exit(0)
+}
+const MAX = Number(wert('--max', PROFIL.satzbild?.max ?? 75))
+const RAND = Number(wert('--rand', PROFIL.satzbild?.rand ?? 16))
 const OHNE = wert('--ohne', '').split(',').map(s => s.trim().toUpperCase()).filter(Boolean)
 for (const id of OHNE) {
   if (!REGELN[id]) {
@@ -84,6 +105,8 @@ for (const id of OHNE) {
     process.exit(2)
   }
 }
+// Das Profil darf auch Regeln des Kerns abwählen; hier zählen die des Satzbilds
+for (const id of PROFIL.aus?.regeln ?? []) if (REGELN[id]) OHNE.push(id)
 const WURZEL = resolve(args.find((a, i) => !a.startsWith('--') && !MIT_WERT.includes(args[i - 1])) ?? '.')
 const ACHSEN = [{ tag: 'schmal', width: 375, height: 812 },
                 { tag: 'quer', width: 812, height: 375 },
@@ -130,7 +153,7 @@ function serviere (wurzel) {
 }
 
 // Läuft im Browser
-const MESSEN = ({ max, rand, ohne, durchschuss, leiter, klein }) => {
+const MESSEN = ({ max, rand, ohne, durchschuss, leiter, nase, klein }) => {
   const funde = []
   // Wo der Browser selbst ausgleicht (text-wrap), misst das Satzbild nicht: gezählt, nicht verschwiegen
   const uebersprungen = { MA02: 0, MA03: 0 }
@@ -193,7 +216,7 @@ const MESSEN = ({ max, rand, ohne, durchschuss, leiter, klein }) => {
     if (zeichen > max) funde.push({ regel: 'MA01', wo: wo(b), probe: `geschätzt ${zeichen} Zeichen: ${kurz(text)}` })
   }
 
-  // MA02, MA03, MA07, MA09, MA10, MA11 Umbruch; MA05 Durchschuss
+  // MA02, MA03, MA07, MA09, MA10, MA11, MA16 Umbruch; MA05 Durchschuss
   const fliesst = el => !el.querySelector('br:not(.umbruch)') && [...el.querySelectorAll('*')].every(k => {
     const d = getComputedStyle(k).display
     return d.startsWith('inline') || d === 'contents' || d === 'none'
@@ -303,6 +326,19 @@ const MESSEN = ({ max, rand, ohne, durchschuss, leiter, klein }) => {
         }
       }
     }
+    // MA16 nur im Flattersatz; die Schlusszeile endet, wo der Text endet, und zählt nicht als Nachbarin
+    if (an('MA16') && !/justify|center/.test(cs.textAlign)) {
+      const spalte = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
+      let weiteste = 0
+      let nr = 0
+      for (let i = 1; i < z.length - 2; i++) {
+        const ragt = breit[i] - Math.max(breit[i - 1], breit[i + 1])
+        if (ragt > nase * spalte && ragt > weiteste) { weiteste = ragt; nr = i + 1 }
+      }
+      if (nr) {
+        funde.push({ regel: 'MA16', wo: wo(el), probe: `Zeile ${nr} ragt ${Math.round(100 * weiteste / spalte)} % der Spalte hinaus: ${kurz(text)}` })
+      }
+    }
     if (an('MA05') && text.length >= 40) {
       const grad = parseFloat(cs.fontSize)
       let abstand = parseFloat(cs.lineHeight)
@@ -389,7 +425,7 @@ for (const rel of liste) {
         return new Promise(r => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 50))
       })
       const messung = await seite.evaluate(MESSEN, { max: MAX, rand: RAND, ohne: OHNE, durchschuss: DURCHSCHUSS,
-                                                     leiter: TRENNLEITER, klein: KLEIN })
+                                                     leiter: TRENNLEITER, nase: NASE, klein: KLEIN })
       const funde = messung.funde
       // je Seite einmal zählen (auf der schmalen Achse), nicht je Breite
       if (achse.tag === 'schmal') for (const id in uebersprungen) uebersprungen[id] += messung.uebersprungen[id]

@@ -10,6 +10,7 @@
     "$schema": {"type": "string"},
     "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
     "titel": {"type": "string"},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$", "description": "Fassung dieses Profils; das Haus erhöht sie, wenn sich ein Entscheid ändert"},
     "regeln": {"type": "string", "description": "Version der Regeldatei, gegen die das Profil geschrieben ist"},
     "schmal": {
       "type": "object", "required": ["zeichen", "grund"], "additionalProperties": false,
@@ -21,18 +22,30 @@
         "type": "object", "required": ["grund"], "additionalProperties": false,
         "properties": {
           "als": {"type": "string", "description": "Diese Sprache läuft mit den Satzparametern von …"},
+          "anfuehrung": {"enum": ["unten", "innen", "aussen"], "description": "Nur Deutsch: „…“, »…« oder «…», unabhängig vom Land"},
+          "uhrzeit": {"enum": ["doppelpunkt", "punkt"], "description": "Nur Deutsch: 14:30 Uhr oder 14.30 Uhr"},
           "ohne": {"$ref": "#/$defs/ids"},
           "grund": {"type": "string"}
         }
       }
     },
-    "tor": {"enum": ["A", "H"], "description": "Funde dieser Stufe sind rot"},
-    "bericht": {"enum": ["H", "M"], "description": "Funde dieser Stufe nur als Bericht"},
+    "tor": {"enum": ["A", "H"], "description": "Rot sind sichere Korrekturen (A) oder auch Vorschläge (H, samt A)"},
+    "bericht": {"enum": ["H", "M"], "description": "Was nicht rot ist, bis zu dieser Stufe als Hinweis"},
     "aus": {"$ref": "#/$defs/liste"},
     "aus_in_skripten": {"$ref": "#/$defs/liste"},
     "gedankenstrich": {
       "type": "object", "required": ["geviert_erlaubt", "grund"], "additionalProperties": false,
       "properties": {"geviert_erlaubt": {"type": "boolean"}, "meldung": {"type": "string"}, "grund": {"type": "string"}}
+    },
+    "satzbild": {
+      "type": "object", "required": ["grund"], "additionalProperties": false,
+      "description": "Für browser/satzbild.mjs --profil; Schalter in der Kommandozeile gehen vor",
+      "properties": {
+        "an": {"type": "boolean", "description": "false: Dieses Haus misst kein Satzbild"},
+        "max": {"type": "integer", "minimum": 30, "maximum": 120, "description": "Zeilenmass in Zeichen (MA01), sonst 75"},
+        "rand": {"type": "integer", "minimum": 0, "description": "Rand in Pixel (MA04), sonst 16"},
+        "grund": {"type": "string"}
+      }
     },
     "nie_melden": {
       "type": "array",

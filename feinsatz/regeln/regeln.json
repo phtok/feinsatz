@@ -1,7 +1,7 @@
 {
   "$schema": "./regeln.schema.json",
-  "version": "1.5.0",
-  "stand": "2026-12-20",
+  "version": "1.6.0",
+  "stand": "2026-12-22",
   "lizenz": {
     "lexikon": "CC-BY-4.0",
     "code": "MIT",
@@ -4124,6 +4124,27 @@
       "geprueft_von": [],
       "beleg": [],
       "beispiele": []
+    },
+    {
+      "id": "MA16",
+      "familie": "MA",
+      "titel": "Keine Nase",
+      "regel": "Im Flattersatz ragt keine Zeile deutlich über die davor und die danach hinaus: Sie bildet eine Nase, und der Rand wird unruhig.",
+      "ring": 1,
+      "sprachen": [
+        "*"
+      ],
+      "schwere": "H",
+      "reparierbar": "M",
+      "pruefbar": "ja",
+      "pruefer": "satzbild",
+      "geprueft_von": [
+        "MA16"
+      ],
+      "messung": "Absätze im Flattersatz: eine Zeile, die um mehr als 4,5\u202f% der Spalte länger ist als die davor und die danach. Die Schlusszeile zählt nicht als Nachbarin. Dasselbe Mass nimmt `umbruch.js`.",
+      "beleg": [],
+      "beispiele": [],
+      "hinweis": "Ein leiser Wechsel von langen und kurzen Zeilen gehört zum Flattersatz, darum nur ein Hinweis. Abhilfe ist neu rechnen, nicht trennen."
     }
   ],
   "pruefungen": [
@@ -4149,9 +4170,9 @@
       "regel": "SZ10",
       "schwere": "F",
       "auto": "A",
-      "meldung": "Zwei Kommas als Anführung → „",
+      "meldung": "Zwei Kommas als Anführung",
       "muster": ",,(?=[⟨L⟩\\d])",
-      "ersatz": "„",
+      "ersatz": "⟨Q1O⟩",
       "sprachen": [
         "de"
       ],
@@ -4164,7 +4185,7 @@
       "regel": "SZ10",
       "schwere": "F",
       "auto": "A",
-      "meldung": "Zwei Kommas als Anführung → „",
+      "meldung": "Zwei Kommas als Anführung",
       "muster": ",,(?=[⟨L⟩\\d])",
       "ersatz": "⟨Q1O⟩",
       "sprachen": [
@@ -4180,9 +4201,9 @@
       "regel": "SZ10",
       "schwere": "F",
       "auto": "A",
-      "meldung": "Zwei Apostrophe als Anführung → “",
+      "meldung": "Zwei Apostrophe als Anführung",
       "muster": "(?<=[⟨L⟩\\d.!?…])''",
-      "ersatz": "“",
+      "ersatz": "⟨Q1C⟩",
       "sprachen": [
         "de"
       ],
@@ -4195,7 +4216,7 @@
       "regel": "SZ10",
       "schwere": "F",
       "auto": "A",
-      "meldung": "Zwei Apostrophe als Anführung → “",
+      "meldung": "Zwei Apostrophe als Anführung",
       "muster": "(?<=[⟨L⟩\\d.!?…])''",
       "ersatz": "⟨Q1C⟩",
       "sprachen": [
@@ -4229,9 +4250,9 @@
       "regel": "AZ02",
       "schwere": "F",
       "auto": "A",
-      "meldung": "Englische Anführung “…” im deutschen Text → „…“",
+      "meldung": "Englische Anführung “…” im deutschen Text",
       "muster": "“([^“”„\\n]{1,600}?)”",
-      "ersatz": "„\\1“",
+      "ersatz": "⟨Q1O⟩\\1⟨Q1C⟩",
       "sprachen": [
         "de"
       ],
@@ -4244,9 +4265,9 @@
       "regel": "AZ02",
       "schwere": "F",
       "auto": "A",
-      "meldung": "Schließende englische Anführung ” nach „ → “",
+      "meldung": "Schließende englische Anführung ” nach „",
       "muster": "„([^“”„\\n]{1,600}?)”",
-      "ersatz": "„\\1“",
+      "ersatz": "⟨Q1O⟩\\1⟨Q1C⟩",
       "sprachen": [
         "de"
       ],
@@ -4259,9 +4280,9 @@
       "regel": "AZ02",
       "schwere": "F",
       "auto": "A",
-      "meldung": "Schließend gesetzte Anführung “ am Anfang → „",
+      "meldung": "Schließend gesetzte Anführung “ am Anfang",
       "muster": "(?:(?<=^)|(?<=[\\s(\\[–]))“(?=[⟨L⟩\\d])([^“„\\n]{1,600}?)“",
-      "ersatz": "„\\1“",
+      "ersatz": "⟨Q1O⟩\\1⟨Q1C⟩",
       "sprachen": [
         "de"
       ],
@@ -4884,7 +4905,7 @@
       "schwere": "F",
       "auto": "A",
       "meldung": "Kein Abstand nach öffnender Klammer/Anführung",
-      "muster": "([⟨AUF⟩])[ ⟨NBSP⟩]+(?=[^\\s⟨ZU⟩])",
+      "muster": "([⟨AUF⟩])(?<![\\w.!?…)][»«›‹“‘„‚])[ ⟨NBSP⟩]+(?=[^\\s⟨ZU⟩])",
       "ersatz": "\\1",
       "flags": [
         "M"

@@ -16,6 +16,9 @@ inputs:
   satzbild-ordner:
     description: Ordner mit den HTML-Seiten für das Satzbild
     default: "."
+  satzbild-profil:
+    description: Profil (typo-profil.json) fürs Satzbild, relativ zum Repo
+    default: ""
 runs:
   using: composite
   steps:
@@ -33,8 +36,9 @@ runs:
       shell: bash
       env:
         ORDNER: ${{ inputs.satzbild-ordner }}
+        PROFIL: ${{ inputs.satzbild-profil }}
       run: |
         cd "${{ github.action_path }}/browser"
         npm install --no-save --silent playwright-core@1
         npx --yes playwright@1 install --with-deps chromium-headless-shell >/dev/null
-        node satzbild.mjs "$GITHUB_WORKSPACE/$ORDNER" --check
+        node satzbild.mjs "$GITHUB_WORKSPACE/$ORDNER" ${PROFIL:+--profil "$GITHUB_WORKSPACE/$PROFIL"} --check

@@ -89,6 +89,24 @@ FAELLE = [
      "Am 7." + NB + "Mai um 19.30" + NN + "Uhr beginnt «Faust»" + NB + "– Eintritt 25" + NN + "CHF."),
     ("Programm de", "de", "md", 'Am 7. Mai um 19:30 Uhr beginnt "Faust" - Eintritt 25 CHF.',
      "Am 7." + NB + "Mai um 19:30" + NN + "Uhr beginnt „Faust“" + NB + "– Eintritt 25" + NN + "CHF."),
+    # Ein fremdes Paar: Sein Schlusszeichen sieht hier aus wie ein öffnendes (LZ04)
+    ("Schweizer Paar in de", "de", "md", "Er liest «Faust» und geht.\n", None),
+    ("deutsches Paar in en", "en", "md", "He reads „Faust“ and goes.\n", None),
+    ("deutsches Paar innen in de-CH", "de-CH", "md", "Er liest »Faust« und geht.\n", None),
+    ("öffnend mit Abstand", "de", "md", "Er liest » Faust« und ( heute) nichts.\n", "Er liest »Faust« und (heute) nichts.\n"),
+]
+
+# Hausstil: Anführung und Uhrzeit unabhängig vom Land. (Name, Sprache, Entscheid, Format, Eingabe, erwartet)
+HAUS = [
+    ("innen", "de", {"anfuehrung": "innen"}, "html", '<p>"Ja", sagt er "nein".</p>', "<p>»Ja«, sagt er »nein«.</p>"),
+    ("innen, zweite Ebene", "de-CH", {"anfuehrung": "innen"}, "md", "Er sagt »das ›Ja‹ gilt«.\n", None),
+    ("aussen in de", "de", {"anfuehrung": "aussen"}, "md", '"Faust" - um 19:30 Uhr.\n', "«Faust»" + NB + "– um 19:30" + NN + "Uhr.\n"),
+    ("unten in de-CH", "de-CH", {"anfuehrung": "unten"}, "md", '"Faust" - um 19:30 Uhr.\n', "„Faust“" + NB + "– um 19.30" + NN + "Uhr.\n"),
+    ("altes Paar bleibt ganz", "de-CH", {"anfuehrung": "unten"}, "md", "Er liest «Faust» und geht.\n", None),
+    ("Punkt in de", "de", {"uhrzeit": "punkt"}, "md", '"Faust" um 19:30 Uhr.\n', "„Faust“ um 19.30" + NN + "Uhr.\n"),
+    ("Doppelpunkt in de-CH", "de-CH", {"uhrzeit": "doppelpunkt"}, "md", '"Faust" um 19:30 Uhr.\n', "«Faust» um 19:30" + NN + "Uhr.\n"),
+    ("fremder Bereich bleibt fremd", "de", {"anfuehrung": "aussen"}, "html", '<p>"Ja" <span lang="en">"yes"</span></p>',
+     '<p>«Ja» <span lang="en">“yes”</span></p>'),
 ]
 
 # B06: jede Regel-ID wirkt allein. (Name, abgewählt, Format, Eingabe, erwartet)
@@ -102,6 +120,8 @@ EINZELN = [
 
 UNKLAR = {"einfache am Absatzanfang", "Wort an Wort", "einzeln zwischen Leerzeichen",
           "zweite Ebene doppelt", "Inline-Tag nach Wort"}
+# Paare einer anderen Sprache bleiben stehen; ‹paarig› zählt nur die eigenen Zeichen
+FREMD = {"deutsches Paar in en", "deutsches Paar innen in de-CH"}
 
 
 def soll(name, bedingung, info=""):
@@ -125,9 +145,10 @@ def absaetze(text, fmt):
     return text.split("\n\n")
 
 
-def paarig(text, fmt, sprache):
+def paarig(text, fmt, sprache, haus=None):
     """Je Absatz: auf jede öffnende Anführung folgt eine schliessende."""
-    q = kern.sprache(sprache)["anfuehrung"]
+    wie = {"unten": "de", "aussen": "de-CH"}.get((haus or {}).get("anfuehrung"), sprache)
+    q = "»«" if (haus or {}).get("anfuehrung") == "innen" else kern.sprache(wie)["anfuehrung"]
     auf, zu = q[0], q[1]
     for t in absaetze(text, fmt):
         offen = False
@@ -143,8 +164,10 @@ def paarig(text, fmt, sprache):
     return True
 
 
-def probe(name, sprache, fmt, ein, soll_text, aus=()):
+def probe(name, sprache, fmt, ein, soll_text, aus=(), haus=None):
     profil = Profil.aus_daten({"aus": {"regeln": list(aus)}}) if aus else None
+    if haus:
+        profil = Profil.aus_daten({"sprachen": {sprache: haus}})
     satz = Satz(profil, sprache=sprache)
     erwartet = ein if soll_text is None else soll_text
     neu, _ = satz.reparieren(ein, fmt)
@@ -153,8 +176,8 @@ def probe(name, sprache, fmt, ein, soll_text, aus=()):
     soll(f"{name} (2) zweiter fix", zweit == neu and n == 0, repr(zweit))
     tor = [(f.rule, f.found) for f in satz.pruefen(neu, fmt) if f.stufe == "tor"]
     soll(f"{name} (3) check nach fix", not tor, tor)
-    if kern.unterstuetzt(sprache) and "lang=" not in ein:
-        soll(f"{name} (4) paarig", paarig(neu, fmt, sprache), repr(neu))
+    if kern.unterstuetzt(sprache) and "lang=" not in ein and name not in FREMD:
+        soll(f"{name} (4) paarig", paarig(neu, fmt, sprache, haus), repr(neu))
     for st in geschuetzt(ein, fmt):
         soll(f"{name} (5) geschützt", neu.count(st) == ein.count(st), repr(st))
     if name in UNKLAR:
@@ -180,9 +203,11 @@ if __name__ == "__main__":
         probe(*fall)
     for name, aus, fmt, ein, erwartet in EINZELN:
         probe(name, "de", fmt, ein, erwartet, aus)
+    for name, sprache, haus, fmt, ein, erwartet in HAUS:
+        probe(f"Haus {name}", sprache, fmt, ein, erwartet, haus=haus)
     sprachen_bericht()
     for f in FEHLER:
         print("FEHLER", f)
-    print(f"Schadensprobe: {len(FAELLE) + len(EINZELN)} Fälle, "
+    print(f"Schadensprobe: {len(FAELLE) + len(EINZELN) + len(HAUS)} Fälle, "
           + ("alle bestanden" if not FEHLER else f"{len(FEHLER)} Fehler"))
     sys.exit(1 if FEHLER else 0)

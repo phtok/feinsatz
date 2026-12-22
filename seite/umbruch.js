@@ -25,6 +25,8 @@
 
      <script src="umbruch.js" defer data-absaetze="main p"></script>
 
+   Wer einen Absatz selbst ändert, rechnet ihn mit feinsatzUmbruch.setze(p) neu.
+
    Ausgenommen: Absätze mit text-wrap: balance, data-umbruch="frei",
    contenteditable, mit Blöcken oder gesetztem <br> darin. Leerzeichen in nowrap/pre und geschützte bleiben im Wort. */
 (() => {
@@ -204,6 +206,8 @@
       rest.parentNode.insertBefore(br, rest)
     }
   }
+
+  window.feinsatzUmbruch = { setze, woerter, istKlein, SCHWELLE }
 
   let absaetze = []
   let breiteVorher = 0

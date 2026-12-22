@@ -21,6 +21,8 @@ WURZEL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WURZEL))
 
 from feinsatz import __version__  # noqa: E402
+from feinsatz import hausstil as hs  # noqa: E402
+from feinsatz import rueckmeldung as rm  # noqa: E402
 from feinsatz import zahlen as zl  # noqa: E402
 from feinsatz.satz import Satz, _unterschiede  # noqa: E402
 from feinsatz.vorschau import anwenden, eingriffe  # noqa: E402
@@ -35,6 +37,8 @@ KOPIEN = {
     "umbruch.js": UMBRUCH,
     "pruefen.js": WURZEL / "werkzeuge" / "pruefen.js",
     "pruefer.js": WURZEL / "werkzeuge" / "pruefer.js",
+    "hausstil.js": WURZEL / "werkzeuge" / "hausstil.js",
+    "zeilenfall.js": WURZEL / "werkzeuge" / "zeilenfall.js",
     **{f"kern/{n}": WURZEL / "feinsatz" / n for n in ("__init__.py", "kern.py", "satz.py", "vorschau.py")},
 }
 ADRESSE = "https://fein.saetzerei.com"
@@ -80,6 +84,11 @@ KAPITEL = [
     ("Der Strich bleibt am Zeilenende", ["ST01", "ST11"],
      "Das Stück - ein Fragment - dauert lange – doch niemand geht - so gut – so genau ist es gesetzt."),
 ]
+# Derselbe Absatz, vom Browser gebrochen und von umbruch.js gerechnet
+ZEILENFALL = ("Umbruch im Vergleich", ["MA09", "MA16", "MA03"],
+              "Der Browser füllt Zeile um Zeile und schaut nie zurück. So bleibt ein kleines Wort am Rand hängen, oder "
+              "eine Zeile ragt weit über ihre Nachbarn hinaus. Wer den ganzen Absatz kennt, schiebt das Wort in die "
+              "nächste Zeile und lässt den Rand ruhig laufen.")
 START = 'Am 7. Mai um 19:30 Uhr beginnt "Faust" - Eintritt 25 CHF.'
 # Wörter, unter denen man eine Regel sucht, ohne ihren Titel zu kennen
 SYNONYME = [
@@ -95,6 +104,7 @@ SYNONYME = [
     ["abkürzung", "abkürzungen", "z. b.", "zum beispiel"],
     ["zeilenmass", "zeilenlänge", "zeichen je zeile", "line length", "measure"],
     ["durchschuss", "zeilenabstand", "line-height"],
+    ["nase", "ausreisser", "flattersatz", "flatterrand", "flatterzone"],
     ["cliffhanger", "kleines wort", "zeilenende"],
     ["schusterjunge", "hurenkind", "witwe", "waise", "widow", "orphan"],
     ["ligatur", "ligaturen", "fi", "fl"],
@@ -356,6 +366,56 @@ def kapitel(d, pr):
     return "".join(aus)
 
 
+def zeilenfall(d):
+    name, ids, probe = ZEILENFALL
+    titel = {r["id"]: r["titel"] for r in d["regeln"]}
+    regeln = "".join(f'<li><a class="id" href="#{i}">{i}</a> {text(titel[i])}</li>' for i in ids)
+    return f"""
+<details class="kapitel zeilenfall" id="zeilenfall" name="kapitel"><summary>{e(name)}</summary>
+  <ul class="kapitel-regeln">{regeln}</ul>
+  <div class="probe">
+    <fieldset class="schalter"><legend class="nur-laut">Umbruch</legend>
+      <label><input type="radio" name="zeilenfall" value="browser" checked>Browser</label>
+      <label><input type="radio" name="zeilenfall" value="umbruch">umbruch.js</label>
+    </fieldset>
+    <label for="breite-zeilenfall">Spalte ziehen</label>
+    <input id="breite-zeilenfall" type="range" min="14" max="21" step="0.25" value="20">
+    <div class="blatt"><div class="marken" aria-hidden="true"></div><p class="satz" data-umbruch="frei">{e(probe)}</p></div>
+    <p class="stand" role="status" data-umbruch="frei"></p>
+  </div>
+</details>"""
+
+
+def hausdaten(pr):
+    """Die Fragen mit ihren Stücken Profil und, je Sprache, die gerechnete
+    Wirkung als fertiges HTML. Sprachen mit gleicher Wirkung teilen sie sich."""
+    wirkung, wie = {}, {}
+    for sp in hs.SPRACHEN:
+        je = {}
+        for f in hs.FRAGEN:
+            for w in f["wahl"]:
+                x = hs.wirkung(f["id"], w["id"], sp)
+                d = {"neu": sichtbar(x["neu"], False), "beispiele": []}
+                if w["id"] != f["standard"][sp]:
+                    d["bisher"], d["neu"], _ = differenz(x["bisher"], x["neu"])
+                for r, alt, neu, folge in x["beispiele"]:
+                    d["beispiele"].append([r, *([sichtbar(alt, False), None] if folge == "rot" else differenz(alt, neu)[:2]),
+                                           "" if folge == "korrigiert" else "jetzt rot" if folge == "rot" else folge])
+                if "lage" in x:
+                    d["lage"] = x["lage"]
+                je.setdefault(f["id"], {})[w["id"]] = d
+        wie[sp] = next((s for s, y in wirkung.items() if y == je), sp)
+        wirkung.setdefault(wie[sp], je)
+    for f in hs.FRAGEN:
+        for w in f["wahl"]:
+            pr.richtig(f"Hausstil {f['id']}", w["grund"], "de")
+    return {"schema": hs.SCHEMA, "regeln": hs.mt.REGELN["version"], "datei": hs.DATEINAME, "unsichtbar": rm.UNSICHTBAR,
+            "wie": wie, "wirkung": wirkung,
+            "fragen": [{"id": f["id"], "titel": f["titel"], "standard": f["standard"], "wahl": [
+                {"id": w["id"], "titel": w["titel"], "grund": w["grund"], "profil": hs.stueck(w)} for w in f["wahl"]]}
+                for f in hs.FRAGEN]}
+
+
 def absatz_md(quelle):
     """Die wenigen Markdown-Formen der Anhänge: Absätze und Listen."""
     aus = []
@@ -405,7 +465,10 @@ def erzeugen(d, pr):
         satz=e(zl.satz(d)), satz_meta=e(zl.satz(d).replace(NB, " ")),
         pruefung=e(zl.pruefung_text(z)), belege=e(zl.belege_text(z)),
         feinsatz=__version__, nav=nav,
-        kapitel=kapitel(d, pr), sprachen="".join(
+        kapitel=kapitel(d, pr), zeilenfall=zeilenfall(d),
+        hausdaten=json.dumps(hausdaten(pr), ensure_ascii=True).replace("<", "\\u003c"),
+        haussprachen="".join(f'<option value="{c}">{e(n)}</option>' for c, n in hs.SPRACHEN.items()),
+        sprachen="".join(
             f'<option value="{e(c)}"{" selected" if c == "de" else ""}>{e(SPRACHE[c])}</option>' for c in
             ("de", "de-CH", "de-AT", "en", "en-GB", "fr", "fr-CH")),
         pruefdaten=json.dumps({

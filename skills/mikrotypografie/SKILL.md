@@ -30,6 +30,7 @@ feinsatz regel AB01                # eine Regel erklären
 feinsatz melden text.md:12         # Fehlalarm melden: Issue-Link, sendet nichts
 feinsatz ausnahme text.md:12 --grund "Produktname"   # Stelle ausnehmen (nie_melden)
 feinsatz schrift Schrift.otf       # Ring 2 (pip install fonttools uharfbuzz)
+feinsatz profil --fragen           # Hausstil: acht Fragen; festlegen mit --antwort frage=wahl
 feinsatz init [--claude]           # feinsatz.json, CI, Plugin fürs Repo
 ```
 
@@ -39,7 +40,8 @@ Region wie die Hauptsprache, unbekannte Sprache nur sprachneutral). Formate: Mar
 LaTeX, Text (`--format`). Code, Adressen, Pfade und Versionsnummern bleiben
 frei; `feinsatz: aus` auf einer Zeile oder `data-feinsatz="aus"` im HTML
 nimmt Stellen aus. Ein **Profil** hält die Entscheide eines Hauses fest
-(schmal als `nbsp`, Regeln aus, Stellen nie melden); es ändert keine Regel.
+(Anführung, Uhrzeit, was rot ist, schmal als `nbsp`, Regeln aus, Stellen nie
+melden); es ändert keine Regel.
 
 **Fehlalarm**: Trifft ein Fund nicht zu, nicht still um ihn herum arbeiten.
 Fürs Projekt `feinsatz ausnahme <datei>:<zeile> --grund "…"` vorschlagen,
@@ -127,7 +129,7 @@ Immer als Hinweis, nie still korrigieren:
 - **Bindestrich oder Strich** bei Namen: „Müller-Lüdenscheidt“ oder „Köln–Bonn“.
 - **Ligaturen an Wortfugen**, **sinnentstellende Trennungen**.
 - **Satzbild** (Löcher, Giessbäche, Grauwert): nur am gerenderten Ergebnis;
-  `browser/satzbild.mjs` im Plugin misst die Familie MA: Zeilenmass, Umbruch (Trennleiter, Cliffhanger, getrennte Titel, Stapel), Rand, Durchschuss, Sprache (Node, `playwright-core`). Gegen Cliffhanger `browser/umbruch.js` einbinden: rechnen statt binden.
+  `browser/satzbild.mjs` im Plugin misst die Familie MA: Zeilenmass, Umbruch (Trennleiter, Cliffhanger, Nase, getrennte Titel, Stapel), Rand, Durchschuss, Sprache (Node, `playwright-core`). Gegen Cliffhanger `browser/umbruch.js` einbinden: rechnen statt binden.
 
 ## Referenzen (bei Bedarf laden)
 
