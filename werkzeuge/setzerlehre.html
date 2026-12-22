@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setzerlehre · /feinsatz</title>
+<meta name="description" content="Lernspiel zur Mikrotypografie: Fassungen wählen, Fehler finden, selbst setzen, Zeilen umbrechen. Jede Aufgabe kommt aus dem Regelwerk, jede Bewertung vom Prüfer.">
+<link rel="canonical" href="%%adresse%%/setzerlehre">
+<link rel="icon" href="icon.png" type="image/png">
+<meta property="og:title" content="Setzerlehre · /feinsatz">
+<meta property="og:description" content="Lernspiel zur Mikrotypografie: Fassungen wählen, Fehler finden, selbst setzen.">
+<meta property="og:image" content="%%adresse%%/icon.png">
+<link rel="stylesheet" href="https://rsa.saetzerei.com/schrift/inclusive-duldeck.css">
+<style>
+%%grund%%
+[hidden] { display: none !important; }
+body:not(.mit-skript) .mit-spiel { display: none; }
+body.mit-skript .ohne-skript { display: none; }
+.mit-spiel p, .aufgabe p { text-wrap: balance; }
+
+/* Abzeichen: Blindmaterial in echter Breite, Viertel-, Halb- und ganzes Geviert */
+.blei { display: inline-block; height: 1em; width: 1em; vertical-align: -.12em; border: 1.5px solid currentColor; border-radius: 1px; }
+.blei-0 { width: .25em; border-width: 1.5px; }
+.blei-1 { width: .5em; }
+.voll .blei, .blei.voll { background: currentColor; }
+
+/* Übersicht */
+.stufenplan { margin: 0 0 1.5rem; display: grid; gap: .3rem; }
+.stufenplan div { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr) auto; gap: 0 .75rem; align-items: baseline; }
+.stufenplan dt { font-weight: 600; }
+.stufenplan dd { margin: 0; }
+.stufenplan .blei { margin-right: .35em; color: var(--petrol); }
+.kasten { background: var(--flaeche); border-radius: .75rem; padding: 1rem 1.1rem; margin: 0 0 1.5rem; display: grid; gap: .7rem; justify-items: start; }
+.kasten > * { margin: 0; }
+.kasten > p { justify-self: stretch; }
+.kasten h2 { font-size: 1.2rem; line-height: 1.3; font-weight: 600; }
+.faecher { list-style: none; margin: 0; padding: 0; }
+.fach { border-top: 1px solid var(--linie); padding: .9rem 0 1.1rem; }
+.fach:last-child { border-bottom: 1px solid var(--linie); }
+.fach h3 { font-size: 1.1rem; line-height: 1.3; font-weight: 600; margin: 0 0 .55rem; }
+.stufen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.stufe { font: inherit; color: inherit; background: none; border: 1px solid var(--rahmen); border-radius: .5rem; padding: .4rem .65rem .45rem; text-align: left; cursor: pointer; display: grid; line-height: 1.35; }
+.stufe[data-stufe="1"] { grid-column: 2; }
+.stufe[data-stufe="2"] { grid-column: 3; }
+.stufe:hover { border-color: var(--petrol); }
+.stufe-name { font-weight: 600; }
+.stufe-stand { font-size: .85rem; color: var(--grau); }
+.stufe .blei { margin-right: .3em; }
+.stufe.voll { background: var(--petrol-hell); border-color: var(--petrol); }
+.stufe.voll .stufe-stand { color: var(--petrol); }
+.leise { font-size: .9rem; color: var(--grau); }
+.textknopf { font: inherit; color: var(--petrol); background: none; border: 0; padding: .3rem 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; cursor: pointer; }
+
+/* Aufgabe */
+.spielkopf { display: flex; justify-content: space-between; align-items: baseline; gap: .2rem 1rem; padding-top: 1.5rem; }
+.spielkopf p { margin: 0; text-wrap: balance; }
+#spiel-zahl { flex: none; }
+.bahn { height: .3rem; border-radius: .15rem; background: var(--linie); margin: .5rem 0 1.5rem; overflow: hidden; }
+.bahn span { display: block; height: 100%; width: 0; background: var(--petrol); }
+.aufgabe h2 { font-size: 1.5rem; line-height: 1.25; font-weight: 600; margin: 0 0 1rem; }
+.aufgabe h2:focus { outline: none; }
+.fassungen { display: grid; gap: .75rem; grid-template-columns: minmax(0, 1fr); }
+.fassung { font: inherit; color: inherit; text-align: left; background: var(--flaeche); border: 1.5px solid var(--rahmen); border-radius: .6rem; padding: .85rem 1rem; cursor: pointer; font-size: 1.4rem; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-wrap; }
+.fassung:hover:not([aria-disabled]) { border-color: var(--petrol); }
+.zeile-finden { font-size: 1.5rem; line-height: 1.5; background: var(--flaeche); border-radius: .6rem; padding: .7rem .8rem; margin: 0; }
+.stueck { font: inherit; color: inherit; background: none; border: 0; border-radius: .25rem; margin: 0; padding: .3rem 0; cursor: pointer; white-space: pre; max-width: 100%; }
+.stueck:hover:not([aria-disabled]) { background: var(--warm); }
+[aria-disabled="true"] { cursor: default; }
+.da { background: var(--petrol-hell); box-shadow: 0 2px 0 var(--petrol); }
+.fassung.da { border-color: var(--petrol); box-shadow: none; }
+.daneben { background: var(--rot-hell); box-shadow: 0 2px 0 var(--rot); }
+.fassung.daneben { border-color: var(--rot); box-shadow: none; }
+.fassung.da::before, .fassung.daneben::before { display: block; font-size: .85rem; line-height: 1.4; }
+.fassung.da::before { content: "✓\00a0 richtig"; color: var(--petrol); }
+.fassung.daneben::before { content: "✗\00a0 falsch"; color: var(--rot); }
+.legende { padding: .8rem 0 0; color: var(--grau); }
+.tun { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1rem; }
+.aufloesung { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--linie); display: grid; gap: .7rem; grid-template-columns: minmax(0, 1fr); }
+.aufloesung p { margin: 0; }
+.urteil { font-size: 1.2rem; font-weight: 600; }
+.urteil.ja::before { content: "✓\00a0"; color: var(--petrol); }
+.urteil.nein::before { content: "✗\00a0"; color: var(--rot); }
+
+/* Selbst setzen */
+.setzen textarea { width: 100%; font: inherit; font-size: 1.3rem; line-height: 1.5; color: inherit; background: var(--flaeche); border: 1px solid var(--rahmen); border-radius: .5rem; padding: .6rem .8rem; resize: vertical; }
+.setzen label, .feldname { display: block; font-size: .85rem; color: var(--grau); margin: 0 0 .2rem; }
+.kasten-zeichen { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 .9rem; }
+.kasten-zeichen button { font: inherit; color: inherit; background: none; border: 1px solid var(--rahmen); border-radius: .5rem; min-width: 2.6rem; padding: .3rem .6rem; cursor: pointer; }
+.kasten-zeichen button.wort { font-size: .9rem; padding-block: .42rem; }
+.spiegel { margin: 0; font-size: 1.3rem; line-height: 1.6; min-height: 1.6em; padding: .1rem .8rem .3rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+#kernstand { margin: .9rem 0 0; min-height: 1.55em; text-wrap: balance; }
+
+/* Zeilen umbrechen */
+.kolumne { position: relative; background: var(--flaeche); border-radius: .5rem 0 0 .5rem; border-right: 3px solid var(--petrol); padding: .5rem .7rem .5rem .8rem; box-sizing: content-box; font-size: 1.15rem; line-height: 1.45; user-select: none; -webkit-user-select: none; list-style: none; margin: 0; }
+.kolumne .zeile { white-space: nowrap; min-height: 2rem; display: flex; align-items: center; }
+.kolumne .wort { cursor: pointer; }
+.kolumne .mangel { background: var(--rot-hell); box-shadow: 0 2px 0 var(--rot); }
+.griff { font: inherit; flex: none; width: 1.7rem; height: 2rem; margin: 0 -1.7rem 0 0; padding: 0; border: 0; background: none; color: var(--petrol); cursor: ew-resize; touch-action: none; position: relative; z-index: 1; }
+.griff::before { content: ""; position: absolute; left: .3rem; top: .3rem; bottom: .3rem; width: .3rem; border-radius: .15rem; background: currentColor; }
+.griff:focus-visible { outline-offset: -1px; }
+.messblock { position: absolute; visibility: hidden; font-size: 1.15rem; line-height: 1.45; margin: 0; left: 0; top: 0; }
+.meldungen { list-style: none; margin: .8rem 0 0; padding: 0; min-height: 4.7em; display: grid; gap: .2rem; align-content: start; }
+.meldungen li::before { content: "✗\00a0"; color: var(--rot); }
+.meldungen li.gut::before { content: "✓\00a0"; color: var(--petrol); }
+
+/* Gautschbrief */
+.brief { display: block; width: 100%; max-width: 27rem; height: auto; border: 1px solid var(--linie); border-radius: .35rem; margin: 0 0 1rem; }
+.brieffeld { max-width: 27rem; margin: 0 0 1rem; }
+.brieffeld label { display: block; font-size: .85rem; color: var(--grau); }
+.brieffeld input { font: inherit; color: inherit; width: 100%; background: var(--flaeche); border: 1px solid var(--rahmen); border-radius: .5rem; padding: .45rem .6rem; }
+.ende { padding-top: 2.5rem; }
+</style>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<div class="huelle gitter">
+<header class="wegweiser">
+  <a class="marke" href="./"><img src="icon.png" alt="" width="32" height="32">/feinsatz</a>
+  <nav aria-label="Seite">
+    <ul class="haupt">
+      <li><a href="./#pruefen">Prüfen</a></li>
+      <li><a href="./#hausstil">Hausstil</a></li>
+      <li><a href="./#regeln">Regeln</a></li>
+      <li><a href="#inhalt" aria-current="page">Lernen</a></li>
+      <li><a href="./#einrichten">Einrichten</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="inhalt" tabindex="-1">
+  <div id="werkstatt">
+    <div class="kopf">
+      <h1>Setzerlehre</h1>
+      <p class="lead">%%zahl%%&nbsp;Fächer, drei Stufen, am Ende der Gautschbrief.</p>
+    </div>
+    <p class="ohne-skript">Braucht JavaScript. Ohne: <a href="./#regeln">die Regeln mit allen Beispielen</a>.</p>
+    <div class="mit-spiel">
+      <dl class="stufenplan">
+        <div><dt>Lehrling</dt><dd>Fassung wählen</dd><dd><span class="blei blei-0" aria-hidden="true"></span>Spatium</dd></div>
+        <div><dt>Geselle</dt><dd>Fehler finden</dd><dd><span class="blei blei-1" aria-hidden="true"></span>Halbgeviert</dd></div>
+        <div><dt>Meister</dt><dd>selbst setzen</dd><dd><span class="blei blei-2" aria-hidden="true"></span>Geviert</dd></div>
+      </dl>
+      <section class="kasten" id="testkasten" aria-labelledby="testkasten-titel" hidden>
+        <h2 id="testkasten-titel"></h2>
+        <p id="testkasten-text"></p>
+        <div class="abschluss"><button type="button" class="knopf" id="testkasten-knopf"></button>
+          <button type="button" class="knopf" id="test-sichern" hidden>Antworten herunterladen</button></div>
+      </section>
+      <section class="kasten" id="wiederkasten" aria-labelledby="wieder-titel" hidden>
+        <h2 id="wieder-titel">Wiederholen</h2>
+        <p id="wieder-text"></p>
+        <button type="button" class="knopf haupt-knopf" id="wieder-knopf">Wiederholen</button>
+      </section>
+      <h2 class="nur-laut">Fächer</h2>
+      <ul class="faecher" id="faecher">%%faecher%%</ul>
+      <section class="ende" id="gautschbrief" aria-labelledby="brief-titel">
+        <h2 id="brief-titel">Gautschbrief</h2>
+        <p id="brief-weg"></p>
+        <div id="brief" hidden>
+          <div class="brieffeld"><label for="brief-name">Name auf dem Brief</label>
+            <input id="brief-name" type="text" maxlength="40" autocomplete="name"></div>
+          <canvas class="brief" id="brief-bild" width="1080" height="1350" role="img"></canvas>
+          <div class="abschluss">
+            <button type="button" class="knopf haupt-knopf" id="brief-laden">Bild herunterladen</button>
+            <button type="button" class="knopf" id="brief-teilen" hidden>Teilen</button>
+            <p id="brief-meldung" role="status"></p>
+          </div>
+        </div>
+      </section>
+      <section class="ende">
+        <p class="leise" id="speicher">Der Stand liegt nur in diesem Browser. Kein Konto, nichts wird gesendet.</p>
+        <button type="button" class="textknopf" id="loeschen">Stand löschen</button>
+        <p class="leise" id="loeschen-meldung" role="status"></p>
+      </section>
+    </div>
+  </div>
+  <section id="spiel" aria-label="Aufgabe" hidden>
+    <div class="spielkopf"><p id="spiel-ort"></p><p class="leise" id="spiel-zahl"></p></div>
+    <div class="bahn" aria-hidden="true"><span id="bahn"></span></div>
+    <div class="aufgabe" id="aufgabe"></div>
+    <p class="tun"><button type="button" class="textknopf" id="hinaus">Zur Übersicht</button></p>
+  </section>
+</main>
+<footer class="fuss">
+  <p>Aufgaben aus der Regeldatei %%version%%, bewertet mit /feinsatz %%feinsatz%% und umbruch.js.</p>
+  <p>Lexikon <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Code MIT. Schrift Inclusive Duldeck. <a href="https://saetzerei.com">sætzerei</a></p>
+</footer>
+</div>
+<script type="application/json" id="lehre-daten">%%daten%%</script>
+<script src="umbruch.js" defer data-absaetze="main p, li, .fuss p"></script>
+<script src="setzerlehre.js" defer></script>
+</body>
+</html>

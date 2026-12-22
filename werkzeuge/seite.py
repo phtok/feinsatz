@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Website fein.saetzerei.com aus der Regeldatei: schreibt seite/index.html.
+"""Website fein.saetzerei.com aus der Regeldatei: schreibt seite/index.html
+und seite/setzerlehre.html.
 
     python3 werkzeuge/seite.py            # schreiben und sich selbst prüfen
     python3 werkzeuge/seite.py --pruefen  # Exit 1, wenn veraltet oder nicht sauber
@@ -27,6 +28,7 @@ from feinsatz import rueckmeldung as rm  # noqa: E402
 from feinsatz import zahlen as zl  # noqa: E402
 from feinsatz.satz import Satz, _unterschiede  # noqa: E402
 from feinsatz.vorschau import anwenden, eingriffe  # noqa: E402
+import lehre as lh  # noqa: E402
 import versuche as vs  # noqa: E402
 
 REGELN = WURZEL / "feinsatz" / "regeln" / "regeln.json"
@@ -43,6 +45,7 @@ KOPIEN = {
     "hausstil.js": WURZEL / "werkzeuge" / "hausstil.js",
     "zeilenfall.js": WURZEL / "werkzeuge" / "zeilenfall.js",
     "versuche.js": WURZEL / "werkzeuge" / "versuche.js",
+    "setzerlehre.js": WURZEL / "werkzeuge" / "setzerlehre.js",
     # EB Garamond (OFL), Auszug mit den Ligaturen ff, fi, fl, ffi, ffl: Die Schrift der Seite hat keine
     **{f"schrift/{n}": WURZEL / "werkzeuge" / "schrift" / n for n in ("eb-garamond-ligatur.woff2", "OFL.txt")},
     **{f"kern/{n}": WURZEL / "feinsatz" / n for n in ("__init__.py", "kern.py", "satz.py", "vorschau.py")},
@@ -510,7 +513,19 @@ def erzeugen(d, pr):
         synonyme=json.dumps(SYNONYME, ensure_ascii=False), familien="".join(teile), anhang=anhang,
         quellen="".join(quellen), adresse=ADRESSE, quelle=QUELLE,
     )
-    seite = VORLAGE
+    return fuellen("seite.html", werte)
+
+
+def setzerlehre(d):
+    daten = lh.Lehre(d, sys.modules[__name__]).daten(f"{__version__}-{d['version']}")
+    return fuellen("setzerlehre.html", dict(
+        faecher=lh.liste(daten), zahl=len(daten["familien"]), daten=json.dumps(daten, ensure_ascii=True).replace("<", "\\u003c"),
+        version=e(d["version"]), feinsatz=__version__, adresse=ADRESSE))
+
+
+def fuellen(vorlage, werte):
+    ort = Path(__file__).resolve().parent
+    seite = (ort / vorlage).read_text(encoding="utf-8").replace("%%grund%%", (ort / "grund.css").read_text(encoding="utf-8"))
     for k, v in werte.items():
         seite = seite.replace("%%" + k + "%%", str(v))
     return seite
@@ -532,42 +547,43 @@ def falsche_pruefen(d, pr):
                 pr.fehler.append(f"{r['id']}: falsches Beispiel {b['falsch']!r} ohne Fund")
 
 
-def selbst_pruefen(seite, pr):
+def selbst_pruefen(name, seite, pr):
     funde = [f for f in pr.satz.pruefen(seite, "html") if f.stufe == "tor"]
     for f in funde:
-        pr.fehler.append(f"index.html:{f.line} {f.rule} {f.message}")
+        pr.fehler.append(f"{name}:{f.line} {f.rule} {f.message}")
     return len(funde)
 
 
 def bauen():
     d = json.loads(REGELN.read_text(encoding="utf-8"))
     pr = Pruefung()
-    seite = erzeugen(d, pr)
+    seiten = {"index.html": erzeugen(d, pr), "setzerlehre.html": setzerlehre(d)}
     falsche_pruefen(d, pr)
-    selbst_pruefen(seite, pr)
-    return seite, pr
+    for name, seite in seiten.items():
+        selbst_pruefen(name, seite, pr)
+    return seiten, pr
 
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
-    seite, pr = bauen()
-    ziel = ZIEL / "index.html"
+    seiten, pr = bauen()
+    rot = 0
     if "--pruefen" in argv:
-        rot = 0
-        if not ziel.exists() or ziel.read_text(encoding="utf-8") != seite:
-            print("seite/index.html ist veraltet: python3 werkzeuge/seite.py")
-            rot = 1
+        for name, seite in seiten.items():
+            if not (ZIEL / name).exists() or (ZIEL / name).read_text(encoding="utf-8") != seite:
+                print(f"seite/{name} ist veraltet: python3 werkzeuge/seite.py")
+                rot = 1
         for name, quelle in KOPIEN.items():
             if not (ZIEL / name).exists() or (ZIEL / name).read_bytes() != quelle.read_bytes():
                 print(f"seite/{name} ist veraltet: python3 werkzeuge/seite.py")
                 rot = 1
     else:
-        ziel.write_text(seite, encoding="utf-8")
+        for name, seite in seiten.items():
+            (ZIEL / name).write_text(seite, encoding="utf-8")
+            print(f"geschrieben: seite/{name}")
         for name, quelle in KOPIEN.items():
             (ZIEL / name).parent.mkdir(exist_ok=True)
             shutil.copyfile(quelle, ZIEL / name)
-        print(f"geschrieben: {ziel.relative_to(WURZEL)}")
-        rot = 0
     for z in pr.fehler:
         print("✗", z)
     if pr.fehler:
@@ -575,8 +591,6 @@ def main(argv=None):
     print("Seite sauber: Fliesstext und richtige Beispiele ohne Fund, jedes falsche Beispiel mit Fund")
     return rot
 
-
-VORLAGE = (Path(__file__).resolve().parent / "seite.html").read_text(encoding="utf-8")
 
 if __name__ == "__main__":
     sys.exit(main())
